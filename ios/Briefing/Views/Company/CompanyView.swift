@@ -23,8 +23,11 @@ struct CompanyView: View {
 
                         if companies.count > 1 {
                             Picker("Company", selection: Binding(get: { index }, set: { selectedIndex = $0 })) {
-                                ForEach(companies.indices, id: \.self) { i in
-                                    Text(Self.shortName(companies[i], number: i + 1)).tag(i)
+                                // Loop over (position, company) pairs instead of looking up
+                                // companies[i]: when a new feed has fewer companies, SwiftUI can
+                                // briefly redraw an old segment, and companies[i] would crash.
+                                ForEach(Array(companies.enumerated()), id: \.offset) { i, company in
+                                    Text(Self.shortName(company, number: i + 1)).tag(i)
                                 }
                             }
                             .pickerStyle(.segmented)
