@@ -1,0 +1,16 @@
+[
+  {
+    "id": "ff-001",
+    "headline": "The New York Stock Exchange started under a tree",
+    "the_fact": "On May 17, 1792, 24 stockbrokers signed the Buttonwood Agreement, named after the buttonwood tree on Wall Street where they reportedly traded. It set rules for trading with each other and their commissions.",
+    "why_its_interesting": "One of the world's biggest stock exchanges began as a two-sentence agreement between a couple dozen traders.",
+    "category": "markets"
+  },
+  {
+    "id": "ff-002",
+    "headline": "The first general-purpose charge card was for restaurants",
+    "the_fact": "Diners Club launched in 1950, letting members pay at participating restaurants with a card and settle up later. Company lore says the idea came after founder Frank McNamara forgot his wallet at dinner.",
+    "why_its_interesting": "It was a charge card (paid in full each month), the ancestor of the credit cards behind today's sign-up bonuses.",
+    "category": "credit cards"
+  }
+]

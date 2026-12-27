@@ -1,0 +1,50 @@
+[
+  {
+    "id": "fa-001",
+    "title": "Bank bonuses: getting paid to open a checking account",
+    "hook": "Banks regularly pay a few hundred dollars just for opening an account and routing your paycheck there.",
+    "how_it_works": "Banks spend money to win new customers, and a cash bonus is one way they do it. You open the account, meet the requirements (usually a set amount of direct deposits within a deadline), and the bonus lands in your account. The bonus counts as interest income, so it's taxable.",
+    "real_numbers_example": [
+      "Example offer: $300 bonus for $1,000+ in direct deposits within 90 days.",
+      "You send part of your paycheck to the new account. You don't spend anything extra.",
+      "The bonus is taxed like interest. In a 22% federal tax bracket that's about $66.",
+      "You keep roughly $234 for an hour or two of setup."
+    ],
+    "action_steps": [
+      "Read the full terms: what counts as a direct deposit, the deadline, and how long the account must stay open.",
+      "Check for monthly fees and how to waive them.",
+      "Set a calendar reminder for the deadline and for when it's safe to close the account.",
+      "Keep a simple log of every bonus you open (Phase 6 will add a tracker for this)."
+    ],
+    "risks_and_catches": [
+      "Monthly fees can eat the bonus if you don't meet the waiver rules.",
+      "Closing early can mean an early-closure fee or losing the bonus.",
+      "Some banks check ChexSystems; opening many accounts quickly can get you denied.",
+      "The bonus is taxable, and the bank will send you a 1099-INT."
+    ]
+  },
+  {
+    "id": "fa-002",
+    "title": "Treasury bills skip state income tax",
+    "hook": "A T-bill paying a little less than a savings account can still leave you with more money after taxes.",
+    "how_it_works": "Interest from U.S. Treasury bills is taxed federally but is exempt from state and local income tax. Savings account interest is taxed by both. If you live in a state with income tax, compare rates after state tax, not before.",
+    "real_numbers_example": [
+      "Example rates: savings account 4.20%, 3-month T-bill 4.00%.",
+      "Your state income tax rate: 9%.",
+      "Savings after state tax: 4.20% x (1 - 0.09) = 3.82%.",
+      "T-bill after state tax: still 4.00%, so it wins by about 0.18 percentage points.",
+      "Federal tax applies to both, so it doesn't change the comparison."
+    ],
+    "action_steps": [
+      "Look up your state income tax rate.",
+      "Compare today's T-bill yield with your savings rate after state tax.",
+      "If you buy T-bills, decide between TreasuryDirect and a brokerage account.",
+      "Only use money you won't need before the bill matures."
+    ],
+    "risks_and_catches": [
+      "No benefit if your state has no income tax.",
+      "Your money is locked up until maturity unless you sell (at a brokerage) at the market price.",
+      "Rates change: a savings rate can rise or fall while your T-bill rate is fixed."
+    ]
+  }
+]

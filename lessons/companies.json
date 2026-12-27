@@ -1,0 +1,28 @@
+[
+  {
+    "id": "co-001",
+    "name": "Costco Wholesale",
+    "ticker": "COST",
+    "industry": "Retail",
+    "what_it_does": "Runs membership-only warehouse stores that sell a limited range of products in bulk at low prices, plus gas, pharmacy, travel and online sales.",
+    "how_it_makes_money": "Two ways. It sells goods at a small markup: $269.9 billion of net sales in FY2025. And it charges membership fees: about $5.3 billion. The fees are small next to sales, but they equal roughly two-thirds of its $8.1 billion net income, which is why renewal rates matter so much.",
+    "biggest_costs": "The merchandise itself (most of every sales dollar, because markups are deliberately low), then employee wages and benefits and the cost of running the warehouses.",
+    "debt_and_capital_structure": "About $5.7 billion of long-term debt (not counting the portion due within a year) at August 31, 2025. It issued no new long-term debt in FY2025. Small next to its yearly profit.",
+    "interesting_fact": "The $1.50 hot dog and soda combo has cost the same since 1985.",
+    "numbers_as_of": "FY2025",
+    "annual_report_url": "https://s201.q4cdn.com/287523651/files/doc_financials/2025/ar/COST-Annual-Report-2025.pdf"
+  },
+  {
+    "id": "co-002",
+    "name": "Visa",
+    "ticker": "V",
+    "industry": "Payments",
+    "what_it_does": "Runs the network that moves card payments between the bank that issued your card and the store's bank. Visa doesn't issue cards or lend money: the banks do that and carry the credit risk.",
+    "how_it_makes_money": "Fees on the volume of payments made with Visa cards (service revenue, $17.5 billion) and fees for processing each transaction (data processing revenue, $20.0 billion), plus fees on cross-border payments. Net revenue was $40.0 billion in FY2025 and GAAP net income $20.1 billion: about half of every revenue dollar became profit.",
+    "biggest_costs": "Incentives paid to banks and merchants to choose Visa (subtracted from revenue), employees, marketing and legal costs. FY2025 GAAP results included about $2.5 billion of special items tied to a litigation provision.",
+    "debt_and_capital_structure": "About $25.2 billion of debt at September 30, 2025: $5.6 billion due within a year and $19.6 billion long-term, up from $20.8 billion a year earlier. Modest next to about $20 billion of yearly profit.",
+    "interesting_fact": "Visa processed 257.5 billion transactions in FY2025, about 700 million a day.",
+    "numbers_as_of": "FY2025",
+    "annual_report_url": "https://s29.q4cdn.com/385744025/files/doc_downloads/2025/Visa-Fiscal-2025-Annual-Report.pdf"
+  }
+]

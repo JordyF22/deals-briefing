@@ -5,10 +5,12 @@ main.py: runs the whole pipeline and writes docs/feed.json.
 
 Steps:
   1. Load config.yaml, seen_items.json and the previous docs/feed.json
-  2. Collect fresh items from every source (collector.py)
-  3. Skip items we've already seen; score the new ones (scorer.py)
-  4. Merge new items with the previous feed, keep only the last 7 days
-  5. Write docs/feed.json and seen_items.json
+  2. Collect fresh offers from every source (collector.py)
+  3. Skip offers we've already seen; score the new ones (scorer.py)
+  4. Send Discord alerts for new high-urgency offers (notifier.py)
+  5. Merge new offers with the previous feed, keep only the last 7 days
+  6. Pick the daily briefing and company of the day (briefing.py)
+  7. Write docs/feed.json and seen_items.json (briefing.py writes past_topics.json)
 """
 
 import json
@@ -19,7 +21,9 @@ from pathlib import Path
 
 import yaml  # reads config.yaml (the package is called PyYAML)
 
+from briefing import update_briefing
 from collector import collect_all, format_time, parse_time
+from notifier import send_alerts
 from scorer import build_rules, score_item
 
 # Paths are relative to this file, so the script works from any folder.
@@ -74,7 +78,8 @@ def main():
 
     # seen_items.json maps item id -> when we first saw it
     seen = load_json(SEEN_PATH, {})
-    previous_items = load_json(FEED_PATH, {}).get("items", [])
+    previous_feed = load_json(FEED_PATH, {})
+    previous_items = previous_feed.get("items", [])
 
     # --- 1. Collect -------------------------------------------------------
     collected, status = collect_all(config, now)
@@ -94,10 +99,15 @@ def main():
         else:
             new_items.append(scored)
 
-    # --- 3. Merge with the previous feed and keep the last N days ---------
+    # --- 3. Discord alerts for new high-urgency offers ---------------------
+    send_alerts(new_items, config)
+
+    # --- 4. Merge with the previous feed and keep the last N days ---------
     # Items from earlier runs aren't in `new_items` (they're "seen"),
-    # so we carry them over from the old feed.json.
-    by_id = {item["id"]: item for item in previous_items}
+    # so we carry them over from the old feed.json. Only types that a current
+    # source still produces are kept, so removing a source cleans up its items.
+    current_types = {source["type"] for source in config["sources"]}
+    by_id = {item["id"]: item for item in previous_items if item.get("type") in current_types}
     for item in new_items:
         by_id[item["id"]] = item
 
@@ -110,7 +120,7 @@ def main():
     # Most urgent first; ties broken by newest first.
     items.sort(key=lambda i: (i["urgency_score"], i["published_at"]), reverse=True)
 
-    # --- 4. Forget very old seen IDs so the file doesn't grow forever -----
+    # --- 5. Forget very old seen IDs so the file doesn't grow forever -----
     seen_cutoff = now - timedelta(days=settings.get("seen_days", 30))
     seen = {
         item_id: first_seen
@@ -118,16 +128,22 @@ def main():
         if is_after(first_seen, seen_cutoff)
     }
 
-    # --- 5. Write the files -----------------------------------------------
+    # --- 6. Daily briefing and company of the day -------------------------
+    try:
+        daily_briefing, company = update_briefing(now, config)
+    except Exception:
+        # A briefing bug must never stop the offers from updating:
+        # log it and keep whatever the previous feed had.
+        log.exception("Briefing failed, keeping the previous one")
+        daily_briefing = previous_feed.get("daily_briefing")
+        company = previous_feed.get("company_of_the_day")
+
+    # --- 7. Write the files -----------------------------------------------
     feed = {
         "generated_at": now_text,
         "items": items,
-        # Filled in by a later phase; empty now so the app can be built against it.
-        "daily_briefing": {
-            "finance_alpha": None,
-            "investing_concept": None,
-            "fun_fact": None,
-        },
+        "daily_briefing": daily_briefing,
+        "company_of_the_day": company,
     }
     save_json(FEED_PATH, feed)
     save_json(SEEN_PATH, dict(sorted(seen.items())))

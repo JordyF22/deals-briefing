@@ -10,7 +10,6 @@ import hashlib
 import html
 import logging
 import re
-import time
 from datetime import datetime, timezone
 
 import feedparser  # parses RSS and Atom XML into Python objects
@@ -69,10 +68,6 @@ def entry_time(entry, fallback):
 def download(url, settings):
     """Download one URL. Returns (content_bytes, None) on success,
     or (None, reason_text) on failure. Never raises."""
-    # Reddit rate-limits quickly, so pause before every Reddit request.
-    if "reddit.com" in url:
-        time.sleep(settings.get("reddit_delay", 3))
-
     try:
         response = requests.get(
             url,

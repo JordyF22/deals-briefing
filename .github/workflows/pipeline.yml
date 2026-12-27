@@ -1,6 +1,6 @@
 # Runs the backend every 30 minutes (and whenever you click "Run workflow"),
 # then commits the updated feed back to the repo so GitHub Pages serves it.
-name: Update deals feed
+name: Update feed
 
 on:
   schedule:
@@ -35,12 +35,15 @@ jobs:
 
       - name: Run the pipeline
         run: python main.py
+        env:
+          # Empty if you haven't added the secret yet; alerts are then skipped.
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
 
-      - name: Commit feed.json and seen_items.json
+      - name: Commit feed.json, seen_items.json and past_topics.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/feed.json seen_items.json
+          git add docs/feed.json seen_items.json past_topics.json
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0

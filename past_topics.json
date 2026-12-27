@@ -1,0 +1,41 @@
+{
+  "today": {
+    "date": "2026-12-26",
+    "picks": {
+      "finance_alpha": "fa-001",
+      "investing_concept": "ic-001",
+      "fun_fact": "ff-001",
+      "companies": "co-001",
+      "market_history": null,
+      "market_history_label": null
+    },
+    "warnings": []
+  },
+  "history": {
+    "finance_alpha": [
+      {
+        "id": "fa-001",
+        "date": "2026-12-26"
+      }
+    ],
+    "investing_concept": [
+      {
+        "id": "ic-001",
+        "date": "2026-12-26"
+      }
+    ],
+    "fun_fact": [
+      {
+        "id": "ff-001",
+        "date": "2026-12-26"
+      }
+    ],
+    "companies": [
+      {
+        "id": "co-001",
+        "date": "2026-12-26"
+      }
+    ],
+    "market_history": []
+  }
+}
