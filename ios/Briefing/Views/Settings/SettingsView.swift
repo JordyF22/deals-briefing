@@ -72,6 +72,27 @@ struct SettingsView: View {
                     .listRowBackground(Theme.card)
                 }
 
+                // How many days of new lessons each file has left (from the backend).
+                if let runway = feedManager.feed?.dailyBriefing?.libraryRunway, !runway.isEmpty {
+                    Section {
+                        ForEach(runway.keys.sorted(), id: \.self) { library in
+                            if let info = runway[library] {
+                                LabeledContent(LibraryRunway.displayName(library)) {
+                                    let days = info.daysLeft ?? 0
+                                    Text(days == 0 ? "Repeating" : "\(days) day\(days == 1 ? "" : "s") left")
+                                        .monospacedDigit()
+                                        .foregroundStyle(days < 7 ? Theme.orange : Theme.secondary)
+                                }
+                            }
+                        }
+                    } header: {
+                        Text("Lesson library")
+                    } footer: {
+                        Text("Days of new lessons before each file starts repeating. Add lessons to the files in lessons/ and run validate_lessons.py.")
+                    }
+                    .listRowBackground(Theme.card)
+                }
+
                 // Problems the backend reported (lesson library, sources), if any.
                 if !feedWarnings.isEmpty {
                     Section("Feed warnings") {

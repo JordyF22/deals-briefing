@@ -77,8 +77,10 @@ struct SourceHealth: Codable {
 }
 
 // Turns big dollar amounts into short text: 275235000000 -> "$275.2B".
+// decimals: the most digits after the point (1 normally; 2 in "Do the math",
+// so the worked example visibly adds up). Trailing zeros are dropped: "$103M".
 enum Money {
-    static func short(_ value: Double) -> String {
+    static func short(_ value: Double, decimals maxDecimals: Int = 1) -> String {
         let sign = value < 0 ? "-" : ""
         let amount = abs(value)
         let (number, suffix): (Double, String) = switch amount {
@@ -88,8 +90,12 @@ enum Money {
         case 1e3...: (amount / 1e3, "K")
         default: (amount, "")
         }
-        // One decimal ("$5.8B"), unless it would be ".0" ("$103M", not "$103.0M").
-        let decimals = suffix.isEmpty || number.rounded() == (number * 10).rounded() / 10 ? 0 : 1
+        // Fewest decimals that show the same rounded value: "$5.8B", "$103M" (not "$103.0M").
+        func round(_ places: Int) -> Double {
+            let factor = pow(10, Double(places))
+            return (number * factor).rounded() / factor
+        }
+        let decimals = suffix.isEmpty ? 0 : (0...maxDecimals).first { round($0) == round(maxDecimals) } ?? maxDecimals
         let text = number.formatted(.number.precision(.fractionLength(decimals)))
         return "\(sign)$\(text)\(suffix)"
     }

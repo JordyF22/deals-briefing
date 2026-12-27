@@ -96,6 +96,20 @@ git checkout -- docs/feed.json seen_items.json past_topics.json
 | `market_history.json` | id, month_day ("MM-DD"), year (number), headline, story, why_it_mattered, lesson_for_today, category (crash, deal, bankruptcy, bubble, regulation, other) |
 | `companies.json` | id, name, ticker (or null if private), industry, what_it_does, how_it_makes_money, biggest_costs, debt_and_capital_structure, interesting_fact, numbers_as_of (e.g. "FY2025"), annual_report_url (https) |
 
+**Optional learning fields** (any file; lessons without them still work):
+
+| Field | What it does in the app |
+|---|---|
+| `check_question` + `check_answer` | A review card 1, 3, 7 and 21 days after you mark it read. Add both or neither. |
+| `related` | List of other lesson ids (any file), shown as tappable "Related" rows. Must exist. |
+| `go_deeper` | List of `{"title": "...", "url": "https://..."}` links, opened in the in-app browser. |
+| `difficulty` | `beginner`, `intermediate` or `advanced`, shown as a chip. |
+| `track` | A series name, e.g. `"Credit cards 101"`. The daily pick finishes a track (in file order, so write it easiest first) before moving on. |
+
+`python validate_lessons.py` also prints each file's **runway**: how many days
+of new lessons are left before repeats start. Under 7 days (`runway_warning_days`
+in `config.yaml`) it shows in `health`, Settings, and (once a day) on Discord.
+
 ## How the daily picks work
 
 - The first run **at or after 7:00 AM New York time** (daylight saving handled)
@@ -103,6 +117,7 @@ git checkout -- docs/feed.json seen_items.json past_topics.json
   yesterday's briefing stays up.
 - **Finance, investing, fun fact, company:** `per_day` of each (1, set in
   `config.yaml`): the first lessons (in file order) that have never been used.
+  Lessons with a `track` are grouped first, so one track finishes before the next.
   When none are unused, the one used longest ago comes back and a warning
   appears in `daily_briefing.warnings`. At 1 a day, each file needs about 30
   lessons for a month without repeats. Lowering `per_day` applies on the next
@@ -284,6 +299,12 @@ before it's published.
   `market_history` is a single entry or `null`.
 - Any lesson field in `daily_briefing`, `market_history`, or `company_of_the_day` can be `null`.
 - `market_history.source` is `Library` or `Wikipedia`; `url` is set for Wikipedia.
+- Lessons and companies carry any optional learning fields from the library
+  (`check_question`, `check_answer`, `related`, `go_deeper`, `difficulty`, `track`).
+- `daily_briefing.library`: every valid lesson in pick order (`finance_alpha`,
+  `investing_concept`, `fun_fact`, `market_history`, `companies`; companies
+  without SEC numbers). The app uses it for "Next lesson" and Related links.
+- `daily_briefing.library_runway`: `{file: {total, unused, days_left}}` for the rotating files.
 - `more_from_this_day`: up to 3; `[]` when there are none. `interesting_read` can be `null`.
 - `sec` is `null` for private companies, or when SEC has no annual numbers or
   failed (then use `numbers_as_of`). Any number SEC didn't report is `null`;

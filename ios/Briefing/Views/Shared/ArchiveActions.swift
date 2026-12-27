@@ -53,6 +53,15 @@ struct ArchiveActions: View {
         Button {
             let entry = Archive.entry(for: shown, in: context)
             entry.isRead.toggle()
+            // Reading something schedules its review cards; un-reading stops them.
+            // readAt feeds the streak on the Briefing tab.
+            if entry.isRead {
+                entry.readAt = .now
+                Review.markedRead(entry, hasQuestion: entry.check != nil)
+            } else {
+                entry.readAt = nil
+                Review.markedUnread(entry)
+            }
             try? context.save()
         } label: {
             Label(isRead ? "Read" : "Mark read",

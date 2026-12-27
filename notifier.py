@@ -79,3 +79,23 @@ def send_alerts(new_items, config):
 
     log.info("Alerts: sent %d of %d", sent, len(to_alert))
     return sent
+
+
+def send_text(text, config):
+    """Post one plain message to Discord (e.g. "your lesson library is running
+    low"). Returns True if it was sent. Never raises; no secret = skipped."""
+    webhook_url = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
+    if not webhook_url:
+        log.info("Discord: DISCORD_WEBHOOK_URL isn't set, so skipping: %s", text[:80])
+        return False
+    try:
+        response = requests.post(
+            webhook_url,
+            json={"content": text},
+            headers={"User-Agent": net.user_agent("feed", config.get("settings", {}))},
+            timeout=config.get("settings", {}).get("request_timeout", 20),
+        )
+        return response.status_code in (200, 204)
+    except requests.RequestException as error:
+        log.warning("Discord: couldn't reach it (%s)", type(error).__name__)
+        return False

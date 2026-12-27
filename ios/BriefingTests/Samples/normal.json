@@ -14,7 +14,9 @@
       "requirements_text": null,
       "published_at": "2026-12-26T23:40:31Z",
       "expires_at": "2026-12-27T07:59:00Z",
-      "urgency_score": 4
+      "urgency_score": 4,
+      "tags": [],
+      "states": []
     },
     {
       "id": "cd820b344fca",
@@ -32,7 +34,9 @@
       "requirements_text": null,
       "published_at": "2026-12-24T19:20:15Z",
       "expires_at": null,
-      "urgency_score": 4
+      "urgency_score": 4,
+      "tags": [],
+      "states": []
     }
   ],
   "daily_briefing": {
@@ -53,14 +57,26 @@
           "Read the full terms: what counts as a direct deposit, the deadline, and how long the account must stay open.",
           "Check for monthly fees and how to waive them.",
           "Set a calendar reminder for the deadline and for when it's safe to close the account.",
-          "Keep a simple log of every bonus you open (Phase 6 will add a tracker for this)."
+          "Keep a simple log of every bonus you open: the bank, the date you opened it, the requirement, and the date you can close it."
         ],
         "risks_and_catches": [
           "Monthly fees can eat the bonus if you don't meet the waiver rules.",
           "Closing early can mean an early-closure fee or losing the bonus.",
           "Some banks check ChexSystems; opening many accounts quickly can get you denied.",
           "The bonus is taxable, and the bank will send you a 1099-INT."
-        ]
+        ],
+        "check_question": "A $300 bank bonus, and you're in the 22% federal tax bracket. Roughly how much do you keep, and why?",
+        "check_answer": "About $234. The bonus counts as interest income, so about $66 goes to federal tax.",
+        "related": [
+          "fa-002"
+        ],
+        "go_deeper": [
+          {
+            "title": "Doctor of Credit: best bank bonuses",
+            "url": "https://www.doctorofcredit.com/best-bank-account-bonuses/"
+          }
+        ],
+        "difficulty": "beginner"
       },
       {
         "id": "fa-002",
@@ -84,7 +100,24 @@
           "No benefit if your state has no income tax.",
           "Your money is locked up until maturity unless you sell (at a brokerage) at the market price.",
           "Rates change: a savings rate can rise or fall while your T-bill rate is fixed."
-        ]
+        ],
+        "check_question": "Savings pays 4.20%, a T-bill pays 4.00%, and your state income tax is 9%. Which pays more after state tax?",
+        "check_answer": "The T-bill. Savings drops to 4.20% x 0.91 = 3.82% after state tax, while T-bill interest is exempt from state tax and stays 4.00%.",
+        "related": [
+          "fa-001",
+          "ic-002"
+        ],
+        "go_deeper": [
+          {
+            "title": "TreasuryDirect: Treasury bills",
+            "url": "https://www.treasurydirect.gov/marketable-securities/treasury-bills/"
+          },
+          {
+            "title": "Wikipedia: U.S. Treasury securities",
+            "url": "https://en.wikipedia.org/wiki/United_States_Treasury_security"
+          }
+        ],
+        "difficulty": "intermediate"
       }
     ],
     "investing_concept": [
@@ -94,7 +127,23 @@
         "category_tag": "costs",
         "plain_english_summary": "A fund's expense ratio is the yearly fee it takes as a percentage of your money. It's taken out quietly, so you never get a bill, but it comes out of your returns every single year.",
         "real_world_example": "Put $10,000 in for 30 years at a 7% yearly return. With a 0.03% fee you'd end with about $75,500. With a 1.00% fee, about $57,400. That one percentage point costs about $18,000.",
-        "key_takeaway": "Small fees compound just like returns do. Check the expense ratio before you buy any fund."
+        "key_takeaway": "Small fees compound just like returns do. Check the expense ratio before you buy any fund.",
+        "check_question": "Why does a 1% expense ratio cost much more than 1% of your money over 30 years?",
+        "check_answer": "The fee is taken every year, so it compounds like returns do. On $10,000 at 7% for 30 years it costs about $18,000 more than a 0.03% fund.",
+        "related": [
+          "ic-002"
+        ],
+        "go_deeper": [
+          {
+            "title": "Investor.gov: expense ratio",
+            "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/expense-ratio"
+          },
+          {
+            "title": "Wikipedia: Expense ratio",
+            "url": "https://en.wikipedia.org/wiki/Expense_ratio"
+          }
+        ],
+        "difficulty": "beginner"
       },
       {
         "id": "ic-002",
@@ -102,7 +151,24 @@
         "category_tag": "growth",
         "plain_english_summary": "Divide 72 by a yearly growth rate to estimate how many years it takes money to double. It works for returns, inflation and debt.",
         "real_world_example": "At 8% a year, money doubles in about 72 / 8 = 9 years. A credit card charging 24% doubles a balance you leave unpaid in about 3 years.",
-        "key_takeaway": "Use it for quick gut checks: the rate matters a lot more than it looks."
+        "key_takeaway": "Use it for quick gut checks: the rate matters a lot more than it looks.",
+        "check_question": "Using the Rule of 72, how long does an unpaid credit card balance at 24% a year take to double?",
+        "check_answer": "About 3 years: 72 / 24 = 3.",
+        "related": [
+          "ic-001",
+          "fa-002"
+        ],
+        "go_deeper": [
+          {
+            "title": "Wikipedia: Rule of 72",
+            "url": "https://en.wikipedia.org/wiki/Rule_of_72"
+          },
+          {
+            "title": "Investor.gov: compound interest calculator",
+            "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"
+          }
+        ],
+        "difficulty": "beginner"
       }
     ],
     "fun_fact": [
@@ -111,14 +177,38 @@
         "headline": "The New York Stock Exchange started under a tree",
         "the_fact": "On May 17, 1792, 24 stockbrokers signed the Buttonwood Agreement, named after the buttonwood tree on Wall Street where they reportedly traded. It set rules for trading with each other and their commissions.",
         "why_its_interesting": "One of the world's biggest stock exchanges began as a two-sentence agreement between a couple dozen traders.",
-        "category": "markets"
+        "category": "markets",
+        "check_question": "What was the Buttonwood Agreement?",
+        "check_answer": "The May 17, 1792 agreement among 24 stockbrokers that set rules for trading and commissions: the start of the New York Stock Exchange.",
+        "related": [
+          "mh-001"
+        ],
+        "go_deeper": [
+          {
+            "title": "Wikipedia: Buttonwood Agreement",
+            "url": "https://en.wikipedia.org/wiki/Buttonwood_Agreement"
+          }
+        ],
+        "difficulty": "beginner"
       },
       {
         "id": "ff-002",
         "headline": "The first general-purpose charge card was for restaurants",
         "the_fact": "Diners Club launched in 1950, letting members pay at participating restaurants with a card and settle up later. Company lore says the idea came after founder Frank McNamara forgot his wallet at dinner.",
         "why_its_interesting": "It was a charge card (paid in full each month), the ancestor of the credit cards behind today's sign-up bonuses.",
-        "category": "credit cards"
+        "category": "credit cards",
+        "check_question": "How was the 1950 Diners Club card different from most credit cards today?",
+        "check_answer": "It was a charge card: members paid the full balance each month instead of carrying debt.",
+        "related": [
+          "co-002"
+        ],
+        "go_deeper": [
+          {
+            "title": "Wikipedia: Diners Club International",
+            "url": "https://en.wikipedia.org/wiki/Diners_Club_International"
+          }
+        ],
+        "difficulty": "beginner"
       }
     ],
     "market_history": {
@@ -162,7 +252,316 @@
       "investing_concept: only 2 lesson(s), so only 2 shown today. Add more lessons.",
       "fun_fact: only 2 lesson(s), so only 2 shown today. Add more lessons.",
       "companies: only 2 lesson(s), so only 2 shown today. Add more lessons."
-    ]
+    ],
+    "library_runway": {
+      "finance_alpha": {
+        "total": 2,
+        "unused": 0,
+        "days_left": 0
+      },
+      "investing_concept": {
+        "total": 2,
+        "unused": 1,
+        "days_left": 1
+      },
+      "fun_fact": {
+        "total": 2,
+        "unused": 1,
+        "days_left": 1
+      },
+      "companies": {
+        "total": 2,
+        "unused": 1,
+        "days_left": 1
+      }
+    },
+    "library": {
+      "finance_alpha": [
+        {
+          "id": "fa-001",
+          "title": "Bank bonuses: getting paid to open a checking account",
+          "hook": "Banks regularly pay a few hundred dollars just for opening an account and routing your paycheck there.",
+          "how_it_works": "Banks spend money to win new customers, and a cash bonus is one way they do it. You open the account, meet the requirements (usually a set amount of direct deposits within a deadline), and the bonus lands in your account. The bonus counts as interest income, so it's taxable.",
+          "real_numbers_example": [
+            "Example offer: $300 bonus for $1,000+ in direct deposits within 90 days.",
+            "You send part of your paycheck to the new account. You don't spend anything extra.",
+            "The bonus is taxed like interest. In a 22% federal tax bracket that's about $66.",
+            "You keep roughly $234 for an hour or two of setup."
+          ],
+          "action_steps": [
+            "Read the full terms: what counts as a direct deposit, the deadline, and how long the account must stay open.",
+            "Check for monthly fees and how to waive them.",
+            "Set a calendar reminder for the deadline and for when it's safe to close the account.",
+            "Keep a simple log of every bonus you open: the bank, the date you opened it, the requirement, and the date you can close it."
+          ],
+          "risks_and_catches": [
+            "Monthly fees can eat the bonus if you don't meet the waiver rules.",
+            "Closing early can mean an early-closure fee or losing the bonus.",
+            "Some banks check ChexSystems; opening many accounts quickly can get you denied.",
+            "The bonus is taxable, and the bank will send you a 1099-INT."
+          ],
+          "check_question": "A $300 bank bonus, and you're in the 22% federal tax bracket. Roughly how much do you keep, and why?",
+          "check_answer": "About $234. The bonus counts as interest income, so about $66 goes to federal tax.",
+          "related": [
+            "fa-002"
+          ],
+          "go_deeper": [
+            {
+              "title": "Doctor of Credit: best bank bonuses",
+              "url": "https://www.doctorofcredit.com/best-bank-account-bonuses/"
+            }
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "fa-002",
+          "title": "Treasury bills skip state income tax",
+          "hook": "A T-bill paying a little less than a savings account can still leave you with more money after taxes.",
+          "how_it_works": "Interest from U.S. Treasury bills is taxed federally but is exempt from state and local income tax. Savings account interest is taxed by both. If you live in a state with income tax, compare rates after state tax, not before.",
+          "real_numbers_example": [
+            "Example rates: savings account 4.20%, 3-month T-bill 4.00%.",
+            "Your state income tax rate: 9%.",
+            "Savings after state tax: 4.20% x (1 - 0.09) = 3.82%.",
+            "T-bill after state tax: still 4.00%, so it wins by about 0.18 percentage points.",
+            "Federal tax applies to both, so it doesn't change the comparison."
+          ],
+          "action_steps": [
+            "Look up your state income tax rate.",
+            "Compare today's T-bill yield with your savings rate after state tax.",
+            "If you buy T-bills, decide between TreasuryDirect and a brokerage account.",
+            "Only use money you won't need before the bill matures."
+          ],
+          "risks_and_catches": [
+            "No benefit if your state has no income tax.",
+            "Your money is locked up until maturity unless you sell (at a brokerage) at the market price.",
+            "Rates change: a savings rate can rise or fall while your T-bill rate is fixed."
+          ],
+          "check_question": "Savings pays 4.20%, a T-bill pays 4.00%, and your state income tax is 9%. Which pays more after state tax?",
+          "check_answer": "The T-bill. Savings drops to 4.20% x 0.91 = 3.82% after state tax, while T-bill interest is exempt from state tax and stays 4.00%.",
+          "related": [
+            "fa-001",
+            "ic-002"
+          ],
+          "go_deeper": [
+            {
+              "title": "TreasuryDirect: Treasury bills",
+              "url": "https://www.treasurydirect.gov/marketable-securities/treasury-bills/"
+            },
+            {
+              "title": "Wikipedia: U.S. Treasury securities",
+              "url": "https://en.wikipedia.org/wiki/United_States_Treasury_security"
+            }
+          ],
+          "difficulty": "intermediate"
+        }
+      ],
+      "investing_concept": [
+        {
+          "id": "ic-001",
+          "title": "Expense ratios: the fee you never see",
+          "category_tag": "costs",
+          "plain_english_summary": "A fund's expense ratio is the yearly fee it takes as a percentage of your money. It's taken out quietly, so you never get a bill, but it comes out of your returns every single year.",
+          "real_world_example": "Put $10,000 in for 30 years at a 7% yearly return. With a 0.03% fee you'd end with about $75,500. With a 1.00% fee, about $57,400. That one percentage point costs about $18,000.",
+          "key_takeaway": "Small fees compound just like returns do. Check the expense ratio before you buy any fund.",
+          "check_question": "Why does a 1% expense ratio cost much more than 1% of your money over 30 years?",
+          "check_answer": "The fee is taken every year, so it compounds like returns do. On $10,000 at 7% for 30 years it costs about $18,000 more than a 0.03% fund.",
+          "related": [
+            "ic-002"
+          ],
+          "go_deeper": [
+            {
+              "title": "Investor.gov: expense ratio",
+              "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/expense-ratio"
+            },
+            {
+              "title": "Wikipedia: Expense ratio",
+              "url": "https://en.wikipedia.org/wiki/Expense_ratio"
+            }
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "ic-002",
+          "title": "The Rule of 72",
+          "category_tag": "growth",
+          "plain_english_summary": "Divide 72 by a yearly growth rate to estimate how many years it takes money to double. It works for returns, inflation and debt.",
+          "real_world_example": "At 8% a year, money doubles in about 72 / 8 = 9 years. A credit card charging 24% doubles a balance you leave unpaid in about 3 years.",
+          "key_takeaway": "Use it for quick gut checks: the rate matters a lot more than it looks.",
+          "check_question": "Using the Rule of 72, how long does an unpaid credit card balance at 24% a year take to double?",
+          "check_answer": "About 3 years: 72 / 24 = 3.",
+          "related": [
+            "ic-001",
+            "fa-002"
+          ],
+          "go_deeper": [
+            {
+              "title": "Wikipedia: Rule of 72",
+              "url": "https://en.wikipedia.org/wiki/Rule_of_72"
+            },
+            {
+              "title": "Investor.gov: compound interest calculator",
+              "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"
+            }
+          ],
+          "difficulty": "beginner"
+        }
+      ],
+      "fun_fact": [
+        {
+          "id": "ff-001",
+          "headline": "The New York Stock Exchange started under a tree",
+          "the_fact": "On May 17, 1792, 24 stockbrokers signed the Buttonwood Agreement, named after the buttonwood tree on Wall Street where they reportedly traded. It set rules for trading with each other and their commissions.",
+          "why_its_interesting": "One of the world's biggest stock exchanges began as a two-sentence agreement between a couple dozen traders.",
+          "category": "markets",
+          "check_question": "What was the Buttonwood Agreement?",
+          "check_answer": "The May 17, 1792 agreement among 24 stockbrokers that set rules for trading and commissions: the start of the New York Stock Exchange.",
+          "related": [
+            "mh-001"
+          ],
+          "go_deeper": [
+            {
+              "title": "Wikipedia: Buttonwood Agreement",
+              "url": "https://en.wikipedia.org/wiki/Buttonwood_Agreement"
+            }
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "ff-002",
+          "headline": "The first general-purpose charge card was for restaurants",
+          "the_fact": "Diners Club launched in 1950, letting members pay at participating restaurants with a card and settle up later. Company lore says the idea came after founder Frank McNamara forgot his wallet at dinner.",
+          "why_its_interesting": "It was a charge card (paid in full each month), the ancestor of the credit cards behind today's sign-up bonuses.",
+          "category": "credit cards",
+          "check_question": "How was the 1950 Diners Club card different from most credit cards today?",
+          "check_answer": "It was a charge card: members paid the full balance each month instead of carrying debt.",
+          "related": [
+            "co-002"
+          ],
+          "go_deeper": [
+            {
+              "title": "Wikipedia: Diners Club International",
+              "url": "https://en.wikipedia.org/wiki/Diners_Club_International"
+            }
+          ],
+          "difficulty": "beginner"
+        }
+      ],
+      "market_history": [
+        {
+          "id": "mh-001",
+          "month_day": "10-19",
+          "year": 1987,
+          "headline": "Black Monday: the Dow falls 22.6% in one day",
+          "story": "On October 19, 1987, the Dow Jones Industrial Average fell 508 points, or 22.6%, still its largest one-day percentage drop. The selling started overseas and snowballed in New York. Computer-driven \"portfolio insurance\" strategies sold more as prices fell, making the drop worse. There was no single piece of bad news that explained it.",
+          "why_it_mattered": "It led to market-wide circuit breakers that pause trading during extreme drops. The market recovered its losses within about two years.",
+          "lesson_for_today": "Crashes can happen without warning. Investors who were diversified and didn't panic-sell recovered.",
+          "category": "crash",
+          "check_question": "What did Black Monday (October 19, 1987) lead to, and how long did the market take to recover?",
+          "check_answer": "Market-wide circuit breakers that pause trading during extreme drops. The market recovered its losses within about two years.",
+          "related": [
+            "ff-001",
+            "mh-002"
+          ],
+          "go_deeper": [
+            {
+              "title": "Wikipedia: Black Monday (1987)",
+              "url": "https://en.wikipedia.org/wiki/Black_Monday_(1987)"
+            },
+            {
+              "title": "Wikipedia: Trading curbs (circuit breakers)",
+              "url": "https://en.wikipedia.org/wiki/Trading_curb"
+            }
+          ],
+          "difficulty": "beginner",
+          "label": "Market history",
+          "source": "Library",
+          "url": null
+        },
+        {
+          "id": "mh-002",
+          "month_day": "09-15",
+          "year": 2008,
+          "headline": "Lehman Brothers files for bankruptcy",
+          "story": "On September 15, 2008, the 158-year-old investment bank Lehman Brothers filed for bankruptcy with more than $600 billion in assets, the largest bankruptcy filing in U.S. history. Lehman had borrowed heavily to bet on real estate and mortgage securities. When those lost value and no buyer or government rescue came, it ran out of cash. Credit markets froze around the world within days.",
+          "why_it_mattered": "It turned a U.S. housing downturn into a global financial panic, leading to bank bailouts and, later, the Dodd-Frank financial reforms.",
+          "lesson_for_today": "Leverage cuts both ways: borrowed money magnifies losses as fast as gains.",
+          "category": "bankruptcy",
+          "check_question": "Why did Lehman Brothers run out of cash in 2008?",
+          "check_answer": "It borrowed heavily to bet on real estate and mortgage securities. When they lost value and no buyer or rescue came, the losses wiped it out: leverage magnifies losses as fast as gains.",
+          "related": [
+            "mh-001"
+          ],
+          "go_deeper": [
+            {
+              "title": "Wikipedia: Bankruptcy of Lehman Brothers",
+              "url": "https://en.wikipedia.org/wiki/Bankruptcy_of_Lehman_Brothers"
+            }
+          ],
+          "difficulty": "intermediate",
+          "label": "Market history",
+          "source": "Library",
+          "url": null
+        }
+      ],
+      "companies": [
+        {
+          "id": "co-001",
+          "name": "Costco Wholesale",
+          "ticker": "COST",
+          "industry": "Retail",
+          "what_it_does": "Runs membership-only warehouse stores that sell a limited range of products in bulk at low prices, plus gas, pharmacy, travel and online sales.",
+          "how_it_makes_money": "Two ways. It sells goods at a small markup: $269.9 billion of net sales in FY2025. And it charges membership fees: about $5.3 billion. The fees are small next to sales, but they equal roughly two-thirds of its $8.1 billion net income, which is why renewal rates matter so much.",
+          "biggest_costs": "The merchandise itself (most of every sales dollar, because markups are deliberately low), then employee wages and benefits and the cost of running the warehouses.",
+          "debt_and_capital_structure": "About $5.7 billion of long-term debt (not counting the portion due within a year) at August 31, 2025. It issued no new long-term debt in FY2025. Small next to its yearly profit.",
+          "interesting_fact": "The $1.50 hot dog and soda combo has cost the same since 1985.",
+          "numbers_as_of": "FY2025",
+          "annual_report_url": "https://s201.q4cdn.com/287523651/files/doc_financials/2025/ar/COST-Annual-Report-2025.pdf",
+          "check_question": "Costco's membership fees are small next to its sales. Why do they matter so much?",
+          "check_answer": "About $5.3 billion of fees equals roughly two-thirds of its $8.1 billion net income, so membership renewals drive its profit.",
+          "related": [
+            "co-002",
+            "ic-001"
+          ],
+          "go_deeper": [
+            {
+              "title": "Wikipedia: Costco",
+              "url": "https://en.wikipedia.org/wiki/Costco"
+            }
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "co-002",
+          "name": "Visa",
+          "ticker": "V",
+          "industry": "Payments",
+          "what_it_does": "Runs the network that moves card payments between the bank that issued your card and the store's bank. Visa doesn't issue cards or lend money: the banks do that and carry the credit risk.",
+          "how_it_makes_money": "Fees on the volume of payments made with Visa cards (service revenue, $17.5 billion) and fees for processing each transaction (data processing revenue, $20.0 billion), plus fees on cross-border payments. Net revenue was $40.0 billion in FY2025 and GAAP net income $20.1 billion: about half of every revenue dollar became profit.",
+          "biggest_costs": "Incentives paid to banks and merchants to choose Visa (subtracted from revenue), employees, marketing and legal costs. FY2025 GAAP results included about $2.5 billion of special items tied to a litigation provision.",
+          "debt_and_capital_structure": "About $25.2 billion of debt at September 30, 2025: $5.6 billion due within a year and $19.6 billion long-term, up from $20.8 billion a year earlier. Modest next to about $20 billion of yearly profit.",
+          "interesting_fact": "Visa processed 257.5 billion transactions in FY2025, about 700 million a day.",
+          "numbers_as_of": "FY2025",
+          "annual_report_url": "https://s29.q4cdn.com/385744025/files/doc_downloads/2025/Visa-Fiscal-2025-Annual-Report.pdf",
+          "check_question": "Does Visa lend money to the people who use its cards?",
+          "check_answer": "No. Visa runs the payment network. The banks that issue the cards lend the money and carry the credit risk.",
+          "related": [
+            "ff-002",
+            "co-001"
+          ],
+          "go_deeper": [
+            {
+              "title": "Wikipedia: Visa Inc.",
+              "url": "https://en.wikipedia.org/wiki/Visa_Inc."
+            },
+            {
+              "title": "Wikipedia: Interchange fee",
+              "url": "https://en.wikipedia.org/wiki/Interchange_fee"
+            }
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    }
   },
   "company_of_the_day": [
     {
@@ -209,7 +608,20 @@
           "description": "10-K",
           "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000030/cost-10k.htm"
         }
-      ]
+      ],
+      "check_question": "Costco's membership fees are small next to its sales. Why do they matter so much?",
+      "check_answer": "About $5.3 billion of fees equals roughly two-thirds of its $8.1 billion net income, so membership renewals drive its profit.",
+      "related": [
+        "co-002",
+        "ic-001"
+      ],
+      "go_deeper": [
+        {
+          "title": "Wikipedia: Costco",
+          "url": "https://en.wikipedia.org/wiki/Costco"
+        }
+      ],
+      "difficulty": "beginner"
     },
     {
       "id": "co-002",
@@ -224,7 +636,24 @@
       "numbers_as_of": "FY2025",
       "annual_report_url": "https://s29.q4cdn.com/385744025/files/doc_downloads/2025/Visa-Fiscal-2025-Annual-Report.pdf",
       "sec": null,
-      "recent_filings": []
+      "recent_filings": [],
+      "check_question": "Does Visa lend money to the people who use its cards?",
+      "check_answer": "No. Visa runs the payment network. The banks that issue the cards lend the money and carry the credit risk.",
+      "related": [
+        "ff-002",
+        "co-001"
+      ],
+      "go_deeper": [
+        {
+          "title": "Wikipedia: Visa Inc.",
+          "url": "https://en.wikipedia.org/wiki/Visa_Inc."
+        },
+        {
+          "title": "Wikipedia: Interchange fee",
+          "url": "https://en.wikipedia.org/wiki/Interchange_fee"
+        }
+      ],
+      "difficulty": "intermediate"
     }
   ],
   "health": {

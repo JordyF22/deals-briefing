@@ -46,6 +46,19 @@ struct BriefingView: View {
                     }
                 }
             }
+            .navigationDestination(for: LibraryPage.self) { page in
+                // A lesson opened with "Next lesson".
+                let match = briefing?.library?.items(for: page.kind).first { Self.key($0) == page.key }
+                if let match {
+                    ReaderView(item: match, date: Archive.today())
+                } else {
+                    ContentUnavailableView("This lesson is gone",
+                                           systemImage: "books.vertical",
+                                           description: Text("It's no longer in the lesson library."))
+                        .foregroundStyle(Theme.text)
+                        .screenBackground()
+                }
+            }
             .navigationDestination(for: BriefingPage.self) { page in
                 // Find the lesson that was tapped (it may be gone if the feed changed).
                 let items = briefing?.items(for: page.kind) ?? []
@@ -74,6 +87,12 @@ struct BriefingView: View {
                 .monospacedDigit()
         }
 
+        // Your streak (and on Sundays, a recap of the week).
+        StreakCard()
+
+        // Review cards due today (lessons you read 1, 3, 7 or 21 days ago).
+        ReviewDueCard()
+
         // Wikipedia's featured article, above the section switcher.
         if let read = briefing.interestingRead {
             InterestingReadCard(read: read) { openLink = SafariLink(read.url) }
@@ -98,10 +117,37 @@ struct BriefingView: View {
             EmptySectionCard(kind: selected)
         }
 
+        // Want more? Open the next lesson you haven't read from the library.
+        NextLessonRow(kind: selected, next: nextLesson(in: briefing, kind: selected),
+                      unread: unreadCount(in: briefing, kind: selected))
+
         // Under the Market History card: other finance events from today's date.
         if selected == .history, !briefing.moreFromThisDay.isEmpty {
             MoreFromThisDayCard(events: briefing.moreFromThisDay) { openLink = SafariLink($0) }
         }
+    }
+
+    /// The archive key of a lesson ("finance:fa-001").
+    private static func key(_ item: BriefingItem) -> String {
+        ShownItem(item, date: "")?.key ?? ""
+    }
+
+    /// Lessons in this section's library that you haven't marked read,
+    /// leaving out today's (it's already on screen), in library order.
+    private func unreadLessons(in briefing: DailyBriefing, kind: BriefingKind) -> [BriefingItem] {
+        let todayKeys = Set(briefing.items(for: kind).map { Self.key($0) })
+        return (briefing.library?.items(for: kind) ?? []).filter {
+            let key = Self.key($0)
+            return !todayKeys.contains(key) && !readKeys.contains(key)
+        }
+    }
+
+    private func nextLesson(in briefing: DailyBriefing, kind: BriefingKind) -> LibraryPage? {
+        unreadLessons(in: briefing, kind: kind).first.map { LibraryPage(kind: kind, key: Self.key($0)) }
+    }
+
+    private func unreadCount(in briefing: DailyBriefing, kind: BriefingKind) -> Int {
+        unreadLessons(in: briefing, kind: kind).count
     }
 
     // "2026-12-27" -> "Sunday, December 27"
@@ -113,5 +159,40 @@ struct BriefingView: View {
         var style = Date.FormatStyle.dateTime.weekday(.wide).month(.wide).day()
         style.timeZone = .gmt
         return date.formatted(style)
+    }
+}
+
+/// "Next lesson" under today's card: opens the next unread lesson in this
+/// section's library, or says you've read them all.
+private struct NextLessonRow: View {
+    let kind: BriefingKind
+    let next: LibraryPage?
+    let unread: Int
+
+    var body: some View {
+        if let next {
+            NavigationLink(value: next) {
+                HStack {
+                    Label("Next lesson", systemImage: "forward.fill")
+                        .font(.subheadline.weight(.semibold))
+                    Spacer()
+                    Text("\(unread) unread")
+                        .font(.caption)
+                        .monospacedDigit()
+                        .foregroundStyle(Theme.secondary)
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
+                }
+                .foregroundStyle(kind.color)
+                .padding(14)
+                .background(kind.color.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
+            }
+            .buttonStyle(.plain)
+        } else {
+            Label("You've read every \(kind.shortName.lowercased()) lesson in the library. New ones show up as you add them.",
+                  systemImage: "checkmark.seal")
+                .font(.footnote)
+                .foregroundStyle(Theme.secondary)
+        }
     }
 }

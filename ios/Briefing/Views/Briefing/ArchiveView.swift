@@ -140,6 +140,14 @@ private struct ArchiveRow: View {
                 .font(.caption)
                 .monospacedDigit()
                 .foregroundStyle(Theme.secondary)
+                // Your own words, if you wrote any: the Archive is your notebook.
+                if let takeaway = entry.takeaway {
+                    Text("“\(takeaway)”")
+                        .font(.subheadline.italic())
+                        .foregroundStyle(Theme.green)
+                        .lineLimit(3)
+                        .multilineTextAlignment(.leading)
+                }
             }
             Spacer(minLength: 0)
             VStack(spacing: 6) {

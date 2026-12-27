@@ -5,7 +5,23 @@
     "category_tag": "costs",
     "plain_english_summary": "A fund's expense ratio is the yearly fee it takes as a percentage of your money. It's taken out quietly, so you never get a bill, but it comes out of your returns every single year.",
     "real_world_example": "Put $10,000 in for 30 years at a 7% yearly return. With a 0.03% fee you'd end with about $75,500. With a 1.00% fee, about $57,400. That one percentage point costs about $18,000.",
-    "key_takeaway": "Small fees compound just like returns do. Check the expense ratio before you buy any fund."
+    "key_takeaway": "Small fees compound just like returns do. Check the expense ratio before you buy any fund.",
+    "check_question": "Why does a 1% expense ratio cost much more than 1% of your money over 30 years?",
+    "check_answer": "The fee is taken every year, so it compounds like returns do. On $10,000 at 7% for 30 years it costs about $18,000 more than a 0.03% fund.",
+    "related": [
+      "ic-002"
+    ],
+    "go_deeper": [
+      {
+        "title": "Investor.gov: expense ratio",
+        "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/expense-ratio"
+      },
+      {
+        "title": "Wikipedia: Expense ratio",
+        "url": "https://en.wikipedia.org/wiki/Expense_ratio"
+      }
+    ],
+    "difficulty": "beginner"
   },
   {
     "id": "ic-002",
@@ -13,6 +29,23 @@
     "category_tag": "growth",
     "plain_english_summary": "Divide 72 by a yearly growth rate to estimate how many years it takes money to double. It works for returns, inflation and debt.",
     "real_world_example": "At 8% a year, money doubles in about 72 / 8 = 9 years. A credit card charging 24% doubles a balance you leave unpaid in about 3 years.",
-    "key_takeaway": "Use it for quick gut checks: the rate matters a lot more than it looks."
+    "key_takeaway": "Use it for quick gut checks: the rate matters a lot more than it looks.",
+    "check_question": "Using the Rule of 72, how long does an unpaid credit card balance at 24% a year take to double?",
+    "check_answer": "About 3 years: 72 / 24 = 3.",
+    "related": [
+      "ic-001",
+      "fa-002"
+    ],
+    "go_deeper": [
+      {
+        "title": "Wikipedia: Rule of 72",
+        "url": "https://en.wikipedia.org/wiki/Rule_of_72"
+      },
+      {
+        "title": "Investor.gov: compound interest calculator",
+        "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"
+      }
+    ],
+    "difficulty": "beginner"
   }
 ]

@@ -241,6 +241,42 @@
         },
         "warnings": {
           "$ref": "#/$defs/text_list"
+        },
+        "library_runway": {
+          "type": "object",
+          "description": "Per lesson file: total lessons, never-used ones, and days of new lessons left",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "total",
+              "unused",
+              "days_left"
+            ],
+            "properties": {
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unused": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "days_left": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "library": {
+          "type": "object",
+          "description": "Every lesson in each file plus companies (no SEC numbers), in pick order: for the app's Next lesson button and Related links",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
         }
       }
     },

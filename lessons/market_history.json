@@ -7,7 +7,24 @@
     "story": "On October 19, 1987, the Dow Jones Industrial Average fell 508 points, or 22.6%, still its largest one-day percentage drop. The selling started overseas and snowballed in New York. Computer-driven \"portfolio insurance\" strategies sold more as prices fell, making the drop worse. There was no single piece of bad news that explained it.",
     "why_it_mattered": "It led to market-wide circuit breakers that pause trading during extreme drops. The market recovered its losses within about two years.",
     "lesson_for_today": "Crashes can happen without warning. Investors who were diversified and didn't panic-sell recovered.",
-    "category": "crash"
+    "category": "crash",
+    "check_question": "What did Black Monday (October 19, 1987) lead to, and how long did the market take to recover?",
+    "check_answer": "Market-wide circuit breakers that pause trading during extreme drops. The market recovered its losses within about two years.",
+    "related": [
+      "ff-001",
+      "mh-002"
+    ],
+    "go_deeper": [
+      {
+        "title": "Wikipedia: Black Monday (1987)",
+        "url": "https://en.wikipedia.org/wiki/Black_Monday_(1987)"
+      },
+      {
+        "title": "Wikipedia: Trading curbs (circuit breakers)",
+        "url": "https://en.wikipedia.org/wiki/Trading_curb"
+      }
+    ],
+    "difficulty": "beginner"
   },
   {
     "id": "mh-002",
@@ -17,6 +34,18 @@
     "story": "On September 15, 2008, the 158-year-old investment bank Lehman Brothers filed for bankruptcy with more than $600 billion in assets, the largest bankruptcy filing in U.S. history. Lehman had borrowed heavily to bet on real estate and mortgage securities. When those lost value and no buyer or government rescue came, it ran out of cash. Credit markets froze around the world within days.",
     "why_it_mattered": "It turned a U.S. housing downturn into a global financial panic, leading to bank bailouts and, later, the Dodd-Frank financial reforms.",
     "lesson_for_today": "Leverage cuts both ways: borrowed money magnifies losses as fast as gains.",
-    "category": "bankruptcy"
+    "category": "bankruptcy",
+    "check_question": "Why did Lehman Brothers run out of cash in 2008?",
+    "check_answer": "It borrowed heavily to bet on real estate and mortgage securities. When they lost value and no buyer or rescue came, the losses wiped it out: leverage magnifies losses as fast as gains.",
+    "related": [
+      "mh-001"
+    ],
+    "go_deeper": [
+      {
+        "title": "Wikipedia: Bankruptcy of Lehman Brothers",
+        "url": "https://en.wikipedia.org/wiki/Bankruptcy_of_Lehman_Brothers"
+      }
+    ],
+    "difficulty": "intermediate"
   }
 ]

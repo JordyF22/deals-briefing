@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 // Full-screen scrolling reader that shows every field of one lesson.
@@ -5,6 +6,7 @@ struct ReaderView: View {
     let item: BriefingItem
     let date: String?           // the briefing day it's from (for the archive)
     @State private var openLink: SafariLink?
+    @Environment(\.modelContext) private var context
 
     var body: some View {
         ScrollView {
@@ -16,9 +18,13 @@ struct ReaderView: View {
                 case .history(let event): history(event)
                 }
 
+                // Related lessons and "Go deeper" links (if the lesson has any).
+                MoreToLearn(related: item.relatedIDs, links: item.goDeeperLinks)
+
                 // Save to Vault / Mark read, at the bottom of every lesson.
                 if let shown = ShownItem(item, date: date ?? Archive.today()) {
                     Divider().overlay(Theme.border)
+                    TakeawayBox(shown: shown)
                     ArchiveActions(shown: shown)
                 }
             }
@@ -29,6 +35,13 @@ struct ReaderView: View {
         .screenBackground()
         .navigationBarTitleDisplayMode(.inline)
         .readerTopBar()             // blurred top bar: the back button never sits on text
+        // Every lesson you open goes in the Archive (lessons from "Next lesson" too).
+        .task {
+            if let shown = ShownItem(item, date: date ?? Archive.today()) {
+                _ = Archive.entry(for: shown, in: context)
+                try? context.save()
+            }
+        }
         .safariSheet($openLink)
     }
 
@@ -42,6 +55,7 @@ struct ReaderView: View {
                 .font(.largeTitle.weight(.bold))
                 .foregroundStyle(Theme.text)
                 .monospacedDigit()
+            LevelChips(difficulty: item.difficulty, track: item.track)
         }
     }
 

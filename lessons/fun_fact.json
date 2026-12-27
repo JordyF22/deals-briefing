@@ -4,13 +4,37 @@
     "headline": "The New York Stock Exchange started under a tree",
     "the_fact": "On May 17, 1792, 24 stockbrokers signed the Buttonwood Agreement, named after the buttonwood tree on Wall Street where they reportedly traded. It set rules for trading with each other and their commissions.",
     "why_its_interesting": "One of the world's biggest stock exchanges began as a two-sentence agreement between a couple dozen traders.",
-    "category": "markets"
+    "category": "markets",
+    "check_question": "What was the Buttonwood Agreement?",
+    "check_answer": "The May 17, 1792 agreement among 24 stockbrokers that set rules for trading and commissions: the start of the New York Stock Exchange.",
+    "related": [
+      "mh-001"
+    ],
+    "go_deeper": [
+      {
+        "title": "Wikipedia: Buttonwood Agreement",
+        "url": "https://en.wikipedia.org/wiki/Buttonwood_Agreement"
+      }
+    ],
+    "difficulty": "beginner"
   },
   {
     "id": "ff-002",
     "headline": "The first general-purpose charge card was for restaurants",
     "the_fact": "Diners Club launched in 1950, letting members pay at participating restaurants with a card and settle up later. Company lore says the idea came after founder Frank McNamara forgot his wallet at dinner.",
     "why_its_interesting": "It was a charge card (paid in full each month), the ancestor of the credit cards behind today's sign-up bonuses.",
-    "category": "credit cards"
+    "category": "credit cards",
+    "check_question": "How was the 1950 Diners Club card different from most credit cards today?",
+    "check_answer": "It was a charge card: members paid the full balance each month instead of carrying debt.",
+    "related": [
+      "co-002"
+    ],
+    "go_deeper": [
+      {
+        "title": "Wikipedia: Diners Club International",
+        "url": "https://en.wikipedia.org/wiki/Diners_Club_International"
+      }
+    ],
+    "difficulty": "beginner"
   }
 ]

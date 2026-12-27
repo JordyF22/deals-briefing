@@ -68,6 +68,13 @@ struct BriefingPage: Hashable {
     let index: Int
 }
 
+/// A lesson opened with "Next lesson": its section and archive key
+/// ("finance:fa-002"), looked up in the feed's lesson library.
+struct LibraryPage: Hashable {
+    let kind: BriefingKind
+    let key: String
+}
+
 extension DailyBriefing {
     /// The lessons in one section: up to 3 for finance, investing and fun fact;
     /// 0 or 1 for history.

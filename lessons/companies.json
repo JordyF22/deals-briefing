@@ -10,7 +10,20 @@
     "debt_and_capital_structure": "About $5.7 billion of long-term debt (not counting the portion due within a year) at August 31, 2025. It issued no new long-term debt in FY2025. Small next to its yearly profit.",
     "interesting_fact": "The $1.50 hot dog and soda combo has cost the same since 1985.",
     "numbers_as_of": "FY2025",
-    "annual_report_url": "https://s201.q4cdn.com/287523651/files/doc_financials/2025/ar/COST-Annual-Report-2025.pdf"
+    "annual_report_url": "https://s201.q4cdn.com/287523651/files/doc_financials/2025/ar/COST-Annual-Report-2025.pdf",
+    "check_question": "Costco's membership fees are small next to its sales. Why do they matter so much?",
+    "check_answer": "About $5.3 billion of fees equals roughly two-thirds of its $8.1 billion net income, so membership renewals drive its profit.",
+    "related": [
+      "co-002",
+      "ic-001"
+    ],
+    "go_deeper": [
+      {
+        "title": "Wikipedia: Costco",
+        "url": "https://en.wikipedia.org/wiki/Costco"
+      }
+    ],
+    "difficulty": "beginner"
   },
   {
     "id": "co-002",
@@ -23,6 +36,23 @@
     "debt_and_capital_structure": "About $25.2 billion of debt at September 30, 2025: $5.6 billion due within a year and $19.6 billion long-term, up from $20.8 billion a year earlier. Modest next to about $20 billion of yearly profit.",
     "interesting_fact": "Visa processed 257.5 billion transactions in FY2025, about 700 million a day.",
     "numbers_as_of": "FY2025",
-    "annual_report_url": "https://s29.q4cdn.com/385744025/files/doc_downloads/2025/Visa-Fiscal-2025-Annual-Report.pdf"
+    "annual_report_url": "https://s29.q4cdn.com/385744025/files/doc_downloads/2025/Visa-Fiscal-2025-Annual-Report.pdf",
+    "check_question": "Does Visa lend money to the people who use its cards?",
+    "check_answer": "No. Visa runs the payment network. The banks that issue the cards lend the money and carry the credit risk.",
+    "related": [
+      "ff-002",
+      "co-001"
+    ],
+    "go_deeper": [
+      {
+        "title": "Wikipedia: Visa Inc.",
+        "url": "https://en.wikipedia.org/wiki/Visa_Inc."
+      },
+      {
+        "title": "Wikipedia: Interchange fee",
+        "url": "https://en.wikipedia.org/wiki/Interchange_fee"
+      }
+    ],
+    "difficulty": "intermediate"
   }
 ]

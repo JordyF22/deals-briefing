@@ -29,6 +29,10 @@ final class ArchiveEntry {
     var isSaved = false                      // in the Vault
     var savedAt: Date?
     var isRead = false
+    var readAt: Date?                        // when you tapped "Mark read" (for the streak)
+    var reviewStage = 0                      // how many reviews in a row you got right (see Review.swift)
+    var nextReview: Date?                    // when it comes back as a review card; nil = not scheduled
+    var takeaway: String?                    // "My takeaway": your own words, written in the reader
 
     init(_ shown: ShownItem) {
         key = shown.key

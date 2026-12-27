@@ -184,3 +184,153 @@ struct ArchiveTests {
         #expect(ArchiveDate.short("not a date") == "not a date")
     }
 }
+
+struct ReviewTests {
+    private func entry() throws -> ArchiveEntry {
+        let feed = try FeedManager.decode(try sample("normal"))
+        let item = try #require(feed.dailyBriefing?.items(for: .finance).first)
+        return ArchiveEntry(try #require(ShownItem(item, date: "2026-12-27")))
+    }
+
+    private let noon = Date(timeIntervalSince1970: 1_798_372_800)   // a fixed day, so tests don't depend on today
+
+    @Test func readSchedulesFirstReviewTomorrowMorning() throws {
+        let card = try entry()
+        Review.markedRead(card, hasQuestion: true, now: noon)
+        #expect(card.nextReview == Review.day(after: noon, adding: 1))
+        #expect(!Review.isDue(card, now: noon))
+        #expect(Review.isDue(card, now: Review.day(after: noon, adding: 1)))
+    }
+
+    @Test func noQuestionNoReview() throws {
+        let card = try entry()
+        Review.markedRead(card, hasQuestion: false, now: noon)
+        #expect(card.nextReview == nil)
+    }
+
+    @Test func gotItWalksThroughTheGapsThenStops() throws {
+        let card = try entry()
+        Review.markedRead(card, hasQuestion: true, now: noon)
+        for gap in [3, 7, 21] {
+            Review.answered(card, gotIt: true, now: noon)
+            #expect(card.nextReview == Review.day(after: noon, adding: gap))
+        }
+        Review.answered(card, gotIt: true, now: noon)
+        #expect(card.nextReview == nil && card.reviewStage == 4)   // done
+    }
+
+    @Test func againStartsOver() throws {
+        let card = try entry()
+        Review.markedRead(card, hasQuestion: true, now: noon)
+        Review.answered(card, gotIt: true, now: noon)
+        Review.answered(card, gotIt: false, now: noon)
+        #expect(card.reviewStage == 0)
+        #expect(card.nextReview == Review.day(after: noon, adding: 1))
+        Review.markedUnread(card)
+        #expect(card.nextReview == nil)
+    }
+}
+
+struct WorkedExampleTests {
+    private func sec(revenue: Double? = nil, operatingIncome: Double? = nil, longTerm: Double? = nil,
+                     current: Double? = nil, total: Double? = nil, cash: Double? = nil) -> SecNumbers {
+        SecNumbers(fiscalYear: 2025, periodEnd: nil, form: "10-K", revenue: revenue,
+                   operatingIncome: operatingIncome, longTermDebt: longTerm, currentDebt: current,
+                   totalDebt: total, cash: cash, source: "SEC EDGAR", sourceUrl: nil)
+    }
+
+    @Test func operatingMargin() throws {
+        let example = try #require(sec(revenue: 254_500_000_000, operatingIncome: 9_300_000_000).operatingMarginExample)
+        #expect(example.working == "$9.3B ÷ $254.5B = 3.7%")
+        #expect(Money.short(5_816_000_000, decimals: 2) == "$5.82B")
+        #expect(Money.short(103_000_000, decimals: 2) == "$103M")
+        #expect(example.meaning.contains("4¢"))
+    }
+
+    @Test func debtVersusCash() throws {
+        // More cash than debt.
+        let rich = try #require(sec(total: 7_800_000_000, cash: 13_700_000_000).debtVersusCashExample)
+        #expect(rich.working == "$7.8B − $13.7B = -$5.9B")      // exact values: no extra zeros
+        #expect(rich.meaning.contains("$5.9B left"))
+        // More debt than cash; only long-term reported, and it says so.
+        let owes = try #require(sec(longTerm: 20_000_000_000, cash: 10_000_000_000).debtVersusCashExample)
+        #expect(owes.formula.hasPrefix("Long-term debt"))
+        #expect(owes.meaning.contains("2.0×"))
+    }
+
+    @Test func missingNumbersAreNeverGuessed() {
+        #expect(sec(revenue: 100).operatingMarginExample == nil)            // no operating income
+        #expect(sec(revenue: 0, operatingIncome: 5).operatingMarginExample == nil)
+        #expect(sec(total: 100).debtVersusCashExample == nil)               // no cash
+        #expect(sec(cash: 100).debtVersusCashExample == nil)                // no debt
+        #expect(sec().workedExamples.isEmpty)
+    }
+}
+
+struct StreakTests {
+    // Fixed calendar and dates so the tests don't depend on the phone or today.
+    private let calendar: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "America/New_York")!
+        return calendar
+    }()
+    private func day(_ d: Int, hour: Int = 12) -> Date {
+        calendar.date(from: DateComponents(year: 2026, month: 12, day: d, hour: hour))!
+    }
+
+    @Test func countsDaysInARow() {
+        let reads = [day(25), day(26, hour: 8), day(26, hour: 20), day(27)]   // two reads on the 26th = one day
+        #expect(Streak.current(readDates: reads, now: day(27, hour: 22), calendar: calendar) == 3)
+        #expect(Streak.readToday(readDates: reads, now: day(27, hour: 22), calendar: calendar))
+    }
+
+    @Test func notBrokenUntilADayIsMissed() {
+        let reads = [day(25), day(26)]
+        // Morning of the 27th, nothing read yet: still 2.
+        #expect(Streak.current(readDates: reads, now: day(27, hour: 9), calendar: calendar) == 2)
+        #expect(!Streak.readToday(readDates: reads, now: day(27, hour: 9), calendar: calendar))
+        // The 28th: the 27th was missed, so it's over.
+        #expect(Streak.current(readDates: reads, now: day(28), calendar: calendar) == 0)
+    }
+
+    @Test func weeklyRecap() {
+        let reads = [day(20), day(21), day(26), day(27)]
+        // 2026-12-27 is a Sunday; the week is the 21st through the 27th.
+        #expect(Streak.isSunday(day(27), calendar: calendar))
+        #expect(!Streak.isSunday(day(26), calendar: calendar))
+        #expect(Streak.readThisWeek(readDates: reads, now: day(27, hour: 23), calendar: calendar) == 3)
+    }
+}
+
+struct LearningFieldsTests {
+    // The optional learning fields come through from the sample feed.
+    @Test func decodesLearningFields() throws {
+        let feed = try FeedManager.decode(try sample("normal"))
+        let briefing = try #require(feed.dailyBriefing)
+        let lesson = try #require(briefing.financeAlpha.first)
+        #expect(lesson.checkQuestion != nil && lesson.checkAnswer != nil)
+        #expect(lesson.related == ["fa-002"])
+        #expect(lesson.goDeeper?.first?.url?.hasPrefix("https://") == true)
+        #expect(lesson.difficulty == "beginner")
+
+        let company = try #require(feed.companyOfTheDay.first)
+        #expect(company.difficulty != nil)
+        #expect(!(company.goDeeper ?? []).isEmpty)
+
+        // The full library (lessons and companies) and the runway.
+        let library = try #require(briefing.library)
+        #expect(library.financeAlpha.count == 2)
+        #expect(library.companies.count == 2)
+        #expect(briefing.libraryRunway["finance_alpha"]?.daysLeft == 0)
+    }
+
+    // A lesson without the optional fields still decodes (older lesson files).
+    @Test func optionalFieldsCanBeMissing() throws {
+        let json = #"{"id": "x", "title": "Plain lesson"}"#
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+        let lesson = try decoder.decode(FinanceAlpha.self, from: Data(json.utf8))
+        #expect(lesson.related == nil && lesson.goDeeper == nil && lesson.track == nil)
+        #expect(BriefingItem.finance(lesson).relatedIDs.isEmpty)
+    }
+}

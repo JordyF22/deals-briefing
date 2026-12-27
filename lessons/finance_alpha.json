@@ -21,7 +21,19 @@
       "Closing early can mean an early-closure fee or losing the bonus.",
       "Some banks check ChexSystems; opening many accounts quickly can get you denied.",
       "The bonus is taxable, and the bank will send you a 1099-INT."
-    ]
+    ],
+    "check_question": "A $300 bank bonus, and you're in the 22% federal tax bracket. Roughly how much do you keep, and why?",
+    "check_answer": "About $234. The bonus counts as interest income, so about $66 goes to federal tax.",
+    "related": [
+      "fa-002"
+    ],
+    "go_deeper": [
+      {
+        "title": "Doctor of Credit: best bank bonuses",
+        "url": "https://www.doctorofcredit.com/best-bank-account-bonuses/"
+      }
+    ],
+    "difficulty": "beginner"
   },
   {
     "id": "fa-002",
@@ -45,6 +57,23 @@
       "No benefit if your state has no income tax.",
       "Your money is locked up until maturity unless you sell (at a brokerage) at the market price.",
       "Rates change: a savings rate can rise or fall while your T-bill rate is fixed."
-    ]
+    ],
+    "check_question": "Savings pays 4.20%, a T-bill pays 4.00%, and your state income tax is 9%. Which pays more after state tax?",
+    "check_answer": "The T-bill. Savings drops to 4.20% x 0.91 = 3.82% after state tax, while T-bill interest is exempt from state tax and stays 4.00%.",
+    "related": [
+      "fa-001",
+      "ic-002"
+    ],
+    "go_deeper": [
+      {
+        "title": "TreasuryDirect: Treasury bills",
+        "url": "https://www.treasurydirect.gov/marketable-securities/treasury-bills/"
+      },
+      {
+        "title": "Wikipedia: U.S. Treasury securities",
+        "url": "https://en.wikipedia.org/wiki/United_States_Treasury_security"
+      }
+    ],
+    "difficulty": "intermediate"
   }
 ]

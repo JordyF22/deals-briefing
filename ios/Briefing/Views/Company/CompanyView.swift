@@ -197,12 +197,14 @@ struct CompanyCard: View {
                         Chip(text: industry)
                     }
                 }
+                LevelChips(difficulty: company.difficulty, track: company.track)
             }
 
             // Live numbers from SEC when we have them; otherwise the year your
             // library's text is from.
             if let sec = company.sec {
                 KeyNumbers(sec: sec) { onOpen(sec.sourceUrl) }
+                WorkedMath(sec: sec)
             } else if let asOf = company.numbersAsOf {
                 Label("As of \(asOf)", systemImage: "calendar")
                     .font(.footnote.weight(.semibold))
@@ -232,8 +234,12 @@ struct CompanyCard: View {
                 .controlSize(.large)
             }
 
+            // Related lessons and "Go deeper" links (if the company has any).
+            MoreToLearn(related: company.related ?? [], links: company.goDeeper ?? [])
+
             // Save to Vault / Mark read
             if let shown = ShownItem(company, date: date ?? Archive.today()) {
+                TakeawayBox(shown: shown)
                 ArchiveActions(shown: shown)
             }
         }
@@ -314,6 +320,44 @@ private struct KeyNumbers: View {
                         .foregroundStyle(Theme.secondary)
                 }
             }
+        }
+    }
+}
+
+/// "Do the math": operating margin and debt vs. cash, worked out step by step
+/// from the SEC numbers above. Hidden when SEC didn't report what's needed.
+private struct WorkedMath: View {
+    let sec: SecNumbers
+
+    var body: some View {
+        let examples = sec.workedExamples
+        if !examples.isEmpty {
+            VStack(alignment: .leading, spacing: 14) {
+                SectionHeading("Do the math", color: Theme.green)
+                ForEach(examples) { example in
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(example.title)
+                            .font(.headline)
+                            .foregroundStyle(Theme.text)
+                        Text(example.formula)
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(Theme.secondary)
+                        Text(example.working)
+                            .font(.body.weight(.bold).monospacedDigit())
+                            .foregroundStyle(Theme.green)
+                        Text(example.meaning)
+                            .font(.subheadline)
+                            .foregroundStyle(Theme.text)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                Text("Calculated from the SEC filing above.")
+                    .font(.caption2)
+                    .foregroundStyle(Theme.secondary)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.background.opacity(0.6), in: RoundedRectangle(cornerRadius: 12))
         }
     }
 }

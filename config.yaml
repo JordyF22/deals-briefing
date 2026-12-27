@@ -180,6 +180,9 @@ alerts:
 #   The first run at or after start_hour (in timezone) each day picks new
 #   lessons. Every later run that day reuses the same picks.
 #   per_day: how many finance, investing, fun fact and company picks per day.
+#   runway_warning_days: when a lesson file has fewer than this many days of
+#   never-used lessons left, a warning goes in the feed's health section and
+#   (once a day, at the pick) to Discord.
 #   history_window_days: if no market history entry matches today's date,
 #   use the closest one within this many days ("This week in market history").
 # -----------------------------------------------------------------------------
@@ -188,6 +191,7 @@ briefing:
   start_hour: 7
   per_day: 1        # one of each a day; past ones go to the app's Archive
   history_window_days: 3
+  runway_warning_days: 7   # warn (feed + Discord) when a file has fewer days of new lessons left
 
 # -----------------------------------------------------------------------------
 # Expiration -> expires_at

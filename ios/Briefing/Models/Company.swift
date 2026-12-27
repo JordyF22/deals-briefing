@@ -16,11 +16,18 @@ struct Company: Codable {
     let annualReportUrl: String?            // https link
     let sec: SecNumbers?                    // live numbers; nil if SEC had none or failed
     let recentFilings: [Filing]             // up to 3; [] when there are none
+    let checkQuestion: String?              // self-check for review cards (optional)
+    let checkAnswer: String?
+    let related: [String]?                  // ids of lessons to read next (optional)
+    let goDeeper: [LessonLink]?             // links for more reading (optional)
+    let difficulty: String?                 // beginner, intermediate, advanced (optional)
+    let track: String?                      // series name (optional)
 
     enum CodingKeys: String, CodingKey {
         case id, name, ticker, industry, whatItDoes, howItMakesMoney, biggestCosts,
              debtAndCapitalStructure, interestingFact, numbersAsOf, annualReportUrl,
-             sec, recentFilings
+             sec, recentFilings, checkQuestion, checkAnswer, related, goDeeper,
+             difficulty, track
     }
 
     // Custom decoding: a field with the wrong type becomes nil instead of
@@ -41,5 +48,11 @@ struct Company: Codable {
         annualReportUrl = text(.annualReportUrl)
         sec = try? c.decode(SecNumbers.self, forKey: .sec)
         recentFilings = c.decodeList(Filing.self, forKey: .recentFilings)
+        checkQuestion = text(.checkQuestion)
+        checkAnswer = text(.checkAnswer)
+        related = try? c.decode([String].self, forKey: .related)
+        goDeeper = try? c.decode([LessonLink].self, forKey: .goDeeper)
+        difficulty = text(.difficulty)
+        track = text(.track)
     }
 }

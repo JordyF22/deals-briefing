@@ -25,6 +25,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo  # handles daylight saving automatically
 
 import live
+import notifier
 from validate_lessons import check_file
 
 ROOT = Path(__file__).resolve().parent
@@ -71,6 +72,26 @@ def last_used_order(history):
 # Picking rules
 # ---------------------------------------------------------------------------
 
+def track_order(entries):
+    """Put each track's lessons together, so the daily pick finishes one track
+    before starting the next. A track sits where its first lesson is in the
+    file; lessons with no "track" keep their place. Inside a track, file
+    order is kept (write them easiest first).
+
+    Example: [a(track X), b, c(track Y), d(track X)] -> [a, d, b, c]"""
+    groups, by_track = [], {}
+    for entry in entries:
+        track = entry.get("track")
+        if not track:
+            groups.append([entry])            # no track: a group of one, in place
+        elif track in by_track:
+            by_track[track].append(entry)     # join its track's group
+        else:
+            by_track[track] = [entry]
+            groups.append(by_track[track])    # a new track starts here
+    return [entry for group in groups for entry in group]
+
+
 def pick_rotating(library, entries, history, count):
     """Pick `count` entries: never-used ones first (in file order), then the
     ones used longest ago. The same entry is never picked twice in one day,
@@ -91,6 +112,34 @@ def pick_rotating(library, entries, history, count):
         return choices, "{}: fewer than {} unused lessons left, repeating the oldest. Add more lessons.".format(
             library, count)
     return choices, None
+
+
+def library_runway(libraries, past_history, per_day):
+    """How long each rotating library lasts before lessons start repeating.
+    "unused" = lessons never picked; days_left = how many more daily picks
+    that covers (today's picks already count as used).
+    Returns {"finance_alpha": {"total": 2, "unused": 0, "days_left": 0}, ...}."""
+    runway = {}
+    for library in ROTATING:
+        used = {pick["id"] for pick in past_history.get(library, [])}
+        entries = libraries.get(library, [])
+        unused = sum(1 for entry in entries if entry["id"] not in used)
+        runway[library] = {"total": len(entries), "unused": unused, "days_left": unused // per_day}
+    return runway
+
+
+def runway_warnings(runway, warn_days):
+    """Readable warnings for libraries with fewer than warn_days days left."""
+    out = []
+    for library, info in runway.items():
+        if info["days_left"] < warn_days:
+            if info["days_left"] == 0:
+                when = "repeats start tomorrow"
+            else:
+                when = "{} day(s) of new lessons left".format(info["days_left"])
+            out.append("{}: {} ({} unused of {}). Add more lessons.".format(
+                library, when, info["unused"], info["total"]))
+    return out
 
 
 def day_offset(month_day, today):
@@ -158,7 +207,9 @@ def update_briefing(now_utc, config, health=None):
     libraries, load_warnings = {}, []
     for library in ROTATING + ["market_history"]:
         valid, problems = check_file(library)
-        libraries[library] = valid
+        # Tracks only change the order of the daily rotation (not market history,
+        # which goes by date).
+        libraries[library] = track_order(valid) if library in ROTATING else valid
         for problem in problems:
             log.warning("Lesson skipped: %s", problem)
         if problems:
@@ -202,12 +253,40 @@ def update_briefing(now_utc, config, health=None):
     per_day = max(1, int(settings.get("per_day", 3)))
     daily_briefing, companies = build_output(current, libraries, load_warnings, per_day)
 
+    # The whole lesson library, so the app's "Next lesson" button can keep
+    # going after today's pick (it's small: a few KB per file).
+    daily_briefing["library"] = lesson_library(libraries)
+
+    # Library runway: how many days until each file starts repeating.
+    runway = library_runway(libraries, past["history"], per_day)
+    daily_briefing["library_runway"] = runway
+    low = runway_warnings(runway, int(settings.get("runway_warning_days", 7)))
+    for warning in low:
+        if health is not None:
+            health.warn(warning)
+    # Tell Discord once a day (at the daily pick), not every 30 minutes.
+    if pick_now and low and health is not None:
+        notifier.send_text("📚 Lesson library running low:\n- " + "\n- ".join(low), config)
+
     # Fresh daily information (Wikipedia, SEC). Skipped in tests (health=None)
     # and before the very first pick.
     if health is not None and current:
         if live.add_live_content(daily_briefing, companies, current, past, config, health):
             save_past_topics(past)
     return daily_briefing, companies
+
+
+def lesson_library(libraries):
+    """Every valid lesson, in pick order, for feed.json daily_briefing.library.
+    Market history entries get the same extra fields as the daily card.
+    Companies are included (library text only, no live SEC numbers) so the
+    app can open any lesson or company a "related" id points to."""
+    out = {library: list(libraries.get(library, []))
+           for library in ["finance_alpha", "investing_concept", "fun_fact"]}
+    out["market_history"] = [dict(entry, label="Market history", source="Library", url=None)
+                             for entry in libraries.get("market_history", [])]
+    out["companies"] = list(libraries.get("companies", []))
+    return out
 
 
 def build_output(current, libraries, load_warnings, per_day=None):
@@ -222,6 +301,7 @@ def build_output(current, libraries, load_warnings, per_day=None):
         "date": None, "finance_alpha": [], "investing_concept": [],
         "fun_fact": [], "market_history": None, "more_from_this_day": [],
         "interesting_read": None, "warnings": list(load_warnings),
+        "library_runway": {}, "library": {},
     }
     if not current:
         return empty, []  # very first run, before 7 AM: nothing picked yet
