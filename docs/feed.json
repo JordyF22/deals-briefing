@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T11:29:22Z",
+  "generated_at": "2026-12-27T12:00:17Z",
   "items": [
     {
       "id": "cd820b344fca",
@@ -169,7 +169,7 @@
     }
   ],
   "daily_briefing": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "finance_alpha": [
       {
         "id": "fa-001",
@@ -258,18 +258,18 @@
     "market_history": null,
     "more_from_this_day": [],
     "interesting_read": {
-      "id": "wiki-tfa-Downtown_Line",
-      "title": "Downtown Line",
-      "summary": "The Downtown Line (DTL) is a rail line on the Singapore Mass Rapid Transit (MRT) system. Operated by SBS Transit, the line runs from Bukit Panjang station in the north-west of the country towards Sungei Bedok station in the east, while also making a loop around the city centre. Coloured blue on the rail map, the DTL is the fifth MRT line on the network.",
-      "url": "https://en.wikipedia.org/wiki/Downtown_Line",
-      "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/%28SGP-Singapore%29_Stevens_MRT_Station_Platform_B_2025-02-28.jpg/960px-%28SGP-Singapore%29_Stevens_MRT_Station_Platform_B_2025-02-28.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "id": "wiki-tfa-Deadalive",
+      "title": "Deadalive",
+      "summary": "\"Deadalive\" is the fifteenth episode of the eighth season of the science fiction television series The X-Files. It was written by executive producers Chris Carter and Frank Spotnitz, and was directed by Tony Wharmby. It explores the series' alien mythology story arc. Following its North American premiere on April 1, 2001, it received a Nielsen household rating of 7.3 and was watched by 12.4 million viewers. It garnered mixed reviews; while most critics were happy with the return of actor David Duchovny, some criticized the episode's plot holes. It later won the show's last Emmy Award, for Outstanding Makeup.",
+      "url": "https://en.wikipedia.org/wiki/Deadalive",
+      "thumbnail_url": "https://upload.wikimedia.org/wikipedia/en/d/d9/Deadalive_TXF.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "source": "Wikipedia"
     },
     "warnings": [
-      "finance_alpha: only 2 lesson(s), so only 2 shown today. Add more lessons.",
-      "investing_concept: only 2 lesson(s), so only 2 shown today. Add more lessons.",
-      "fun_fact: only 2 lesson(s), so only 2 shown today. Add more lessons.",
-      "companies: only 2 lesson(s), so only 2 shown today. Add more lessons."
+      "finance_alpha: fewer than 1 unused lessons left, repeating the oldest. Add more lessons.",
+      "investing_concept: fewer than 1 unused lessons left, repeating the oldest. Add more lessons.",
+      "fun_fact: fewer than 1 unused lessons left, repeating the oldest. Add more lessons.",
+      "companies: fewer than 1 unused lessons left, repeating the oldest. Add more lessons."
     ],
     "library": {
       "finance_alpha": [
@@ -612,25 +612,25 @@
     }
   ],
   "health": {
-    "checked_at": "2026-12-27T11:29:22Z",
+    "checked_at": "2026-12-27T12:00:17Z",
     "sources": {
       "Doctor of Credit": {
         "ok": true,
         "item_count": 15,
         "error": null,
-        "last_success": "2026-12-27T11:29:22Z"
+        "last_success": "2026-12-27T12:00:17Z"
       },
       "Wikipedia: On this day": {
         "ok": true,
         "item_count": 0,
         "error": null,
-        "last_success": "2026-12-27T11:29:22Z"
+        "last_success": "2026-12-27T12:00:17Z"
       },
       "Wikipedia: Featured article": {
         "ok": true,
         "item_count": 1,
         "error": null,
-        "last_success": "2026-12-27T11:29:22Z"
+        "last_success": "2026-12-27T12:00:17Z"
       },
       "SEC EDGAR": {
         "ok": false,

@@ -1,40 +1,36 @@
 {
   "today": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "picks": {
       "finance_alpha": [
-        "fa-001",
-        "fa-002"
+        "fa-001"
       ],
       "investing_concept": [
-        "ic-001",
-        "ic-002"
+        "ic-001"
       ],
       "fun_fact": [
-        "ff-001",
-        "ff-002"
+        "ff-001"
       ],
       "companies": [
-        "co-001",
-        "co-002"
+        "co-001"
       ],
       "market_history": null,
       "market_history_label": null
     },
     "warnings": [
-      "finance_alpha: only 2 lesson(s), so only 2 shown today. Add more lessons.",
-      "investing_concept: only 2 lesson(s), so only 2 shown today. Add more lessons.",
-      "fun_fact: only 2 lesson(s), so only 2 shown today. Add more lessons.",
-      "companies: only 2 lesson(s), so only 2 shown today. Add more lessons."
+      "finance_alpha: fewer than 1 unused lessons left, repeating the oldest. Add more lessons.",
+      "investing_concept: fewer than 1 unused lessons left, repeating the oldest. Add more lessons.",
+      "fun_fact: fewer than 1 unused lessons left, repeating the oldest. Add more lessons.",
+      "companies: fewer than 1 unused lessons left, repeating the oldest. Add more lessons."
     ],
     "live": {
       "on_this_day": [],
       "featured": {
-        "id": "wiki-tfa-Downtown_Line",
-        "title": "Downtown Line",
-        "summary": "The Downtown Line (DTL) is a rail line on the Singapore Mass Rapid Transit (MRT) system. Operated by SBS Transit, the line runs from Bukit Panjang station in the north-west of the country towards Sungei Bedok station in the east, while also making a loop around the city centre. Coloured blue on the rail map, the DTL is the fifth MRT line on the network.",
-        "url": "https://en.wikipedia.org/wiki/Downtown_Line",
-        "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/%28SGP-Singapore%29_Stevens_MRT_Station_Platform_B_2025-02-28.jpg/960px-%28SGP-Singapore%29_Stevens_MRT_Station_Platform_B_2025-02-28.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "id": "wiki-tfa-Deadalive",
+        "title": "Deadalive",
+        "summary": "\"Deadalive\" is the fifteenth episode of the eighth season of the science fiction television series The X-Files. It was written by executive producers Chris Carter and Frank Spotnitz, and was directed by Tony Wharmby. It explores the series' alien mythology story arc. Following its North American premiere on April 1, 2001, it received a Nielsen household rating of 7.3 and was watched by 12.4 million viewers. It garnered mixed reviews; while most critics were happy with the return of actor David Duchovny, some criticized the episode's plot holes. It later won the show's last Emmy Award, for Outstanding Makeup.",
+        "url": "https://en.wikipedia.org/wiki/Deadalive",
+        "thumbnail_url": "https://upload.wikimedia.org/wikipedia/en/d/d9/Deadalive_TXF.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "source": "Wikipedia"
       },
       "sec": {}
@@ -49,6 +45,10 @@
       {
         "id": "fa-002",
         "date": "2026-12-26"
+      },
+      {
+        "id": "fa-001",
+        "date": "2026-12-27"
       }
     ],
     "investing_concept": [
@@ -59,6 +59,10 @@
       {
         "id": "ic-002",
         "date": "2026-12-26"
+      },
+      {
+        "id": "ic-001",
+        "date": "2026-12-27"
       }
     ],
     "fun_fact": [
@@ -69,6 +73,10 @@
       {
         "id": "ff-002",
         "date": "2026-12-26"
+      },
+      {
+        "id": "ff-001",
+        "date": "2026-12-27"
       }
     ],
     "companies": [
@@ -79,11 +87,16 @@
       {
         "id": "co-002",
         "date": "2026-12-26"
+      },
+      {
+        "id": "co-001",
+        "date": "2026-12-27"
       }
     ],
     "market_history": []
   },
   "live_history": {
-    "wiki-tfa-Downtown_Line": "2026-12-26"
+    "wiki-tfa-Downtown_Line": "2026-12-26",
+    "wiki-tfa-Deadalive": "2026-12-27"
   }
 }
