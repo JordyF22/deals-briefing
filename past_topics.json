@@ -26,7 +26,19 @@
       "investing_concept: only 2 lesson(s), so only 2 shown today. Add more lessons.",
       "fun_fact: only 2 lesson(s), so only 2 shown today. Add more lessons.",
       "companies: only 2 lesson(s), so only 2 shown today. Add more lessons."
-    ]
+    ],
+    "live": {
+      "on_this_day": [],
+      "featured": {
+        "id": "wiki-tfa-Downtown_Line",
+        "title": "Downtown Line",
+        "summary": "The Downtown Line (DTL) is a rail line on the Singapore Mass Rapid Transit (MRT) system. Operated by SBS Transit, the line runs from Bukit Panjang station in the north-west of the country towards Sungei Bedok station in the east, while also making a loop around the city centre. Coloured blue on the rail map, the DTL is the fifth MRT line on the network.",
+        "url": "https://en.wikipedia.org/wiki/Downtown_Line",
+        "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/%28SGP-Singapore%29_Stevens_MRT_Station_Platform_B_2025-02-28.jpg/960px-%28SGP-Singapore%29_Stevens_MRT_Station_Platform_B_2025-02-28.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "source": "Wikipedia"
+      },
+      "sec": {}
+    }
   },
   "history": {
     "finance_alpha": [
@@ -70,5 +82,8 @@
       }
     ],
     "market_history": []
+  },
+  "live_history": {
+    "wiki-tfa-Downtown_Line": "2026-12-26"
   }
 }
