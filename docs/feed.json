@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T18:29:10Z",
+  "generated_at": "2026-12-27T19:13:20Z",
   "items": [
     {
       "id": "cd820b344fca",
@@ -21,6 +21,48 @@
       "original_title": "(Update) Chase Aeroplan Card Refresh: 115,000 Points Bonus, $195 Annual Fee, Keeps PYB, Adds Air Canada Benefits",
       "tags": [
         "Update"
+      ],
+      "states": []
+    },
+    {
+      "id": "13d2f87a99f6",
+      "title": "Relay Financial Banking $100 Signup Bonus For Depositing $100",
+      "url": "https://www.doctorofcredit.com/relay-financial-banking-100-signup-bonus-for-depositing-100/",
+      "source": "Doctor of Credit",
+      "type": "card_offer",
+      "sub_tags": [
+        "bank"
+      ],
+      "value_text": "$100",
+      "value_number": 100,
+      "value_unit": "usd",
+      "requirements_text": null,
+      "published_at": "2026-12-27T19:11:35Z",
+      "expires_at": null,
+      "urgency_score": 2,
+      "original_title": "Relay Financial Banking $100 Signup Bonus For Depositing $100",
+      "tags": [],
+      "states": []
+    },
+    {
+      "id": "998258abb386",
+      "title": "Chase Business Checking: $75 Bonus For Making 15 Zelle Transactions Of $15+ Each",
+      "url": "https://www.doctorofcredit.com/targeted-chase-business-checking-50-bonus-for-making-15-zelle-transactions-of-5-each/",
+      "source": "Doctor of Credit",
+      "type": "card_offer",
+      "sub_tags": [
+        "bank"
+      ],
+      "value_text": "$75",
+      "value_number": 75,
+      "value_unit": "usd",
+      "requirements_text": null,
+      "published_at": "2026-12-27T19:00:56Z",
+      "expires_at": null,
+      "urgency_score": 2,
+      "original_title": "[YMMV] Chase Business Checking: $75 Bonus For Making 15 Zelle Transactions Of $15+ Each",
+      "tags": [
+        "YMMV"
       ],
       "states": []
     },
@@ -634,25 +676,25 @@
     }
   ],
   "health": {
-    "checked_at": "2026-12-27T18:29:10Z",
+    "checked_at": "2026-12-27T19:13:20Z",
     "sources": {
       "Doctor of Credit": {
         "ok": true,
         "item_count": 15,
         "error": null,
-        "last_success": "2026-12-27T18:29:10Z"
+        "last_success": "2026-12-27T19:13:20Z"
       },
       "Wikipedia: On this day": {
         "ok": true,
         "item_count": 0,
         "error": null,
-        "last_success": "2026-12-27T18:29:10Z"
+        "last_success": "2026-12-27T19:13:20Z"
       },
       "Wikipedia: Featured article": {
         "ok": true,
         "item_count": 1,
         "error": null,
-        "last_success": "2026-12-27T18:29:10Z"
+        "last_success": "2026-12-27T19:13:20Z"
       },
       "SEC EDGAR": {
         "ok": false,
