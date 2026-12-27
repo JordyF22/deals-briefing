@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T03:12:47Z",
+  "generated_at": "2026-12-27T03:20:49Z",
   "items": [
     {
       "id": "3efdfdf9a40b",
@@ -190,6 +190,30 @@
           "Some banks check ChexSystems; opening many accounts quickly can get you denied.",
           "The bonus is taxable, and the bank will send you a 1099-INT."
         ]
+      },
+      {
+        "id": "fa-002",
+        "title": "Treasury bills skip state income tax",
+        "hook": "A T-bill paying a little less than a savings account can still leave you with more money after taxes.",
+        "how_it_works": "Interest from U.S. Treasury bills is taxed federally but is exempt from state and local income tax. Savings account interest is taxed by both. If you live in a state with income tax, compare rates after state tax, not before.",
+        "real_numbers_example": [
+          "Example rates: savings account 4.20%, 3-month T-bill 4.00%.",
+          "Your state income tax rate: 9%.",
+          "Savings after state tax: 4.20% x (1 - 0.09) = 3.82%.",
+          "T-bill after state tax: still 4.00%, so it wins by about 0.18 percentage points.",
+          "Federal tax applies to both, so it doesn't change the comparison."
+        ],
+        "action_steps": [
+          "Look up your state income tax rate.",
+          "Compare today's T-bill yield with your savings rate after state tax.",
+          "If you buy T-bills, decide between TreasuryDirect and a brokerage account.",
+          "Only use money you won't need before the bill matures."
+        ],
+        "risks_and_catches": [
+          "No benefit if your state has no income tax.",
+          "Your money is locked up until maturity unless you sell (at a brokerage) at the market price.",
+          "Rates change: a savings rate can rise or fall while your T-bill rate is fixed."
+        ]
       }
     ],
     "investing_concept": [
@@ -200,6 +224,14 @@
         "plain_english_summary": "A fund's expense ratio is the yearly fee it takes as a percentage of your money. It's taken out quietly, so you never get a bill, but it comes out of your returns every single year.",
         "real_world_example": "Put $10,000 in for 30 years at a 7% yearly return. With a 0.03% fee you'd end with about $75,500. With a 1.00% fee, about $57,400. That one percentage point costs about $18,000.",
         "key_takeaway": "Small fees compound just like returns do. Check the expense ratio before you buy any fund."
+      },
+      {
+        "id": "ic-002",
+        "title": "The Rule of 72",
+        "category_tag": "growth",
+        "plain_english_summary": "Divide 72 by a yearly growth rate to estimate how many years it takes money to double. It works for returns, inflation and debt.",
+        "real_world_example": "At 8% a year, money doubles in about 72 / 8 = 9 years. A credit card charging 24% doubles a balance you leave unpaid in about 3 years.",
+        "key_takeaway": "Use it for quick gut checks: the rate matters a lot more than it looks."
       }
     ],
     "fun_fact": [
@@ -209,10 +241,22 @@
         "the_fact": "On May 17, 1792, 24 stockbrokers signed the Buttonwood Agreement, named after the buttonwood tree on Wall Street where they reportedly traded. It set rules for trading with each other and their commissions.",
         "why_its_interesting": "One of the world's biggest stock exchanges began as a two-sentence agreement between a couple dozen traders.",
         "category": "markets"
+      },
+      {
+        "id": "ff-002",
+        "headline": "The first general-purpose charge card was for restaurants",
+        "the_fact": "Diners Club launched in 1950, letting members pay at participating restaurants with a card and settle up later. Company lore says the idea came after founder Frank McNamara forgot his wallet at dinner.",
+        "why_its_interesting": "It was a charge card (paid in full each month), the ancestor of the credit cards behind today's sign-up bonuses.",
+        "category": "credit cards"
       }
     ],
     "market_history": null,
-    "warnings": []
+    "warnings": [
+      "finance_alpha: only 2 lesson(s), so only 2 shown today. Add more lessons.",
+      "investing_concept: only 2 lesson(s), so only 2 shown today. Add more lessons.",
+      "fun_fact: only 2 lesson(s), so only 2 shown today. Add more lessons.",
+      "companies: only 2 lesson(s), so only 2 shown today. Add more lessons."
+    ]
   },
   "company_of_the_day": [
     {
@@ -227,6 +271,19 @@
       "interesting_fact": "The $1.50 hot dog and soda combo has cost the same since 1985.",
       "numbers_as_of": "FY2025",
       "annual_report_url": "https://s201.q4cdn.com/287523651/files/doc_financials/2025/ar/COST-Annual-Report-2025.pdf"
+    },
+    {
+      "id": "co-002",
+      "name": "Visa",
+      "ticker": "V",
+      "industry": "Payments",
+      "what_it_does": "Runs the network that moves card payments between the bank that issued your card and the store's bank. Visa doesn't issue cards or lend money: the banks do that and carry the credit risk.",
+      "how_it_makes_money": "Fees on the volume of payments made with Visa cards (service revenue, $17.5 billion) and fees for processing each transaction (data processing revenue, $20.0 billion), plus fees on cross-border payments. Net revenue was $40.0 billion in FY2025 and GAAP net income $20.1 billion: about half of every revenue dollar became profit.",
+      "biggest_costs": "Incentives paid to banks and merchants to choose Visa (subtracted from revenue), employees, marketing and legal costs. FY2025 GAAP results included about $2.5 billion of special items tied to a litigation provision.",
+      "debt_and_capital_structure": "About $25.2 billion of debt at September 30, 2025: $5.6 billion due within a year and $19.6 billion long-term, up from $20.8 billion a year earlier. Modest next to about $20 billion of yearly profit.",
+      "interesting_fact": "Visa processed 257.5 billion transactions in FY2025, about 700 million a day.",
+      "numbers_as_of": "FY2025",
+      "annual_report_url": "https://s29.q4cdn.com/385744025/files/doc_downloads/2025/Visa-Fiscal-2025-Annual-Report.pdf"
     }
   ]
 }

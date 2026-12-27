@@ -1,10 +1,74 @@
 {
-  "today": null,
+  "today": {
+    "date": "2026-12-26",
+    "picks": {
+      "finance_alpha": [
+        "fa-001",
+        "fa-002"
+      ],
+      "investing_concept": [
+        "ic-001",
+        "ic-002"
+      ],
+      "fun_fact": [
+        "ff-001",
+        "ff-002"
+      ],
+      "companies": [
+        "co-001",
+        "co-002"
+      ],
+      "market_history": null,
+      "market_history_label": null
+    },
+    "warnings": [
+      "finance_alpha: only 2 lesson(s), so only 2 shown today. Add more lessons.",
+      "investing_concept: only 2 lesson(s), so only 2 shown today. Add more lessons.",
+      "fun_fact: only 2 lesson(s), so only 2 shown today. Add more lessons.",
+      "companies: only 2 lesson(s), so only 2 shown today. Add more lessons."
+    ]
+  },
   "history": {
-    "finance_alpha": [],
-    "investing_concept": [],
-    "fun_fact": [],
-    "companies": [],
+    "finance_alpha": [
+      {
+        "id": "fa-001",
+        "date": "2026-12-26"
+      },
+      {
+        "id": "fa-002",
+        "date": "2026-12-26"
+      }
+    ],
+    "investing_concept": [
+      {
+        "id": "ic-001",
+        "date": "2026-12-26"
+      },
+      {
+        "id": "ic-002",
+        "date": "2026-12-26"
+      }
+    ],
+    "fun_fact": [
+      {
+        "id": "ff-001",
+        "date": "2026-12-26"
+      },
+      {
+        "id": "ff-002",
+        "date": "2026-12-26"
+      }
+    ],
+    "companies": [
+      {
+        "id": "co-001",
+        "date": "2026-12-26"
+      },
+      {
+        "id": "co-002",
+        "date": "2026-12-26"
+      }
+    ],
     "market_history": []
   }
 }
