@@ -24,6 +24,7 @@ from datetime import date
 from pathlib import Path
 from zoneinfo import ZoneInfo  # handles daylight saving automatically
 
+import live
 from validate_lessons import check_file
 
 ROOT = Path(__file__).resolve().parent
@@ -127,17 +128,31 @@ def pick_market_history(entries, history, today, window_days):
     return dict(entry, label=label)
 
 
+def pick_time_check(now_utc, current, settings):
+    """Is it time to pick a new briefing?
+
+    Returns (today_text, local_now, pick_now):
+      today_text  the date in the briefing time zone (New York), "2026-12-27"
+      local_now   now, converted to that time zone
+      pick_now    True on the first run at or after start_hour (7 AM) on a day
+                  that doesn't have picks yet. ZoneInfo handles daylight saving,
+                  so 7 AM means 7 AM New York time in both winter and summer."""
+    zone = ZoneInfo(settings.get("timezone", "America/New_York"))
+    local_now = now_utc.astimezone(zone)
+    today_text = local_now.date().isoformat()
+    is_new_day = current is None or current.get("date") != today_text
+    pick_now = is_new_day and local_now.hour >= settings.get("start_hour", 7)
+    return today_text, local_now, pick_now
+
+
 # ---------------------------------------------------------------------------
 # Main entry point (called by main.py)
 # ---------------------------------------------------------------------------
 
-def update_briefing(now_utc, config):
+def update_briefing(now_utc, config, health=None):
     """Returns (daily_briefing, company_of_the_day) for feed.json.
     company_of_the_day is a list of up to per_day companies."""
     settings = config.get("briefing", {})
-    zone = ZoneInfo(settings.get("timezone", "America/New_York"))
-    local_now = now_utc.astimezone(zone)
-    today_text = local_now.date().isoformat()
 
     # Load every library, keeping only lessons that pass validate_lessons.py.
     libraries, load_warnings = {}, []
@@ -151,9 +166,9 @@ def update_briefing(now_utc, config):
 
     past = load_past_topics()
     current = past["today"]
-    is_new_day = current is None or current.get("date") != today_text
+    today_text, local_now, pick_now = pick_time_check(now_utc, current, settings)
 
-    if is_new_day and local_now.hour >= settings.get("start_hour", 7):
+    if pick_now:
         log.info("Picking a new briefing for %s", today_text)
         picks, warnings = {}, []
         per_day = max(1, int(settings.get("per_day", 3)))
@@ -180,21 +195,33 @@ def update_briefing(now_utc, config):
         current = {"date": today_text, "picks": picks, "warnings": warnings}
         past["today"] = current
         save_past_topics(past)
-    elif is_new_day:
-        log.info("Before %s:00 in %s, keeping the previous briefing", settings.get("start_hour", 7), zone)
+    elif current is None or current.get("date") != today_text:
+        log.info("Before %s:00 in %s, keeping the previous briefing",
+                 settings.get("start_hour", 7), settings.get("timezone", "America/New_York"))
 
-    return build_output(current, libraries, load_warnings)
+    per_day = max(1, int(settings.get("per_day", 3)))
+    daily_briefing, companies = build_output(current, libraries, load_warnings, per_day)
+
+    # Fresh daily information (Wikipedia, SEC). Skipped in tests (health=None)
+    # and before the very first pick.
+    if health is not None and current:
+        if live.add_live_content(daily_briefing, companies, current, past, config, health):
+            save_past_topics(past)
+    return daily_briefing, companies
 
 
-def build_output(current, libraries, load_warnings):
+def build_output(current, libraries, load_warnings, per_day=None):
     """Turn the saved picks (just ids) into the full lessons for feed.json.
     Looking lessons up fresh each run means a typo you fix shows up right away.
 
     finance_alpha, investing_concept, fun_fact and the company are LISTS
-    (up to per_day each). market_history is a single entry or None."""
+    (up to per_day each). market_history is a single entry or None.
+    per_day also trims picks saved earlier, so lowering it in config.yaml
+    shows up on the next run instead of the next day."""
     empty = {
         "date": None, "finance_alpha": [], "investing_concept": [],
-        "fun_fact": [], "market_history": None, "warnings": list(load_warnings),
+        "fun_fact": [], "market_history": None, "more_from_this_day": [],
+        "interesting_read": None, "warnings": list(load_warnings),
     }
     if not current:
         return empty, []  # very first run, before 7 AM: nothing picked yet
@@ -211,11 +238,14 @@ def build_output(current, libraries, load_warnings):
         if isinstance(ids, str):
             ids = [ids]  # past_topics.json saved before 3-a-day had one id, not a list
         found = [by_id[library].get(lesson_id) for lesson_id in ids]
-        return [entry for entry in found if entry]  # skip ids deleted from the library
+        found = [entry for entry in found if entry]  # skip ids deleted from the library
+        return found[:per_day] if per_day else found
 
     market_history = lookup("market_history")
     if market_history:
-        market_history = dict(market_history, label=picks.get("market_history_label"))
+        # Library entries are marked as such; live.py may swap in a Wikipedia one.
+        market_history = dict(market_history, label=picks.get("market_history_label"),
+                              source="Library", url=None)
 
     daily_briefing = {
         "date": current["date"],
@@ -223,6 +253,10 @@ def build_output(current, libraries, load_warnings):
         "investing_concept": lookup_list("investing_concept"),
         "fun_fact": lookup_list("fun_fact"),
         "market_history": market_history,
+        "more_from_this_day": [],      # filled by live.py
+        "interesting_read": None,      # filled by live.py
         "warnings": current.get("warnings", []) + list(load_warnings),
     }
-    return daily_briefing, lookup_list("companies")
+    # Copies, so live.py can add SEC data without changing the loaded library.
+    companies = [dict(company, sec=None, recent_filings=[]) for company in lookup_list("companies")]
+    return daily_briefing, companies

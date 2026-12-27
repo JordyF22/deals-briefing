@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-27T12:00:00Z",
+  "a_field_from_a_newer_backend": {"anything": [1, 2, 3]},
+  "items": [
+    {"id": "only-an-id"},
+    {"title": "No id, so this offer is skipped"},
+    {"id": "wrong-type", "urgency_score": "very high"},
+    {"id": "full", "title": "Chase 60k", "url": "https://example.com", "value_number": 60000,
+     "value_unit": "points", "urgency_score": 7, "brand_new_field": true}
+  ],
+  "daily_briefing": {
+    "finance_alpha": {"id": "old-single-object", "title": "Feeds before 3-a-day sent one object"},
+    "fun_fact": [null, {"headline": "Only a headline"}, 42],
+    "market_history": {"headline": "A library entry", "source": "Library", "url": null},
+    "interesting_read": "not an object",
+    "more_from_this_day": [{"text": "No year or link"}]
+  },
+  "company_of_the_day": [
+    {"name": "Private Co", "ticker": null, "sec": "broken", "recent_filings": [{"form": "8-K"}, 7]},
+    {"name": "Numbers as text", "numbers_as_of": 2025}
+  ],
+  "health": {"sources": {"Doctor of Credit": {"ok": true, "item_count": 4}, "Broken": "nope"}}
+}

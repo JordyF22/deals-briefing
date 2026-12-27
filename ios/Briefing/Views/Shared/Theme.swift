@@ -12,6 +12,8 @@ enum Theme {
     static let orange     = Color(hex: 0xFB923C)
 
     static let cornerRadius: CGFloat = 16
+    static let screenMargin: CGFloat = 16      // left/right space on every tab
+    static let bottomRoom: CGFloat = 40        // space under the last item, above the tab bar
 }
 
 extension Color {
@@ -38,8 +40,39 @@ extension View {
             )
     }
 
+    /// The margins around a scrolling tab's content. Every tab uses this, so
+    /// they all line up the same. The extra space at the bottom lets the last
+    /// card scroll all the way up above the floating tab bar.
+    func screenPadding() -> some View {
+        self.padding(.horizontal, Theme.screenMargin)
+            .padding(.top, 16)
+            .padding(.bottom, Theme.bottomRoom)
+    }
+
     /// Dark background behind a whole screen.
     func screenBackground() -> some View {
         self.background(Theme.background.ignoresSafeArea())
+    }
+}
+
+extension View {
+    /// A blurred, frosted top bar for pages opened from a list (lesson readers,
+    /// past companies). Text scrolls UNDER the blur, so the back button never
+    /// sits on top of words.
+    func readerTopBar() -> some View {
+        self.toolbarBackground(.ultraThinMaterial, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+    }
+}
+
+/// Dates stored as "2026-12-27" (New York date), shown as "Dec 27".
+enum ArchiveDate {
+    static func short(_ text: String) -> String {
+        guard let date = try? Date(text, strategy: .iso8601.year().month().day()) else { return text }
+        // The text has no time, so format it in UTC; the phone's time zone could
+        // show the day before.
+        var style = Date.FormatStyle.dateTime.month(.abbreviated).day()
+        style.timeZone = .gmt
+        return date.formatted(style)
     }
 }

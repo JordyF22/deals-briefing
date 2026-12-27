@@ -111,12 +111,119 @@ def build_rules(config):
         "requirements": [
             re.compile(p, re.IGNORECASE) for p in config.get("requirement_patterns", [])
         ],
+        # Offer types (what belongs in Offers): one regex for all the groups together.
+        "offer_types": keyword_pattern(
+            [word for words in (config.get("offer_types") or {}).values() for word in words or []]
+        ),
+        "blocked_offers": keyword_pattern(config.get("blocked_offer_keywords")),
+        "tag_rename": {str(k).lower(): str(v) for k, v in
+                       ((config.get("title_tags") or {}).get("rename") or {}).items()},
+        "tag_hide": [str(w).lower() for w in (config.get("title_tags") or {}).get("hide") or []],
+        "home_state": str(config.get("home_state") or "").strip().upper() or None,
     }
 
 
 # ---------------------------------------------------------------------------
 # Individual rules
 # ---------------------------------------------------------------------------
+
+# US states (and DC), to spot state-limited offers like "[GA, Select Counties]".
+US_STATES = {
+    "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California",
+    "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware", "DC": "District of Columbia",
+    "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho", "IL": "Illinois",
+    "IN": "Indiana", "IA": "Iowa", "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana",
+    "ME": "Maine", "MD": "Maryland", "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota",
+    "MS": "Mississippi", "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NV": "Nevada",
+    "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NY": "New York",
+    "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma", "OR": "Oregon",
+    "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina", "SD": "South Dakota",
+    "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VT": "Vermont", "VA": "Virginia",
+    "WA": "Washington", "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming",
+}
+STATE_BY_NAME = {name.lower(): code for code, name in US_STATES.items()}
+
+# One leading "[...]" or "(...)" group, e.g. "[GA, Select Counties] " or "(Update) ".
+LEADING_TAG_RE = re.compile(r"^\s*[\[(]([^\[\]()]{1,60})[\])]\s*[:\-–]?\s*")
+
+
+def state_code(word):
+    """'GA' or 'Georgia' -> 'GA'; anything else -> None."""
+    word = word.strip().rstrip(".")
+    # Codes must be capitals, so ordinary words like "in", "or", "me" don't count.
+    if word.isupper() and word in US_STATES:
+        return word
+    return STATE_BY_NAME.get(word.lower())
+
+
+def split_title_tags(title, rules):
+    """Move leading tags out of a title.
+
+    "[GA, Select Counties] Robins Financial $400 Checking Bonus"
+      -> ("Robins Financial $400 Checking Bonus", ["GA only"], ["GA"])
+    "(Update) Rakuten Adds Bank Of America Cards" -> ("Rakuten Adds ...", ["Update"], [])
+    Returns (clean_title, tags, states)."""
+    clean, tags, states = title, [], []
+    while True:
+        match = LEADING_TAG_RE.match(clean)
+        if not match:
+            break
+        rest = clean[match.end():]
+        if not rest.strip():
+            break                       # the whole title is a tag: leave it alone
+        clean = rest
+        group = match.group(1).strip().lower()
+        if any(group == w or group.startswith(w + " ") for w in rules["tag_hide"]):
+            continue                    # e.g. "[Ends 12/26 at 11:59pm PT]": no chip
+        for part in re.split(r"\s*(?:,|/|&|\band\b)\s*", match.group(1)):
+            part = part.strip()
+            lower = part.lower()
+            if not part:
+                continue
+            code = state_code(part)
+            if code:
+                if code not in states:
+                    states.append(code)
+            elif any(lower == w or lower.startswith(w + " ") for w in rules["tag_hide"]):
+                continue
+            else:
+                chip = rules["tag_rename"].get(lower, part)
+                if chip not in tags:
+                    tags.append(chip)
+    if states:
+        tags.insert(0, "{} only".format(", ".join(states)))
+    return clean.strip(), tags, states
+
+
+def offer_allowed(title, rules):
+    """True if the title is a credit card, bank account, portal (or another
+    kept type) offer, per offer_types / blocked_offer_keywords in config.yaml.
+    No offer_types in the config = everything is allowed."""
+    if matches(rules["blocked_offers"], title):
+        return False
+    return rules["offer_types"] is None or matches(rules["offer_types"], title)
+
+
+def tidy_offer(item, rules):
+    """Clean the title into title + tags + states, and apply the offer-type and
+    home-state rules. Works from original_title, so it's safe to run again on
+    offers from earlier runs (a config change applies to them too).
+    Returns the updated item, or None if it should be hidden."""
+    original = item.get("original_title") or item["title"]
+    if not offer_allowed(original, rules):
+        return None
+    clean, tags, states = split_title_tags(original, rules)
+    home = rules.get("home_state")
+    if home and states and home not in states:
+        return None                     # limited to other states
+    # Don't repeat a chip as a requirement ("Targeted" chip + "Targeted" requirement).
+    requirements = item.get("requirements_text")
+    if requirements:
+        chips = {tag.lower() for tag in tags}
+        kept = [part for part in requirements.split("; ") if part.lower() not in chips]
+        requirements = "; ".join(kept) or None
+    return dict(item, title=clean, original_title=original, tags=tags, states=states,
+                requirements_text=requirements)
 
 def to_number(digits, k_suffix):
     """'1,500' -> 1500, '1.5' + 'k' -> 1500, '9.99' -> 9.99"""
@@ -255,6 +362,10 @@ def score_item(item, rules):
     if item.get("require_offer_keywords") and not matches(rules["card_offer"], title):
         return None
 
+    # 2b. Only credit card, bank account, portal (etc.) offers belong in Offers.
+    if not offer_allowed(title, rules):
+        return None
+
     # 3. Sub-tags: every tag whose keyword list matches the title.
     sub_tags = [tag for tag, pattern in rules["sub_tags"].items() if matches(pattern, title)]
 
@@ -267,8 +378,9 @@ def score_item(item, rules):
     # 6. Does the title state an end date?
     expires_at = extract_expiry(title, item["published_at"], rules)
 
-    # 7. Build the item exactly as feed.json expects it.
-    return {
+    # 7. Build the item exactly as feed.json expects it, then move the title
+    #    tags ("(Update)", "[GA]") into chips and apply the home-state rule.
+    return tidy_offer({
         "id": item["id"],
         "title": title,
         "url": item["url"],
@@ -288,4 +400,4 @@ def score_item(item, rules):
             is_big_value(value_number, value_unit, rules),
             rules,
         ),
-    }
+    }, rules)

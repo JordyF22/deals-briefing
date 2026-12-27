@@ -33,7 +33,7 @@ struct OffersView: View {
                         }
                     }
                 }
-                .padding()
+                .screenPadding()      // same margins on every tab (Theme.swift)
             }
             .refreshesFeed(feedManager)
             .screenBackground()

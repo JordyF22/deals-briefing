@@ -8,6 +8,8 @@ struct Offer: Codable, Identifiable, Hashable {
     let source: String?
     let type: String?               // always "card_offer" for now
     let subTags: [String]?          // any of "travel", "bank", "card"
+    let tags: [String]?             // moved out of the title: "Update", "Targeted", "GA only"
+    let states: [String]?           // states it's limited to, e.g. ["GA"]; [] = nationwide
     let valueText: String?          // e.g. "$150" or "115,000 Points"
     let valueNumber: Double?        // e.g. 150 or 115000
     let valueUnit: String?          // "usd", "points" or null

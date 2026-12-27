@@ -1,0 +1,495 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jordyf22.github.io/deals-briefing/feed.schema.json",
+  "title": "deals-briefing feed.json",
+  "description": "main.py checks every feed against this file before publishing. If the check fails, yesterday's feed.json is kept. Extra fields are allowed so adding a field never breaks old feeds.",
+  "type": "object",
+  "required": [
+    "generated_at",
+    "items",
+    "daily_briefing",
+    "company_of_the_day",
+    "health"
+  ],
+  "properties": {
+    "generated_at": {
+      "$ref": "#/$defs/utc_time"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/offer"
+      }
+    },
+    "daily_briefing": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/daily_briefing"
+        }
+      ]
+    },
+    "company_of_the_day": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/company"
+      }
+    },
+    "health": {
+      "$ref": "#/$defs/health"
+    }
+  },
+  "$defs": {
+    "utc_time": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "utc_time_or_null": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/utc_time"
+        }
+      ]
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "text_or_null": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "number_or_null": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https?://"
+    },
+    "url_or_null": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/url"
+        }
+      ]
+    },
+    "text_list": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "offer": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "url",
+        "source",
+        "type",
+        "urgency_score",
+        "tags",
+        "states"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        },
+        "source": {
+          "type": "string"
+        },
+        "type": {
+          "const": "card_offer"
+        },
+        "sub_tags": {
+          "$ref": "#/$defs/text_list"
+        },
+        "value_text": {
+          "$ref": "#/$defs/text_or_null"
+        },
+        "value_number": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "value_unit": {
+          "enum": [
+            "usd",
+            "points",
+            null
+          ]
+        },
+        "requirements_text": {
+          "$ref": "#/$defs/text_or_null"
+        },
+        "published_at": {
+          "$ref": "#/$defs/utc_time"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/utc_time_or_null"
+        },
+        "urgency_score": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "original_title": {
+          "type": "string",
+          "description": "The title exactly as the source wrote it"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Chips moved out of the title, e.g. \"Update\", \"GA only\""
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "description": "US states the offer is limited to; [] = nationwide"
+        }
+      }
+    },
+    "daily_briefing": {
+      "type": "object",
+      "required": [
+        "date",
+        "finance_alpha",
+        "investing_concept",
+        "fun_fact",
+        "market_history",
+        "warnings"
+      ],
+      "properties": {
+        "date": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/date"
+            }
+          ]
+        },
+        "finance_alpha": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "investing_concept": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "fun_fact": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "market_history": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/market_history"
+            }
+          ]
+        },
+        "more_from_this_day": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/wiki_event"
+          }
+        },
+        "interesting_read": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/interesting_read"
+            }
+          ]
+        },
+        "warnings": {
+          "$ref": "#/$defs/text_list"
+        }
+      }
+    },
+    "market_history": {
+      "type": "object",
+      "required": [
+        "label",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "year": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "headline": {
+          "$ref": "#/$defs/text_or_null"
+        },
+        "story": {
+          "$ref": "#/$defs/text_or_null"
+        },
+        "why_it_mattered": {
+          "$ref": "#/$defs/text_or_null"
+        },
+        "lesson_for_today": {
+          "$ref": "#/$defs/text_or_null"
+        },
+        "label": {
+          "enum": [
+            "This day in market history",
+            "This week in market history"
+          ]
+        },
+        "source": {
+          "enum": [
+            "Library",
+            "Wikipedia"
+          ]
+        },
+        "url": {
+          "$ref": "#/$defs/url_or_null"
+        }
+      }
+    },
+    "wiki_event": {
+      "type": "object",
+      "required": [
+        "id",
+        "year",
+        "text",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "year": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "$ref": "#/$defs/url_or_null"
+        },
+        "source": {
+          "const": "Wikipedia"
+        }
+      }
+    },
+    "interesting_read": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "url",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "$ref": "#/$defs/text_or_null"
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        },
+        "thumbnail_url": {
+          "$ref": "#/$defs/url_or_null"
+        },
+        "source": {
+          "const": "Wikipedia"
+        }
+      }
+    },
+    "company": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text_or_null"
+        },
+        "ticker": {
+          "$ref": "#/$defs/text_or_null"
+        },
+        "numbers_as_of": {
+          "$ref": "#/$defs/text_or_null"
+        },
+        "annual_report_url": {
+          "$ref": "#/$defs/url_or_null"
+        },
+        "sec": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/sec_numbers"
+            }
+          ]
+        },
+        "recent_filings": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/filing"
+          }
+        }
+      }
+    },
+    "sec_numbers": {
+      "type": "object",
+      "required": [
+        "fiscal_year",
+        "period_end",
+        "source",
+        "source_url"
+      ],
+      "properties": {
+        "fiscal_year": {
+          "type": "integer"
+        },
+        "period_end": {
+          "$ref": "#/$defs/date"
+        },
+        "form": {
+          "$ref": "#/$defs/text_or_null"
+        },
+        "revenue": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "operating_income": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "long_term_debt": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "current_debt": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "total_debt": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "cash": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "source": {
+          "const": "SEC EDGAR"
+        },
+        "source_url": {
+          "$ref": "#/$defs/url"
+        }
+      }
+    },
+    "filing": {
+      "type": "object",
+      "required": [
+        "form",
+        "filed",
+        "url"
+      ],
+      "properties": {
+        "form": {
+          "type": "string"
+        },
+        "filed": {
+          "$ref": "#/$defs/date"
+        },
+        "description": {
+          "$ref": "#/$defs/text_or_null"
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        }
+      }
+    },
+    "health": {
+      "type": "object",
+      "required": [
+        "sources",
+        "warnings"
+      ],
+      "properties": {
+        "sources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "ok",
+              "last_success",
+              "item_count",
+              "error"
+            ],
+            "properties": {
+              "ok": {
+                "type": "boolean"
+              },
+              "last_success": {
+                "$ref": "#/$defs/utc_time_or_null"
+              },
+              "item_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "error": {
+                "$ref": "#/$defs/text_or_null"
+              }
+            }
+          }
+        },
+        "warnings": {
+          "$ref": "#/$defs/text_list"
+        }
+      }
+    }
+  }
+}

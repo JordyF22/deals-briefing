@@ -15,6 +15,8 @@ import time
 
 import requests
 
+import net
+
 log = logging.getLogger(__name__)
 
 
@@ -57,7 +59,14 @@ def send_alerts(new_items, config):
     sent = 0
     for item in to_alert:
         try:
-            response = requests.post(webhook_url, json={"content": format_message(item)}, timeout=15)
+            # POST is not retried on purpose: a retry after a slow answer could
+            # post the same alert twice. Timeout and User-Agent match net.py.
+            response = requests.post(
+                webhook_url,
+                json={"content": format_message(item)},
+                headers={"User-Agent": net.user_agent("feed", config.get("settings", {}))},
+                timeout=config.get("settings", {}).get("request_timeout", 20),
+            )
             if response.status_code in (200, 204):
                 sent += 1
             else:

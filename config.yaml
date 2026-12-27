@@ -12,7 +12,8 @@ settings:
   keep_days: 7          # offers older than this are removed from feed.json
   seen_days: 30         # IDs older than this are forgotten from seen_items.json
   request_timeout: 20   # seconds to wait for a feed before giving up
-  user_agent: "Mozilla/5.0 (compatible; personal-offers-feed/0.2)"
+  user_agent: "Mozilla/5.0 (compatible; deals-briefing/1.0; +https://github.com/JordyF22/deals-briefing)"
+  retries: 2            # extra tries after a network error or a busy server (backoff: now, then 2s)
 
 # -----------------------------------------------------------------------------
 # Sources (card and bank offers)
@@ -61,6 +62,67 @@ card_offer_keywords:
   - savings
   - sign-up
   - signup
+
+# -----------------------------------------------------------------------------
+# Offer types: what belongs in the Offers tab.
+#   An offer is kept only if its title matches at least one keyword in at least
+#   one of these groups. Anything else (internet service promos, store promo
+#   codes, ...) is dropped. Add a keyword to a group to let more through.
+#   blocked_offer_keywords: always dropped, even if a group matches.
+# -----------------------------------------------------------------------------
+offer_types:
+  credit_card:
+    [card, cards, credit card, amex, american express, chase, citi, capital one,
+     discover, barclays, bank of america, wells fargo, us bank, u.s. bank, sapphire,
+     annual fee, statement credit]
+  bank_account:
+    [bank, banking, checking, savings, credit union, apy, cd, money market,
+     brokerage, direct deposit, high yield, high-yield]
+  shopping_portal:
+    [portal, shopping portal, rakuten, topcashback, befrugal, cashback portal,
+     cash back portal, swagbucks, capital one shopping]
+  card_perks:          # you chose to keep these
+    [membership rewards, ultimate rewards, thankyou points, venture miles,
+     amex offers, chase offers, card-linked, points, cash back, cashback]
+  transfer_bonus:      # you chose to keep these
+    [transfer bonus, transfer partner, transfer partners, miles]
+  payment_app:         # you chose to keep these
+    [paypal, venmo, cash app, samsung wallet, apple pay, google pay, zelle, wallet]
+
+blocked_offer_keywords:
+  - promo code
+  - promo codes
+  - coupon code
+  - coupon codes
+
+# -----------------------------------------------------------------------------
+# Title tags: bracket or parenthesis tags at the START of a title, like
+# "(Update)" or "[GA, Select Counties]", are moved out of the title into small
+# chips (feed.json "tags"). Case doesn't matter.
+#   rename: tag text -> the chip's text
+#   hide:   tags that START with one of these are removed without a chip
+#           ("[Ends 12/26 ...]": the countdown already shows the end date)
+#   US states in a tag ("GA", "Georgia") become the offer's "states" list and
+#   a "GA only" chip.
+# -----------------------------------------------------------------------------
+title_tags:
+  rename:
+    update: Update
+    updated: Update
+    targeted: Targeted
+    ymmv: YMMV
+    in-branch: In-branch
+    online: Online
+    hot: Hot
+  hide: [ends, end, expires, expiring, select counties, select areas, select states,
+         select markets]
+
+# -----------------------------------------------------------------------------
+# Home state: offers limited to OTHER states are hidden; nationwide offers
+# (no state in the title) always stay. Use the 2-letter code, e.g. "MA".
+# Empty = show every offer (state-limited ones still get a "GA only" chip).
+# -----------------------------------------------------------------------------
+home_state: ""
 
 # -----------------------------------------------------------------------------
 # Sub-tags: an offer gets every tag whose keyword list matches its title.
@@ -124,7 +186,7 @@ alerts:
 briefing:
   timezone: America/New_York
   start_hour: 7
-  per_day: 3
+  per_day: 1        # one of each a day; past ones go to the app's Archive
   history_window_days: 3
 
 # -----------------------------------------------------------------------------
@@ -159,3 +221,54 @@ requirement_patterns:
   - '\$[\d,]+\+?\s+(?:minimum|min\.?)\s+(?:deposit|spend|balance)'
   - 'new (?:customers|members|accounts|users) only'
   - '\btargeted\b'
+
+# -----------------------------------------------------------------------------
+# Wikipedia (wiki.py, live.py): free, no key. Fetched once a day.
+#   on_this_day_url / featured_url: change these if Wikimedia moves them.
+#     (Wikimedia marked this service for gradual deprecation from July 2026,
+#     no replacement announced yet. If it stops working, the cards just hide.)
+#   finance_keywords: an event is kept only if its text has at least one of
+#     these (whole words, case doesn't matter).
+#   supporting_keywords: count toward the score, but can't qualify an event on
+#     their own ("crash" alone is usually a plane or train crash, "bank" alone
+#     is often a river bank or a person's job).
+#   Score = 2 x different finance_keywords + different supporting_keywords.
+#   Best = highest score, then the most recent year.
+#   more_from_this_day: how many extra events to list under Market History.
+#   repeat_after_days: a live item is never shown again within this many days.
+# -----------------------------------------------------------------------------
+wikipedia:
+  on_this_day_url: "https://en.wikipedia.org/api/rest_v1/feed/onthisday/events/{mm}/{dd}"
+  featured_url: "https://en.wikipedia.org/api/rest_v1/feed/featured/{yyyy}/{mm}/{dd}"
+  more_from_this_day: 3
+  repeat_after_days: 60
+  finance_keywords:
+    [stock, stocks, stock market, stock exchange, shares, shareholders,
+     Wall Street, Dow Jones, Nasdaq, S&P 500, banking, central bank,
+     Federal Reserve, bankruptcy, bankrupt, merger, acquisition, takeover,
+     currency, treasury, IPO, initial public offering, recession, inflation,
+     hyperinflation, gold standard, tariff, capitalization, financial crisis,
+     bailout, devaluation, securities, bonds, interest rates, exchange rate]
+  supporting_keywords:
+    [market, markets, bank, banks, crash, panic, bubble, collapse, economy,
+     economic, financial, finance, company, corporation, debt, default, dollar,
+     euro, insurance, merged, acquired, acquires]
+# -----------------------------------------------------------------------------
+# SEC EDGAR (sec.py): free, no key. Fetched once a day for each company with a
+# ticker. Needs the CONTACT_USER_AGENT GitHub Secret (your name and email);
+# without it SEC is skipped and the app shows the library text only.
+#   max_requests_per_second: SEC allows 10; we stay well under.
+#   tags: which XBRL facts to read, tried in order. A number that none of
+#     these report for the latest fiscal year stays null (never guess).
+#   filing_forms: which filing types count as "recent filings".
+# -----------------------------------------------------------------------------
+sec:
+  max_requests_per_second: 5
+  tags:
+    revenue: [Revenues, RevenueFromContractWithCustomerExcludingAssessedTax,
+              SalesRevenueNet, RevenueFromContractWithCustomerIncludingAssessedTax]
+    operating_income: [OperatingIncomeLoss]
+    long_term_debt: [LongTermDebtNoncurrent]
+    current_debt: [LongTermDebtCurrent, DebtCurrent]
+    cash: [CashAndCashEquivalentsAtCarryingValue]
+  filing_forms: [10-K, 10-K/A, 10-Q, 10-Q/A, 8-K, 8-K/A, DEF 14A, 20-F, 40-F, 6-K, S-1]

@@ -7,10 +7,13 @@ struct DailyBriefing: Codable {
     let investingConcept: [InvestingConcept]
     let funFact: [FunFact]
     let marketHistory: MarketHistory?       // one entry; null when nothing is within 3 days
+    let moreFromThisDay: [WikiEvent]        // up to 3 other events from Wikipedia
+    let interestingRead: InterestingRead?   // Wikipedia's featured article
     let warnings: [String]
 
     enum CodingKeys: String, CodingKey {
-        case date, financeAlpha, investingConcept, funFact, marketHistory, warnings
+        case date, financeAlpha, investingConcept, funFact, marketHistory,
+             moreFromThisDay, interestingRead, warnings
     }
 
     // Custom decoding: the three lesson lists skip broken entries
@@ -22,6 +25,8 @@ struct DailyBriefing: Codable {
         investingConcept = c.decodeList(InvestingConcept.self, forKey: .investingConcept)
         funFact = c.decodeList(FunFact.self, forKey: .funFact)
         marketHistory = try? c.decode(MarketHistory.self, forKey: .marketHistory)
+        moreFromThisDay = c.decodeList(WikiEvent.self, forKey: .moreFromThisDay)
+        interestingRead = try? c.decode(InterestingRead.self, forKey: .interestingRead)
         warnings = (try? c.decode([String].self, forKey: .warnings)) ?? []
     }
 }
@@ -56,7 +61,10 @@ struct FunFact: Codable {
     let category: String?
 }
 
-// lessons/market_history.json, plus the "label" the backend adds.
+// lessons/market_history.json, plus the "label", "source" and "url" the backend
+// adds. When your library has nothing for today's exact date, this can be a
+// Wikipedia event instead (source "Wikipedia"); then why_it_mattered and
+// lesson_for_today are null, because Wikipedia doesn't say.
 struct MarketHistory: Codable {
     let id: String?
     let monthDay: String?           // "MM-DD"
@@ -67,4 +75,8 @@ struct MarketHistory: Codable {
     let lessonForToday: String?
     let category: String?           // crash, deal, bankruptcy, bubble, regulation, other
     let label: String?              // "This day in market history" / "This week in market history"
+    let source: String?             // "Library" or "Wikipedia"
+    let url: String?                // Wikipedia link (null for library entries)
+
+    var isFromWikipedia: Bool { source == "Wikipedia" }
 }

@@ -2,7 +2,7 @@ import Foundation
 import Observation
 
 // Downloads feed.json, decodes it, and keeps the last good copy on disk so the
-// app still shows something with no internet.
+// app still shows something with no internet, or when a download is broken.
 //
 // @Observable means SwiftUI views redraw automatically when these properties change.
 @Observable
@@ -19,9 +19,11 @@ final class FeedManager {
     private(set) var lastSynced: Date?
 
     // Where the last good download is saved.
-    private let savedFileURL = URL.cachesDirectory.appending(path: "feed.json")
+    private let savedFileURL: URL
 
-    init() {
+    /// Tests pass their own file so they never touch the app's real saved copy.
+    init(savedFileURL: URL = URL.cachesDirectory.appending(path: "feed.json")) {
+        self.savedFileURL = savedFileURL
         lastSynced = UserDefaults.standard.object(forKey: Self.lastSyncedKey) as? Date
         loadSavedCopy()
     }
@@ -50,13 +52,7 @@ final class FeedManager {
                 errorMessage = "The server answered with error \(http.statusCode)."
                 return
             }
-
-            let decoded = try Self.decode(data)     // throws if it isn't a feed
-            feed = decoded
-            errorMessage = nil
-            lastSynced = .now
-            UserDefaults.standard.set(lastSynced, forKey: Self.lastSyncedKey)
-            try? data.write(to: savedFileURL)        // keep a copy for offline use
+            apply(data)
         } catch let error as URLError {
             switch error.code {
             case .notConnectedToInternet, .networkConnectionLost, .dataNotAllowed:
@@ -68,10 +64,25 @@ final class FeedManager {
             default:
                 errorMessage = "Couldn't reach the feed."
             }
-        } catch is DecodingError {
-            errorMessage = "The feed's format wasn't recognized."
         } catch {
             errorMessage = "Something went wrong: \(error.localizedDescription)"
+        }
+    }
+
+    /// Use a downloaded feed.json. If it's broken, the feed already on screen
+    /// stays (nothing is replaced) and `errorMessage` says why.
+    func apply(_ data: Data) {
+        do {
+            let decoded = try Self.decode(data)     // throws if it isn't a usable feed
+            feed = decoded
+            errorMessage = nil
+            lastSynced = .now
+            UserDefaults.standard.set(lastSynced, forKey: Self.lastSyncedKey)
+            try? data.write(to: savedFileURL, options: .atomic)   // keep a copy for offline use
+        } catch FeedError.empty {
+            errorMessage = "The new feed was empty."
+        } catch {
+            errorMessage = "The new feed couldn't be read."
         }
     }
 
@@ -81,9 +92,19 @@ final class FeedManager {
         feed = try? Self.decode(data)
     }
 
-    private static func decode(_ data: Data) throws -> Feed {
+    /// Turn feed.json bytes into a Feed. Throws for anything that isn't a usable
+    /// feed: not JSON, not an object, or nothing at all inside.
+    /// Unknown fields are ignored, and missing or broken fields become nil/[]
+    /// (see the custom decoders in Models/), so a newer backend never breaks the app.
+    static func decode(_ data: Data) throws -> Feed {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase   // generated_at -> generatedAt
-        return try decoder.decode(Feed.self, from: data)
+        let feed = try decoder.decode(Feed.self, from: data)
+        if feed.isEmpty { throw FeedError.empty }
+        return feed
     }
+}
+
+enum FeedError: Error {
+    case empty
 }

@@ -22,29 +22,44 @@ private struct RefreshFeed: ViewModifier {
     }
 }
 
-/// Small orange banner shown when the last sync failed but we still have
-/// a saved copy to show, e.g. "No internet connection. Showing data from 2 hr ago."
+/// Shown above every tab's content when we already have a feed on screen:
+///  - while syncing: a small "Updating…" line
+///  - when the last sync failed: an orange "Couldn't update" banner, e.g.
+///    "Couldn't update. No internet connection. Showing saved data from 2 hr ago."
 struct FeedStatusBanner: View {
     let feedManager: FeedManager
 
     var body: some View {
-        if let message = feedManager.errorMessage, feedManager.feed != nil {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Image(systemName: "wifi.exclamationmark")
-                Group {
-                    if let synced = feedManager.lastSynced {
-                        Text("\(message) Showing data from \(synced, format: .relative(presentation: .named)).")
-                    } else {
-                        Text("\(message) Showing saved data.")
+        if feedManager.feed != nil {
+            if feedManager.isLoading {
+                HStack(spacing: 8) {
+                    ProgressView().controlSize(.small).tint(Theme.secondary)
+                    Text("Updating…")
+                }
+                .font(.footnote)
+                .foregroundStyle(Theme.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            } else if let message = feedManager.errorMessage {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Image(systemName: "exclamationmark.triangle")
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Couldn't update").fontWeight(.semibold)
+                        Group {
+                            if let synced = feedManager.lastSynced {
+                                Text("\(message) Showing saved data from \(synced, format: .relative(presentation: .named)).")
+                            } else {
+                                Text("\(message) Showing saved data.")
+                            }
+                        }
+                        .monospacedDigit()
                     }
                 }
-                .monospacedDigit()
+                .font(.footnote)
+                .foregroundStyle(Theme.orange)
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Theme.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
             }
-            .font(.footnote)
-            .foregroundStyle(Theme.orange)
-            .padding(12)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Theme.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
         }
     }
 }

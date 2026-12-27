@@ -3,6 +3,8 @@ import SwiftUI
 // Full-screen scrolling reader that shows every field of one lesson.
 struct ReaderView: View {
     let item: BriefingItem
+    let date: String?           // the briefing day it's from (for the archive)
+    @State private var openLink: SafariLink?
 
     var body: some View {
         ScrollView {
@@ -13,12 +15,21 @@ struct ReaderView: View {
                 case .funFact(let fact): funFact(fact)
                 case .history(let event): history(event)
                 }
+
+                // Save to Vault / Mark read, at the bottom of every lesson.
+                if let shown = ShownItem(item, date: date ?? Archive.today()) {
+                    Divider().overlay(Theme.border)
+                    ArchiveActions(shown: shown)
+                }
             }
             .padding(20)
+            .padding(.bottom, Theme.bottomRoom)   // room to scroll the buttons above the tab bar
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .screenBackground()
         .navigationBarTitleDisplayMode(.inline)
+        .readerTopBar()             // blurred top bar: the back button never sits on text
+        .safariSheet($openLink)
     }
 
     // Big title at the top of the page, with an optional small label above it.
@@ -69,5 +80,21 @@ struct ReaderView: View {
         TextSection(heading: "The story", text: event.story)
         TextSection(heading: "Why it mattered", text: event.whyItMattered, accent: Theme.orange)
         TextSection(heading: "Lesson for today", text: event.lessonForToday, accent: Theme.green)
+
+        // Where this card came from. Wikipedia events have no "why it mattered"
+        // or "lesson" (we never make those up), so link to the full article.
+        VStack(alignment: .leading, spacing: 10) {
+            SectionHeading("Source", color: Theme.secondary)
+            Text(event.isFromWikipedia ? "Wikipedia, \"On this day\"" : "Your market history library")
+                .foregroundStyle(Theme.text)
+            if event.url != nil {
+                Button("Read on Wikipedia", systemImage: "safari") {
+                    openLink = SafariLink(event.url)
+                }
+                .font(.subheadline.weight(.semibold))
+                .buttonStyle(.bordered)
+                .tint(Theme.blue)
+            }
+        }
     }
 }

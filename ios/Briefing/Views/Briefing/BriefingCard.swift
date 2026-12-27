@@ -5,6 +5,7 @@ struct BriefingCard: View {
     let item: BriefingItem
     let number: Int     // 1, 2 or 3
     let total: Int      // how many cards this section has today
+    var isRead = false  // you tapped "Mark read" in the reader
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -14,6 +15,11 @@ struct BriefingCard: View {
                     .foregroundStyle(item.kind.color)
                     .monospacedDigit()
                 Spacer()
+                if isRead {
+                    Label("Read", systemImage: "checkmark.circle.fill")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Theme.green)
+                }
                 if let tag {
                     Chip(text: tag)
                 }
@@ -37,6 +43,13 @@ struct BriefingCard: View {
             HStack(spacing: 4) {
                 Text("Read more")
                 Image(systemName: "chevron.right")
+                Spacer()
+                // Where a Market History card came from: your library or Wikipedia.
+                if case .history(let event) = item, event.isFromWikipedia {
+                    Text("Source: Wikipedia")
+                        .font(.caption)
+                        .foregroundStyle(Theme.secondary)
+                }
             }
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(Theme.blue)
@@ -78,6 +91,35 @@ struct BriefingCard: View {
         case .investing(let lesson): lesson.plainEnglishSummary
         case .funFact(let fact): fact.theFact
         case .history(let event): event.story
+        }
+    }
+}
+
+/// Shown when a section has nothing today, e.g. no market history event
+/// within 3 days of today's date.
+struct EmptySectionCard: View {
+    let kind: BriefingKind
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label(kind.shortName, systemImage: kind.icon)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(kind.color)
+            Text(message)
+                .font(.body)
+                .foregroundStyle(Theme.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Text("Earlier ones are in the Archive (top right).")
+                .font(.footnote)
+                .foregroundStyle(Theme.secondary)
+        }
+        .cardStyle()
+    }
+
+    private var message: String {
+        switch kind {
+        case .history: "Nothing in market history on or near today's date. A new one shows up on days that have one."
+        default: "No \(kind.shortName.lowercased()) lesson today. A new one is picked every morning at 7 AM New York time."
         }
     }
 }

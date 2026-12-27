@@ -33,11 +33,18 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # If any test fails, the run stops here and nothing is published.
+      - name: Run the tests
+        run: python -m pytest
+
       - name: Run the pipeline
         run: python main.py
         env:
           # Empty if you haven't added the secret yet; alerts are then skipped.
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          # Your name and email for SEC and Wikipedia ("Jane Doe jane@example.com").
+          # Empty if you haven't added it; SEC is then skipped (Wikipedia still works).
+          CONTACT_USER_AGENT: ${{ secrets.CONTACT_USER_AGENT }}
 
       - name: Commit feed.json, seen_items.json and past_topics.json
         run: |
@@ -49,4 +56,24 @@ jobs:
             exit 0
           fi
           git commit -m "Update feed $(date -u +'%Y-%m-%d %H:%M UTC')"
+          # You may have pushed while this run was working: replay our commit
+          # on top of yours, then push. Only the bot's 3 data files change here.
+          git pull --rebase
           git push
+
+      # Runs only when an earlier step failed (tests, pipeline or push).
+      - name: Tell Discord the run failed
+        if: failure()
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+            echo "No DISCORD_WEBHOOK_URL secret, skipping the failure message."
+            exit 0
+          fi
+          # jq builds the JSON safely (no quoting problems).
+          jq -n --arg text "⚠️ deals-briefing run failed. The last good feed stays online. Details: $RUN_URL" \
+            '{content: $text}' |
+            curl --silent --show-error --max-time 20 \
+              -H "Content-Type: application/json" -d @- "$DISCORD_WEBHOOK_URL"

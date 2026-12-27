@@ -10,12 +10,17 @@ Steps:
   4. Send Discord alerts for new high-urgency offers (notifier.py)
   5. Merge new offers with the previous feed, keep only the last 7 days
   6. Pick the daily briefing and company of the day (briefing.py)
-  7. Write docs/feed.json and seen_items.json (briefing.py writes past_topics.json)
+  7. Check the new feed against feed.schema.json (feed_check.py). Only if it
+     passes, write docs/feed.json and seen_items.json. If it fails, yesterday's
+     feed stays online, the reasons are logged, and the run exits with an error
+     (so GitHub Actions marks it failed and sends the Discord failure message).
+     (briefing.py writes past_topics.json)
 """
 
 import json
 import logging
 import os
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -23,8 +28,10 @@ import yaml  # reads config.yaml (the package is called PyYAML)
 
 from briefing import update_briefing
 from collector import collect_all, format_time, parse_time
+from feed_check import problems_with
+from health import Health
 from notifier import send_alerts
-from scorer import build_rules, score_item
+from scorer import build_rules, score_item, tidy_offer
 
 # Paths are relative to this file, so the script works from any folder.
 ROOT = Path(__file__).resolve().parent
@@ -55,7 +62,9 @@ def save_json(path, data):
     with open(temp_path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False, sort_keys=False)
         f.write("\n")
-    os.replace(temp_path, path)
+        f.flush()
+        os.fsync(f.fileno())  # make sure it's really on disk before the swap
+    os.replace(temp_path, path)  # the swap is atomic: readers see old or new, never half
 
 
 def is_after(time_text, cutoff):
@@ -82,7 +91,8 @@ def main():
     previous_items = previous_feed.get("items", [])
 
     # --- 1. Collect -------------------------------------------------------
-    collected, status = collect_all(config, now)
+    health = Health()  # records how each source did (feed.json "health" section)
+    collected = collect_all(config, now, health)
 
     # --- 2. Score only items we haven't processed before ------------------
     rules = build_rules(config)
@@ -111,6 +121,10 @@ def main():
     for item in new_items:
         by_id[item["id"]] = item
 
+    # Re-apply the title, offer-type and home-state rules to every offer, old
+    # ones too, so a change in config.yaml shows up on the next run.
+    by_id = {key: tidy for key, tidy in ((k, tidy_offer(v, rules)) for k, v in by_id.items()) if tidy}
+
     cutoff = now - timedelta(days=settings.get("keep_days", 7))
     items = [item for item in by_id.values() if is_after(item.get("published_at"), cutoff)]
 
@@ -130,33 +144,44 @@ def main():
 
     # --- 6. Daily briefing and company of the day -------------------------
     try:
-        daily_briefing, company = update_briefing(now, config)
-    except Exception:
+        daily_briefing, company = update_briefing(now, config, health)
+    except Exception as error:
         # A briefing bug must never stop the offers from updating:
         # log it and keep whatever the previous feed had.
         log.exception("Briefing failed, keeping the previous one")
+        health.warn("Briefing failed, showing the previous one: {}".format(error))
         daily_briefing = previous_feed.get("daily_briefing")
-        company = previous_feed.get("company_of_the_day")
+        company = previous_feed.get("company_of_the_day") or []
 
-    # --- 7. Write the files -----------------------------------------------
+    # --- 7. Check, then write the files -----------------------------------
     feed = {
         "generated_at": now_text,
         "items": items,
         "daily_briefing": daily_briefing,
         "company_of_the_day": company,
+        "health": health.to_json(previous_feed.get("health"), now_text),
     }
-    save_json(FEED_PATH, feed)
-    save_json(SEEN_PATH, dict(sorted(seen.items())))
 
-    # --- Summary ----------------------------------------------------------
+    # --- Summary (printed before the check so failures are easy to read) --
     log.info("-" * 50)
-    for name, result in status.items():
-        log.info("  %-22s %s", name, result)
+    for name, result in feed["health"]["sources"].items():
+        log.info("  %-22s %s", name, "ok, {} item(s)".format(result["item_count"])
+                 if result["ok"] else "FAILED: {}".format(result["error"]))
+    for warning in feed["health"]["warnings"]:
+        log.info("  warning: %s", warning)
     log.info("Collected %d | already seen %d | dropped by rules %d | new %d",
              len(collected), already_seen, dropped, len(new_items))
+
+    problems = problems_with(feed)
+    if problems:
+        for problem in problems[:20]:
+            log.error("Feed check failed: %s", problem)
+        log.error("NOT publishing: keeping the previous docs/feed.json and seen_items.json")
+        sys.exit(1)
+
+    save_json(FEED_PATH, feed)
+    save_json(SEEN_PATH, dict(sorted(seen.items())))
     log.info("feed.json now has %d items (last %d days)", len(items), settings.get("keep_days", 7))
-    if all(result == "failed" for result in status.values()):
-        log.warning("Every source failed this run; kept the previous items.")
 
 
 if __name__ == "__main__":

@@ -13,7 +13,8 @@ import re
 from datetime import datetime, timezone
 
 import feedparser  # parses RSS and Atom XML into Python objects
-import requests  # downloads web pages (lets us set a timeout and read status codes)
+
+import net  # every download goes through net.py (timeout, retries, User-Agent)
 
 log = logging.getLogger(__name__)
 
@@ -66,38 +67,19 @@ def entry_time(entry, fallback):
 # ---------------------------------------------------------------------------
 
 def download(url, settings):
-    """Download one URL. Returns (content_bytes, None) on success,
-    or (None, reason_text) on failure. Never raises."""
-    try:
-        response = requests.get(
-            url,
-            headers={"User-Agent": settings["user_agent"]},
-            timeout=settings.get("request_timeout", 20),
-        )
-    except requests.RequestException as error:
-        return None, "network error: {}".format(error)
-
-    if response.status_code == 403:
-        return None, "403 Forbidden (the site is blocking this server)"
-    if response.status_code == 429:
-        return None, "429 Too Many Requests (rate-limited, will try next run)"
-    if response.status_code != 200:
-        return None, "HTTP {}".format(response.status_code)
-    # Sometimes a site "succeeds" (200) but sends a login page instead of a feed.
-    if "/login" in response.url:
-        return None, "redirected to a login page (the site is blocking anonymous access)"
-    if "text/html" in response.headers.get("Content-Type", ""):
-        return None, "got a web page instead of a feed"
-    return response.content, None
+    """Download one feed URL through net.py (timeout, 2 retries with backoff, User-Agent).
+    Returns (content_bytes, None) on success, or (None, reason_text). Never raises."""
+    return net.get_bytes(url, "feed", settings)
 
 
 def fetch_source(source, settings, now):
-    """Fetch one source and return a list of item dicts ([] if it failed).
+    """Fetch one source. Returns (items, None) on success or ([], reason) if it failed.
     Tries source['url'] first, then source['fallback_url'] if there is one."""
     urls = [source["url"]]
     if source.get("fallback_url"):
         urls.append(source["fallback_url"])
 
+    problem = "no URL configured"
     for url in urls:
         content, problem = download(url, settings)
         if problem:
@@ -108,7 +90,8 @@ def fetch_source(source, settings, now):
         if not feed.entries:
             # "bozo" is feedparser's word for "this XML was broken"
             reason = feed.get("bozo_exception", "no entries")
-            log.warning("%s: %s returned no items (%s)", source["name"], url, reason)
+            problem = "returned no items ({})".format(reason)
+            log.warning("%s: %s %s", source["name"], url, problem)
             continue
 
         items = []
@@ -130,29 +113,31 @@ def fetch_source(source, settings, now):
                 "require_offer_keywords": bool(source.get("require_offer_keywords", False)),
             })
         log.info("%s: %d items", source["name"], len(items))
-        return items
+        return items, None
 
     log.error("%s: every URL failed, skipping this source for this run", source["name"])
-    return []
+    return [], problem
 
 
-def collect_all(config, now):
-    """Fetch every source in config.yaml.
-    Returns (all_items, status) where status maps source name -> item count
-    (or 'failed'), so main.py can print a summary."""
+def collect_all(config, now, health):
+    """Fetch every source in config.yaml and record each result in `health`
+    (see health.py). Returns all_items."""
     settings = config["settings"]
     all_items = []
-    status = {}
 
     for source in config["sources"]:
+        name = source.get("name", "?")
         try:
-            items = fetch_source(source, settings, now)
-        except Exception:
+            items, problem = fetch_source(source, settings, now)
+        except Exception as error:
             # Anything unexpected (bad config entry, parser crash...) lands here.
             # log.exception also prints the full error so you can debug it.
-            log.exception("%s: unexpected error, skipping", source.get("name", "?"))
-            items = []
+            log.exception("%s: unexpected error, skipping", name)
+            items, problem = [], "unexpected error: {}".format(error)
         all_items.extend(items)
-        status[source.get("name", "?")] = len(items) if items else "failed"
+        if problem:
+            health.failed(name, problem)
+        else:
+            health.ok(name, len(items))
 
-    return all_items, status
+    return all_items

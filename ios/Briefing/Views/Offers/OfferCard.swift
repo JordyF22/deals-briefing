@@ -7,15 +7,20 @@ struct OfferCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .center) {
+            // Chips wrap onto a second line instead of making the card wider
+            // than the screen (an HStack can't wrap).
+            FlowLayout {
                 if let value = offer.valueText {
                     // Green for dollars, blue for points.
                     Chip(text: value, color: offer.valueUnit == "usd" ? Theme.green : Theme.blue, bold: true)
                 }
+                // Tags the backend moved out of the title ("Update", "GA only").
+                ForEach(offer.tags ?? [], id: \.self) { tag in
+                    Chip(text: tag, color: Theme.orange)
+                }
                 ForEach(offer.subTags ?? [], id: \.self) { tag in
                     Chip(text: tag)
                 }
-                Spacer()
                 if let expires = offer.expiresDate {
                     CountdownText(expires: expires)
                 }
@@ -25,6 +30,7 @@ struct OfferCard: View {
                 .font(.headline)
                 .foregroundStyle(Theme.text)
                 .monospacedDigit()
+                .fixedSize(horizontal: false, vertical: true)   // always wrap, never widen the card
 
             if let requirements = offer.requirementsText {
                 Label(requirements, systemImage: "checklist")
@@ -33,7 +39,7 @@ struct OfferCard: View {
                     .monospacedDigit()
             }
 
-            HStack {
+            HStack(alignment: .center) {
                 Text(footerText)
                     .font(.caption)
                     .foregroundStyle(Theme.secondary)

@@ -1,3 +1,5 @@
 feedparser>=6.0,<7    # parses RSS/Atom feeds
 requests>=2.31,<3     # downloads feeds with a timeout and status codes
 PyYAML>=6.0,<7        # reads config.yaml
+jsonschema>=4.17,<5   # checks feed.json against feed.schema.json before publishing
+pytest>=8,<9          # runs the tests in tests/ (the workflow runs them before publishing)

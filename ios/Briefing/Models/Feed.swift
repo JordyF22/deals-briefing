@@ -13,9 +13,10 @@ struct Feed: Codable {
     let items: [Offer]                // card & bank offers (empty if none)
     let dailyBriefing: DailyBriefing?
     let companyOfTheDay: [Company]        // up to 3 a day (per_day in config.yaml)
+    let health: FeedHealth?               // which sources worked on the last run
 
     enum CodingKeys: String, CodingKey {
-        case generatedAt, items, dailyBriefing, companyOfTheDay
+        case generatedAt, items, dailyBriefing, companyOfTheDay, health
     }
 
     // Custom decoding so one broken piece never breaks the whole feed:
@@ -27,6 +28,18 @@ struct Feed: Codable {
         items = lossyItems.compactMap { $0.value }
         dailyBriefing = try? c.decode(DailyBriefing.self, forKey: .dailyBriefing)
         companyOfTheDay = c.decodeList(Company.self, forKey: .companyOfTheDay)
+        health = try? c.decode(FeedHealth.self, forKey: .health)
+    }
+
+    /// True when nothing useful decoded (no offers, no lessons, no companies).
+    /// The backend never publishes such a feed, so the app treats one as broken
+    /// and keeps showing the last good copy.
+    var isEmpty: Bool {
+        let lessons = dailyBriefing.map {
+            $0.financeAlpha.count + $0.investingConcept.count + $0.funFact.count
+                + ($0.marketHistory == nil ? 0 : 1)
+        } ?? 0
+        return items.isEmpty && lessons == 0 && companyOfTheDay.isEmpty
     }
 
     var generatedDate: Date? { FeedDate.parse(generatedAt) }

@@ -34,10 +34,13 @@ enum BriefingKind: String, CaseIterable, Identifiable {
         }
     }
 
-    /// Which sections today's briefing actually has. History is left out
-    /// when market_history is null, so its section is hidden.
+    /// Which sections have something today. The Briefing tab always shows all
+    /// four (empty ones say so); this tells whether the whole briefing is empty.
     static func available(in briefing: DailyBriefing) -> [BriefingKind] {
-        allCases.filter { !briefing.items(for: $0).isEmpty }
+        allCases.filter { kind in
+            !briefing.items(for: kind).isEmpty
+                || (kind == .history && !briefing.moreFromThisDay.isEmpty)
+        }
     }
 }
 
