@@ -1,7 +1,7 @@
 import SwiftUI
 
-// Tab 3: the daily briefing. A segmented control switches between the cards;
-// tapping a card opens the full reader.
+// Tab 3: the daily briefing. A segmented control switches between sections;
+// each section shows up to 3 numbered cards, and tapping one opens the reader.
 struct BriefingView: View {
     @Environment(FeedManager.self) private var feedManager
     @State private var selected: BriefingKind = .finance
@@ -31,8 +31,12 @@ struct BriefingView: View {
             .refreshesFeed(feedManager)
             .screenBackground()
             .navigationTitle("Briefing")
-            .navigationDestination(for: BriefingKind.self) { kind in
-                if let briefing { ReaderView(kind: kind, briefing: briefing) }
+            .navigationDestination(for: BriefingPage.self) { page in
+                // Find the lesson that was tapped (it may be gone if the feed changed).
+                let items = briefing?.items(for: page.kind) ?? []
+                if items.indices.contains(page.index) {
+                    ReaderView(item: items[page.index])
+                }
             }
         }
     }
@@ -40,8 +44,9 @@ struct BriefingView: View {
     @ViewBuilder
     private func content(_ briefing: DailyBriefing) -> some View {
         let kinds = BriefingKind.available(in: briefing)
-        // If the selected card disappeared (e.g. no history today), show the first one.
+        // If the selected section disappeared (e.g. no history today), show the first one.
         let current = kinds.contains(selected) ? selected : kinds[0]
+        let items = briefing.items(for: current)
 
         if let date = Self.displayDate(briefing.date) {
             Text(date)
@@ -51,18 +56,21 @@ struct BriefingView: View {
         }
 
         // The binding shows `current` but saves taps into `selected`.
-        Picker("Card", selection: Binding(get: { current }, set: { selected = $0 })) {
+        Picker("Section", selection: Binding(get: { current }, set: { selected = $0 })) {
             ForEach(kinds) { kind in
                 Text(kind.shortName).tag(kind)
             }
         }
         .pickerStyle(.segmented)
-
-        NavigationLink(value: current) {
-            BriefingCard(kind: current, briefing: briefing)
-        }
-        .buttonStyle(.plain)
         .sensoryFeedback(.selection, trigger: selected)
+
+        // Up to 3 stacked cards, numbered "1 of 3", "2 of 3", ...
+        ForEach(Array(items.enumerated()), id: \.offset) { index, item in
+            NavigationLink(value: BriefingPage(kind: current, index: index)) {
+                BriefingCard(item: item, number: index + 1, total: items.count)
+            }
+            .buttonStyle(.plain)
+        }
     }
 
     // "2026-12-27" -> "Sunday, December 27"

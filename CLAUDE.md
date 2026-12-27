@@ -27,9 +27,9 @@ Personal iPhone app + Python backend. Built in phases.
 Tabs: **Offers · Company · Briefing · Saved & Settings**. No deal or freebie models, views, filters or badges anywhere.
 
 - **Offers**: card_offer items ranked by value, value badge, requirements, countdown from `expires_at` when it's set, Open button → in-app Safari view (SFSafariViewController).
-- **Company**: `company_of_the_day` as a large card showing every field, an "As of FY____" label (from `numbers_as_of`) on the numbers, and a button that opens `annual_report_url` in the in-app Safari view. Below it: a searchable list of past companies stored in SwiftData, filterable by industry.
-- **Briefing**: four switchable cards, each opening a full scrolling reader view with every field:
-  Finance (`finance_alpha`), Investing (`investing_concept`), Fun Fact (`fun_fact`), and Market History (`market_history`). The history card's title is its `label` ("This day in market history" or "This week in market history") and shows year, headline, story, why it mattered and lesson for today. Hide the card when `market_history` is null.
+- **Company**: `company_of_the_day` is a list of 3 (per_day in config.yaml); a segmented switcher (ticker, or name if private) picks which one shows as a large card showing every field, an "As of FY____" label (from `numbers_as_of`) on the numbers, and a button that opens `annual_report_url` in the in-app Safari view. Below it: a searchable list of past companies stored in SwiftData, filterable by industry.
+- **Briefing**: four switchable sections, each card opening a full scrolling reader view with every field:
+  Finance (`finance_alpha`), Investing (`investing_concept`), Fun Fact (`fun_fact`) are lists of 3, shown as 3 stacked numbered cards; Market History (`market_history`) is a single card. The history card's title is its `label` ("This day in market history" or "This week in market history") and shows year, headline, story, why it mattered and lesson for today. Hide the card when `market_history` is null.
 - **Saved & Settings** (Phase 4): watchlist of saved offers, feed URL, Sync now, notification toggle.
 - **Phase 4 Vault / Mark read / Archive**: cover all four briefing card types plus companies. Archive filters: All, Finance, Investing, Fun facts, History, Saved.
 - **Phase 5 widget**: top = today's fun fact or market history headline; bottom = the top card or bank offer. (Free Apple ID may block App Groups; the widget can fetch feed.json itself.) Share Extension saves links to the watchlist. No wishlist/price tracking.

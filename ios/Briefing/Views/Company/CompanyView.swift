@@ -1,10 +1,13 @@
 import SwiftUI
 
-// Tab 2: Company of the Day as one large card.
-// (The searchable list of past companies comes in Phase 4.)
+// Tab 2: today's companies (up to 3). A segmented control picks which one
+// shows as a large card. (The searchable list of past companies comes in Phase 4.)
 struct CompanyView: View {
     @Environment(FeedManager.self) private var feedManager
     @State private var openLink: SafariLink?
+    @State private var selectedIndex = 0     // which company is showing
+
+    private var companies: [Company] { feedManager.feed?.companyOfTheDay ?? [] }
 
     var body: some View {
         NavigationStack {
@@ -14,7 +17,21 @@ struct CompanyView: View {
 
                     if feedManager.feed == nil {
                         NoFeedView(feedManager: feedManager)
-                    } else if let company = feedManager.feed?.companyOfTheDay {
+                    } else if !companies.isEmpty {
+                        // If the feed now has fewer companies, fall back to the first.
+                        let index = companies.indices.contains(selectedIndex) ? selectedIndex : 0
+
+                        if companies.count > 1 {
+                            Picker("Company", selection: Binding(get: { index }, set: { selectedIndex = $0 })) {
+                                ForEach(companies.indices, id: \.self) { i in
+                                    Text(Self.shortName(companies[i], number: i + 1)).tag(i)
+                                }
+                            }
+                            .pickerStyle(.segmented)
+                            .sensoryFeedback(.selection, trigger: selectedIndex)
+                        }
+
+                        let company = companies[index]
                         CompanyCard(company: company) {
                             openLink = SafariLink(company.annualReportUrl)
                         }
@@ -34,6 +51,11 @@ struct CompanyView: View {
             .navigationBarTitleDisplayMode(.inline)
             .safariSheet($openLink)
         }
+    }
+
+    // Segment label: the ticker ("COST"), or the name for a private company.
+    private static func shortName(_ company: Company, number: Int) -> String {
+        company.ticker ?? company.name ?? "Company \(number)"
     }
 }
 

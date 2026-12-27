@@ -1,16 +1,18 @@
 import SwiftUI
 
-// The preview card under the segmented control. Tap it to open the reader.
+// One preview card in the Briefing tab. Tap it to open the reader.
 struct BriefingCard: View {
-    let kind: BriefingKind
-    let briefing: DailyBriefing
+    let item: BriefingItem
+    let number: Int     // 1, 2 or 3
+    let total: Int      // how many cards this section has today
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Label(cardTitle, systemImage: kind.icon)
+                Label(cardTitle, systemImage: item.kind.icon)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(kind.color)
+                    .foregroundStyle(item.kind.color)
+                    .monospacedDigit()
                 Spacer()
                 if let tag {
                     Chip(text: tag)
@@ -18,7 +20,7 @@ struct BriefingCard: View {
             }
 
             Text(headline ?? "Untitled")
-                .font(.title2.weight(.bold))
+                .font(.title3.weight(.bold))
                 .foregroundStyle(Theme.text)
                 .monospacedDigit()
                 .multilineTextAlignment(.leading)
@@ -28,7 +30,7 @@ struct BriefingCard: View {
                     .font(.body)
                     .foregroundStyle(Theme.secondary)
                     .monospacedDigit()
-                    .lineLimit(5)
+                    .lineLimit(3)
                     .multilineTextAlignment(.leading)
             }
 
@@ -43,40 +45,39 @@ struct BriefingCard: View {
         .contentShape(Rectangle())   // the whole card is tappable
     }
 
-    // The history card's title is its own label from the feed.
+    // e.g. "Finance · 2 of 3". The history card's title is its own label from the feed.
     private var cardTitle: String {
-        switch kind {
-        case .finance: "Finance"
-        case .investing: "Investing"
-        case .funFact: "Fun Fact"
-        case .history: briefing.marketHistory?.label ?? "Market history"
+        if case .history(let event) = item {
+            return event.label ?? "Market history"
         }
+        let name = item.kind.shortName
+        return total > 1 ? "\(name) · \(number) of \(total)" : name
     }
 
     private var tag: String? {
-        switch kind {
+        switch item {
         case .finance: nil
-        case .investing: briefing.investingConcept?.categoryTag
-        case .funFact: briefing.funFact?.category
-        case .history: briefing.marketHistory?.year.map { String($0) }   // no comma: "1987"
+        case .investing(let lesson): lesson.categoryTag
+        case .funFact(let fact): fact.category
+        case .history(let event): event.year.map { String($0) }   // no comma: "1987"
         }
     }
 
     private var headline: String? {
-        switch kind {
-        case .finance: briefing.financeAlpha?.title
-        case .investing: briefing.investingConcept?.title
-        case .funFact: briefing.funFact?.headline
-        case .history: briefing.marketHistory?.headline
+        switch item {
+        case .finance(let lesson): lesson.title
+        case .investing(let lesson): lesson.title
+        case .funFact(let fact): fact.headline
+        case .history(let event): event.headline
         }
     }
 
     private var preview: String? {
-        switch kind {
-        case .finance: briefing.financeAlpha?.hook
-        case .investing: briefing.investingConcept?.plainEnglishSummary
-        case .funFact: briefing.funFact?.theFact
-        case .history: briefing.marketHistory?.story
+        switch item {
+        case .finance(let lesson): lesson.hook
+        case .investing(let lesson): lesson.plainEnglishSummary
+        case .funFact(let fact): fact.theFact
+        case .history(let event): event.story
         }
     }
 }

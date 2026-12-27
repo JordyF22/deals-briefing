@@ -1,6 +1,6 @@
 import SwiftUI
 
-// The four briefing cards. Used by the segmented control and the reader.
+// The four briefing sections. Used by the segmented control and the reader.
 enum BriefingKind: String, CaseIterable, Identifiable {
     case finance, investing, funFact, history
 
@@ -34,14 +34,46 @@ enum BriefingKind: String, CaseIterable, Identifiable {
         }
     }
 
-    /// Which cards today's briefing actually has. History is left out
-    /// when market_history is null, so its card is hidden.
+    /// Which sections today's briefing actually has. History is left out
+    /// when market_history is null, so its section is hidden.
     static func available(in briefing: DailyBriefing) -> [BriefingKind] {
-        var kinds: [BriefingKind] = []
-        if briefing.financeAlpha != nil { kinds.append(.finance) }
-        if briefing.investingConcept != nil { kinds.append(.investing) }
-        if briefing.funFact != nil { kinds.append(.funFact) }
-        if briefing.marketHistory != nil { kinds.append(.history) }
-        return kinds
+        allCases.filter { !briefing.items(for: $0).isEmpty }
+    }
+}
+
+/// One lesson of any type, so cards and the reader can handle all four the same way.
+enum BriefingItem {
+    case finance(FinanceAlpha)
+    case investing(InvestingConcept)
+    case funFact(FunFact)
+    case history(MarketHistory)
+
+    var kind: BriefingKind {
+        switch self {
+        case .finance: .finance
+        case .investing: .investing
+        case .funFact: .funFact
+        case .history: .history
+        }
+    }
+}
+
+/// Which card was tapped: the section and its position (0, 1 or 2).
+/// NavigationLink uses this to open the right reader.
+struct BriefingPage: Hashable {
+    let kind: BriefingKind
+    let index: Int
+}
+
+extension DailyBriefing {
+    /// The lessons in one section: up to 3 for finance, investing and fun fact;
+    /// 0 or 1 for history.
+    func items(for kind: BriefingKind) -> [BriefingItem] {
+        switch kind {
+        case .finance: financeAlpha.map { .finance($0) }
+        case .investing: investingConcept.map { .investing($0) }
+        case .funFact: funFact.map { .funFact($0) }
+        case .history: marketHistory.map { [.history($0)] } ?? []
+        }
     }
 }

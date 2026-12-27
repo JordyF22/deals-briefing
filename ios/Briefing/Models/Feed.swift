@@ -12,21 +12,21 @@ struct Feed: Codable {
     let generatedAt: String?          // UTC time the backend built the feed
     let items: [Offer]                // card & bank offers (empty if none)
     let dailyBriefing: DailyBriefing?
-    let companyOfTheDay: Company?
+    let companyOfTheDay: [Company]        // up to 3 a day (per_day in config.yaml)
 
     enum CodingKeys: String, CodingKey {
         case generatedAt, items, dailyBriefing, companyOfTheDay
     }
 
     // Custom decoding so one broken piece never breaks the whole feed:
-    // a bad offer is skipped, and a bad briefing/company becomes nil.
+    // a bad offer or company is skipped, and a bad briefing becomes nil.
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         generatedAt = try? c.decode(String.self, forKey: .generatedAt)
         let lossyItems = (try? c.decode([Lossy<Offer>].self, forKey: .items)) ?? []
         items = lossyItems.compactMap { $0.value }
         dailyBriefing = try? c.decode(DailyBriefing.self, forKey: .dailyBriefing)
-        companyOfTheDay = try? c.decode(Company.self, forKey: .companyOfTheDay)
+        companyOfTheDay = c.decodeList(Company.self, forKey: .companyOfTheDay)
     }
 
     var generatedDate: Date? { FeedDate.parse(generatedAt) }
@@ -38,6 +38,20 @@ struct Lossy<T: Decodable>: Decodable {
     let value: T?
     init(from decoder: Decoder) throws {
         value = try? T(from: decoder)
+    }
+}
+
+extension KeyedDecodingContainer {
+    /// Decode a list where any broken entry is skipped. Also accepts a single
+    /// object (feeds made before the 3-a-day change) and null (gives []).
+    func decodeList<T: Decodable>(_ type: T.Type, forKey key: Key) -> [T] {
+        if let list = try? decode([Lossy<T>].self, forKey: key) {
+            return list.compactMap { $0.value }
+        }
+        if let single = try? decode(T.self, forKey: key) {
+            return [single]
+        }
+        return []
     }
 }
 

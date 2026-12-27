@@ -3,11 +3,27 @@ import Foundation
 // feed.json "daily_briefing". Each lesson comes from a file in lessons/.
 struct DailyBriefing: Codable {
     let date: String?                       // New York date, "2026-12-27"
-    let financeAlpha: FinanceAlpha?
-    let investingConcept: InvestingConcept?
-    let funFact: FunFact?
-    let marketHistory: MarketHistory?       // null when nothing is within 3 days
-    let warnings: [String]?
+    let financeAlpha: [FinanceAlpha]        // up to 3 a day
+    let investingConcept: [InvestingConcept]
+    let funFact: [FunFact]
+    let marketHistory: MarketHistory?       // one entry; null when nothing is within 3 days
+    let warnings: [String]
+
+    enum CodingKeys: String, CodingKey {
+        case date, financeAlpha, investingConcept, funFact, marketHistory, warnings
+    }
+
+    // Custom decoding: the three lesson lists skip broken entries
+    // (see decodeList in Feed.swift) instead of failing the whole briefing.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        date = try? c.decode(String.self, forKey: .date)
+        financeAlpha = c.decodeList(FinanceAlpha.self, forKey: .financeAlpha)
+        investingConcept = c.decodeList(InvestingConcept.self, forKey: .investingConcept)
+        funFact = c.decodeList(FunFact.self, forKey: .funFact)
+        marketHistory = try? c.decode(MarketHistory.self, forKey: .marketHistory)
+        warnings = (try? c.decode([String].self, forKey: .warnings)) ?? []
+    }
 }
 
 // lessons/finance_alpha.json

@@ -3,15 +3,16 @@ briefing.py: picks the daily briefing and the company of the day.
 
 Once a day, on the first run at or after 7:00 AM New York time (set in
 config.yaml), it picks:
-  - one unused lesson each from finance_alpha, investing_concept, fun_fact
-  - one unused company from companies
+  - per_day unused lessons each from finance_alpha, investing_concept, fun_fact
+  - per_day unused companies from companies
+    (per_day is set in config.yaml, default 3)
   - the market history entry for today's date (or the closest within 3 days)
 The picks are saved in past_topics.json, so every later run that day shows
 the same briefing. Before 7 AM, yesterday's briefing keeps showing.
 
 past_topics.json looks like:
 {
-  "today": {"date": "2026-12-27", "picks": {"fun_fact": "ff-001", ...}, "warnings": []},
+  "today": {"date": "2026-12-27", "picks": {"fun_fact": ["ff-001", "ff-002", "ff-003"], ...}, "warnings": []},
   "history": {"fun_fact": [{"id": "ff-001", "date": "2026-12-27"}, ...], ...}
 }
 """
@@ -69,20 +70,26 @@ def last_used_order(history):
 # Picking rules
 # ---------------------------------------------------------------------------
 
-def pick_rotating(library, entries, history):
-    """Pick the first never-used entry (in file order). If every entry has
-    been used, pick the one used longest ago and return a warning too.
+def pick_rotating(library, entries, history, count):
+    """Pick `count` entries: never-used ones first (in file order), then the
+    ones used longest ago. The same entry is never picked twice in one day,
+    so a library with fewer than `count` entries gives fewer picks.
 
-    Returns (entry or None, warning or None)."""
+    Returns (list of entries, warning or None)."""
     if not entries:
-        return None, "{}: no valid lessons, so nothing was picked".format(library)
+        return [], "{}: no valid lessons, so nothing was picked".format(library)
     order = last_used_order(history)
-    # Never-used entries get -1, so they come first; min() keeps file order on ties.
-    choice = min(entries, key=lambda e: order.get(e["id"], -1))
-    if choice["id"] in order:
-        return choice, "{}: all {} lessons have been used, repeating the oldest. Add more lessons.".format(
-            library, len(entries))
-    return choice, None
+    # Never-used entries get -1, so they come first. sorted() keeps file
+    # order for entries with the same value.
+    choices = sorted(entries, key=lambda e: order.get(e["id"], -1))[:count]
+
+    if len(entries) < count:
+        return choices, "{}: only {} lesson(s), so only {} shown today. Add more lessons.".format(
+            library, len(entries), len(entries))
+    if any(choice["id"] in order for choice in choices):
+        return choices, "{}: fewer than {} unused lessons left, repeating the oldest. Add more lessons.".format(
+            library, count)
+    return choices, None
 
 
 def day_offset(month_day, today):
@@ -125,7 +132,8 @@ def pick_market_history(entries, history, today, window_days):
 # ---------------------------------------------------------------------------
 
 def update_briefing(now_utc, config):
-    """Returns (daily_briefing, company_of_the_day) for feed.json."""
+    """Returns (daily_briefing, company_of_the_day) for feed.json.
+    company_of_the_day is a list of up to per_day companies."""
     settings = config.get("briefing", {})
     zone = ZoneInfo(settings.get("timezone", "America/New_York"))
     local_now = now_utc.astimezone(zone)
@@ -148,12 +156,13 @@ def update_briefing(now_utc, config):
     if is_new_day and local_now.hour >= settings.get("start_hour", 7):
         log.info("Picking a new briefing for %s", today_text)
         picks, warnings = {}, []
+        per_day = max(1, int(settings.get("per_day", 3)))
 
         for library in ROTATING:
             history = past["history"].setdefault(library, [])
-            entry, warning = pick_rotating(library, libraries[library], history)
-            picks[library] = entry["id"] if entry else None
-            if entry:
+            chosen, warning = pick_rotating(library, libraries[library], history, per_day)
+            picks[library] = [entry["id"] for entry in chosen]
+            for entry in chosen:
                 history.append({"id": entry["id"], "date": today_text})
             if warning:
                 warnings.append(warning)
@@ -179,13 +188,16 @@ def update_briefing(now_utc, config):
 
 def build_output(current, libraries, load_warnings):
     """Turn the saved picks (just ids) into the full lessons for feed.json.
-    Looking lessons up fresh each run means a typo you fix shows up right away."""
+    Looking lessons up fresh each run means a typo you fix shows up right away.
+
+    finance_alpha, investing_concept, fun_fact and the company are LISTS
+    (up to per_day each). market_history is a single entry or None."""
     empty = {
-        "date": None, "finance_alpha": None, "investing_concept": None,
-        "fun_fact": None, "market_history": None, "warnings": list(load_warnings),
+        "date": None, "finance_alpha": [], "investing_concept": [],
+        "fun_fact": [], "market_history": None, "warnings": list(load_warnings),
     }
     if not current:
-        return empty, None  # very first run, before 7 AM: nothing picked yet
+        return empty, []  # very first run, before 7 AM: nothing picked yet
 
     picks = current.get("picks", {})
     by_id = {lib: {e["id"]: e for e in entries} for lib, entries in libraries.items()}
@@ -194,16 +206,23 @@ def build_output(current, libraries, load_warnings):
         lesson_id = picks.get(library)
         return by_id[library].get(lesson_id) if lesson_id else None
 
+    def lookup_list(library):
+        ids = picks.get(library) or []
+        if isinstance(ids, str):
+            ids = [ids]  # past_topics.json saved before 3-a-day had one id, not a list
+        found = [by_id[library].get(lesson_id) for lesson_id in ids]
+        return [entry for entry in found if entry]  # skip ids deleted from the library
+
     market_history = lookup("market_history")
     if market_history:
         market_history = dict(market_history, label=picks.get("market_history_label"))
 
     daily_briefing = {
         "date": current["date"],
-        "finance_alpha": lookup("finance_alpha"),
-        "investing_concept": lookup("investing_concept"),
-        "fun_fact": lookup("fun_fact"),
+        "finance_alpha": lookup_list("finance_alpha"),
+        "investing_concept": lookup_list("investing_concept"),
+        "fun_fact": lookup_list("fun_fact"),
         "market_history": market_history,
         "warnings": current.get("warnings", []) + list(load_warnings),
     }
-    return daily_briefing, lookup("companies")
+    return daily_briefing, lookup_list("companies")

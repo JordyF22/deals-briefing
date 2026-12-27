@@ -4,9 +4,9 @@ A small Python pipeline that runs on GitHub Actions every 30 minutes and
 publishes `docs/feed.json` for the iPhone app. It contains:
 
 - **Card & bank offers** from Doctor of Credit, filtered and scored with rules (no AI)
-- **A daily briefing**: a finance tip, an investing concept, a fun fact, and
+- **A daily briefing**: 3 finance tips, 3 investing concepts, 3 fun facts, and
   "This day in market history", picked from a lesson library you write
-- **Company of the Day**: one company profile per day from the same library
+- **Company of the Day**: 3 company profiles per day from the same library
 - **Discord alerts** for new offers with an urgency score of 8 or more
 
 Live feed: https://jordyf22.github.io/deals-briefing/feed.json
@@ -15,7 +15,7 @@ Live feed: https://jordyf22.github.io/deals-briefing/feed.json
 
 | File | What it does |
 |---|---|
-| `config.yaml` | Every rule: sources, keywords, urgency weights, alert threshold, briefing time |
+| `config.yaml` | Every rule: sources, keywords, urgency weights, alert threshold, briefing time, picks per day |
 | `collector.py` | Downloads each feed; a broken feed is logged and skipped |
 | `scorer.py` | Drops junk, tags offers, pulls out $/points and end dates, scores urgency 1–10 |
 | `notifier.py` | Sends Discord alerts for new high-urgency offers |
@@ -70,9 +70,12 @@ whether any alerts went out. Open `docs/feed.json` to see the result.
 - The first run **at or after 7:00 AM New York time** (daylight saving handled)
   picks the day's lessons. Later runs that day reuse them. Before 7 AM,
   yesterday's briefing stays up.
-- **Finance, investing, fun fact, company:** the first lesson (in file order)
-  that has never been used. When all have been used, the one used longest
-  ago is repeated and a warning appears in `daily_briefing.warnings`.
+- **Finance, investing, fun fact, company:** `per_day` of each (3, set in
+  `config.yaml`): the first lessons (in file order) that have never been used.
+  When fewer than 3 are unused, the ones used longest ago fill the gap and a
+  warning appears in `daily_briefing.warnings`. The same lesson never appears
+  twice in one day, so a file with only 2 lessons gives 2 picks.
+  At 3 a day, each file needs about 90 lessons for a month without repeats.
 - **Market history:** the entry whose `month_day` is today. If none, the
   closest one within 3 days, labeled "This week in market history". If
   nothing is within 3 days, `market_history` is `null` and the app hides the card.
@@ -111,16 +114,16 @@ Without the secret, alerts are skipped and everything else still runs.
   ],
   "daily_briefing": {
     "date": "2026-12-27",
-    "finance_alpha": { "...": "every field from finance_alpha.json" },
-    "investing_concept": { "...": "every field from investing_concept.json" },
-    "fun_fact": { "...": "every field from fun_fact.json" },
+    "finance_alpha": [ { "...": "every field from finance_alpha.json" } ],
+    "investing_concept": [ { "...": "every field from investing_concept.json" } ],
+    "fun_fact": [ { "...": "every field from fun_fact.json" } ],
     "market_history": {
       "label": "This day in market history",
       "...": "every field from market_history.json"
     },
     "warnings": []
   },
-  "company_of_the_day": { "...": "every field from companies.json" }
+  "company_of_the_day": [ { "...": "every field from companies.json" } ]
 }
 ```
 
@@ -128,6 +131,9 @@ Without the secret, alerts are skipped and everything else still runs.
 - `sub_tags`: any of `travel`, `bank`, `card`.
 - `value_unit`: `usd`, `points` or `null`. The `value_*` fields are `null` when the title has no amount.
 - `requirements_text`, `expires_at`: `null` unless stated in the post. Offers are removed once `expires_at` passes.
+- `finance_alpha`, `investing_concept`, `fun_fact` and `company_of_the_day` are
+  **lists** of up to `per_day` (3) entries; empty `[]` before the first pick.
+  `market_history` is a single entry or `null`.
 - Any lesson field in `daily_briefing`, `market_history`, or `company_of_the_day` can be `null`.
 - All times are UTC except `daily_briefing.date`, which is the New York date.
 
