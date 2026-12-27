@@ -9,3 +9,6 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# Xcode personal settings (window layout, breakpoints)
+xcuserdata/
