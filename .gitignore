@@ -1,0 +1,11 @@
+# Python virtual environment and caches
+.venv/
+__pycache__/
+*.pyc
+*.tmp
+
+# Never commit secrets
+.env
+
+# macOS
+.DS_Store

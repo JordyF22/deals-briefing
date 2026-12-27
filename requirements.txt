@@ -1,0 +1,3 @@
+feedparser>=6.0,<7    # parses RSS/Atom feeds
+requests>=2.31,<3     # downloads feeds with a timeout and status codes
+PyYAML>=6.0,<7        # reads config.yaml

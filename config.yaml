@@ -1,0 +1,209 @@
+# =============================================================================
+# config.yaml: every rule the backend uses lives here.
+# Change keywords, weights or sources in this file; no Python changes needed.
+#
+# Keyword matching rules (used everywhere below):
+#   - Case doesn't matter ("FREE" matches "free").
+#   - Whole words only: "app" matches "free app" but NOT "apple".
+#   - Phrases work too: "error fare" must appear as those two words together.
+# =============================================================================
+
+settings:
+  keep_days: 7          # items older than this are removed from feed.json
+  seen_days: 30         # IDs older than this are forgotten from seen_items.json
+  request_timeout: 20   # seconds to wait for a feed before giving up
+  reddit_delay: 3       # seconds to pause before each Reddit request (be polite)
+  # A plain, honest user agent. Reddit blocks requests with no user agent.
+  user_agent: "Mozilla/5.0 (compatible; personal-deals-feed/0.1)"
+
+# -----------------------------------------------------------------------------
+# Sources
+#   type:      card_offer | freebie | deal  (every item from this source gets it)
+#   trusted:   true adds the trusted_source_bonus to the urgency score
+#   fallback_url: tried if the main url fails (Reddit's old site often works
+#                 when the new one blocks us)
+#   require_offer_keywords: true = drop posts whose title has none of the
+#                 card_offer_keywords below (filters out Doctor of Credit news)
+# -----------------------------------------------------------------------------
+sources:
+  - name: Doctor of Credit
+    url: https://www.doctorofcredit.com/feed/
+    type: card_offer
+    trusted: true
+    require_offer_keywords: true
+
+  - name: Slickdeals Frontpage
+    url: https://slickdeals.net/newsearch.php?mode=frontpage&searcharea=deals&searchin=first&rss=1
+    type: deal
+    trusted: true
+
+  - name: r/freebies
+    url: https://www.reddit.com/r/freebies/.rss
+    fallback_url: https://old.reddit.com/r/freebies/.rss
+    type: freebie
+    trusted: false
+
+  - name: r/eFreebies
+    url: https://www.reddit.com/r/eFreebies/.rss
+    fallback_url: https://old.reddit.com/r/eFreebies/.rss
+    type: freebie
+    trusted: false
+
+  - name: r/FreeGameFindings
+    url: https://www.reddit.com/r/FreeGameFindings/.rss
+    fallback_url: https://old.reddit.com/r/FreeGameFindings/.rss
+    type: freebie
+    trusted: false
+
+# -----------------------------------------------------------------------------
+# Negative keywords: any title containing one of these is dropped completely.
+# -----------------------------------------------------------------------------
+negative_keywords:
+  - sweepstakes
+  - sweepstake
+  - giveaway
+  - referral
+  - refer a friend
+  - contest
+  - enter to win
+  - raffle
+  - expired
+  - dead deal
+
+# -----------------------------------------------------------------------------
+# Card offer keywords: used only for sources with require_offer_keywords: true.
+# A Doctor of Credit post is kept only if its title has at least one of these.
+# -----------------------------------------------------------------------------
+card_offer_keywords:
+  - bonus
+  - points
+  - miles
+  - "$"
+  - apy
+  - cash back
+  - cashback
+  - statement credit
+  - checking
+  - savings
+  - sign-up
+  - signup
+
+# -----------------------------------------------------------------------------
+# Sub-tags: an item gets every tag whose keyword list matches its title.
+# -----------------------------------------------------------------------------
+sub_tags:
+  tech:
+    [laptop, tablet, ipad, iphone, macbook, monitor, ssd, hard drive, tv,
+     headphones, earbuds, airpods, gpu, graphics card, cpu, router, smartwatch,
+     apple watch, keyboard, mouse, charger, camera, playstation, ps5, xbox,
+     nintendo switch, samsung, kindle, echo, speaker]
+  travel:
+    [travel, flight, flights, airline, airfare, error fare, hotel, hotels, award,
+     marriott, hilton, hyatt, ihg, delta, united, american airlines, southwest,
+     jetblue, alaska airlines, cruise, rental car, airbnb, lounge,
+     tsa precheck, global entry, miles, avios]
+  apparel:
+    [shirt, t-shirt, shoes, sneakers, boots, jacket, hoodie, jeans, pants,
+     socks, dress, nike, adidas, under armour, apparel, clothing, backpack]
+  # "local" needs YOUR area. Add your city, state, neighborhood or local chains,
+  # e.g. [boston, massachusetts, cambridge]. Until then only in-store deals match.
+  local:
+    [in-store, in store, in-stores, select stores, select locations]
+  software:
+    [software, app, apps, steam, epic games, gog, game, games, license, vpn,
+     antivirus, subscription, ebook, ebooks, audiobook, udemy, course, adobe,
+     microsoft office, windows, android, ios]
+  food:
+    [food, pizza, burger, coffee, starbucks, mcdonald's, taco, chipotle,
+     restaurant, doordash, uber eats, grubhub, snack, snacks, drink, grocery,
+     groceries, meal, sample, samples, donut, dunkin, cereal, jerky]
+
+# -----------------------------------------------------------------------------
+# Urgency score (1-10)
+#   Every item starts at base_score. Each rule whose keywords appear in the
+#   title adds its weight ONCE. Trusted sources add trusted_source_bonus.
+#   Free items (is_free, see "Free detection") add free_item_bonus.
+#   Items with a known end date (expires_at) add has_end_date_bonus.
+#   The total is capped at 10 (and never goes below 1).
+#   Negative weights are allowed if you want a rule that lowers the score.
+# -----------------------------------------------------------------------------
+urgency:
+  base_score: 1
+  trusted_source_bonus: 1
+  free_item_bonus: 3
+  has_end_date_bonus: 2
+  rules:
+    - name: mistake pricing
+      weight: 4
+      keywords: [error fare, price mistake, pricing error, price error]
+    - name: limited supply
+      weight: 4
+      keywords: [limited quantity, limited quantities, while supplies last,
+                 limited stock, first come first served]
+    - name: ends soon
+      weight: 3
+      keywords: [expires today, ends today, ends tonight, today only,
+                 last day, last chance, 24 hours, ends soon]
+    - name: all-time low
+      weight: 2
+      keywords: [all-time low, all time low, lowest price ever, lowest price]
+
+# -----------------------------------------------------------------------------
+# Free detection -> is_free (true/false)
+#   An item is free when its title has a free_keyword that ISN'T part of a
+#   not_free phrase ("Free Shipping" is not free stuff), and the title has no
+#   price above $0 ("Free Echo Dot w/ $50 purchase" is not free).
+#   A title showing exactly "$0" also counts as free.
+# -----------------------------------------------------------------------------
+free_keywords: [free, "100% off", freebie, "$0", "$0.00"]
+not_free_phrases:
+  [free shipping, free delivery, free trial, free s&h, free pickup,
+   free store pickup, free in-store pickup, free curbside pickup, free returns,
+   buy one get one free, buy 1 get 1 free, b1g1 free, get one free,
+   get 1 free, free with purchase, free w/ purchase, free gift with purchase]
+
+# -----------------------------------------------------------------------------
+# Expiration -> expires_at
+#   Only filled when the TITLE states a date after one of these words, e.g.
+#   "[Ends 12/26 at 11:59pm PT]" or "expires 1/5". Otherwise null (never guess).
+#   No time given -> 11:59pm that day. No time zone given -> the zone below.
+#   Pacific is the latest US zone, so a deal is never removed too early.
+#   No year given -> the year it was posted (or next year, for "ends 1/5"
+#   posted in December).
+# -----------------------------------------------------------------------------
+expiry_words: [ends, ending, expires, expiring, exp, through, thru, until, valid through]
+expiry_default_timezone: America/Los_Angeles
+
+# -----------------------------------------------------------------------------
+# Value extraction
+#   Point totals smaller than this are ignored so "5 points per dollar" isn't
+#   read as a 5-point bonus.
+# -----------------------------------------------------------------------------
+min_points: 500
+
+# -----------------------------------------------------------------------------
+# Requirements: regex patterns searched in the title AND the feed summary.
+# Every match is collected (up to 3) into requirements_text. No match = null.
+# Patterns are regular expressions, so they're wrapped in single quotes.
+# -----------------------------------------------------------------------------
+requirement_patterns:
+  - '(?:after|when you|with)?\s*spend(?:ing)?\s+\$[\d,]+(?:\s+(?:in|within)\s+(?:the\s+first\s+)?\d+\s+(?:days|months))?'
+  - '(?:after|with)?\s*\$[\d,]+k?\s+(?:in\s+)?(?:purchases|spend|spending)(?:\s+(?:in|within)\s+(?:the\s+first\s+)?\d+\s+(?:days|months))?'
+  - 'direct deposits?(?:\s+(?:of|totaling)\s+\$[\d,]+\+?)?'
+  - 'minimum (?:deposit|purchase|spend|balance|order)(?:\s+of)?\s+\$[\d,]+'
+  - '\$[\d,]+\+?\s+(?:minimum|min\.?)\s+(?:purchase|order|deposit|spend)'
+  - '(?:w/|with)\s+(?:promo\s+|coupon\s+)?code\s+[A-Za-z0-9]+'
+  - 'new (?:customers|members|accounts|users) only'
+  - '(?:amazon\s+)?prime members?(?:\s+only)?'
+  - 'in[- ]store only'
+  - '\btargeted\b'
+
+# -----------------------------------------------------------------------------
+# Wishlist: not used yet. A later phase will alert you when a deal title
+# matches a product here at or below the target price.
+# -----------------------------------------------------------------------------
+wishlist:
+  - name: AirPods Pro
+    target_price: 179
+  - name: Nintendo Switch 2
+    target_price: 400
