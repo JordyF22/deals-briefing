@@ -1,18 +1,18 @@
 {
   "today": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "picks": {
       "finance_alpha": [
-        "fa-001"
+        "fa-002"
       ],
       "investing_concept": [
-        "ic-001"
+        "ic-002"
       ],
       "fun_fact": [
-        "ff-001"
+        "ff-002"
       ],
       "companies": [
-        "co-001"
+        "co-002"
       ],
       "market_history": null,
       "market_history_label": null
@@ -24,13 +24,24 @@
       "companies: fewer than 1 unused lessons left, repeating the oldest. Add more lessons."
     ],
     "live": {
-      "on_this_day": [],
+      "on_this_day": [
+        {
+          "hits": 2,
+          "id": "wiki-otd-12-28-1967-6dfa224b",
+          "year": 1967,
+          "text": "American businesswoman Muriel Siebert becomes the first woman to own a seat on the New York Stock Exchange.",
+          "url": "https://en.wikipedia.org/wiki/Muriel_Siebert",
+          "page_title": "Muriel Siebert",
+          "page_extract": "Muriel Faye Siebert was an American businesswoman who was the first woman to own a seat on the New York Stock Exchange (NYSE), and the first woman to head one of the NYSE's member firms. She joined the 1,365 male members of the exchange on December 28, 1967. Siebert is sometimes known as the \"first woman of finance\", despite being preceded in owning a brokerage by Victoria Woodhull.",
+          "source": "Wikipedia"
+        }
+      ],
       "featured": {
-        "id": "wiki-tfa-Deadalive",
-        "title": "Deadalive",
-        "summary": "\"Deadalive\" is the fifteenth episode of the eighth season of the science fiction television series The X-Files. It was written by executive producers Chris Carter and Frank Spotnitz, and was directed by Tony Wharmby. It explores the series' alien mythology story arc. Following its North American premiere on April 1, 2001, it received a Nielsen household rating of 7.3 and was watched by 12.4 million viewers. It garnered mixed reviews; while most critics were happy with the return of actor David Duchovny, some criticized the episode's plot holes. It later won the show's last Emmy Award, for Outstanding Makeup.",
-        "url": "https://en.wikipedia.org/wiki/Deadalive",
-        "thumbnail_url": "https://upload.wikimedia.org/wikipedia/en/d/d9/Deadalive_TXF.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "id": "wiki-tfa-Ice_core",
+        "title": "Ice core",
+        "summary": "An ice core is a core sample that is typically removed from an ice sheet or a high mountain glacier. Since the ice forms from the incremental buildup of annual layers of snow, lower layers are older than upper ones, and an ice core contains ice formed over a range of years. Cores are drilled with hand augers or powered drills; they can reach depths of over 3.4 km (2.1 mi), and contain ice up to 800,000 years old.",
+        "url": "https://en.wikipedia.org/wiki/Ice_core",
+        "thumbnail_url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Icecore_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "source": "Wikipedia"
       },
       "sec": {}
@@ -49,6 +60,10 @@
       {
         "id": "fa-001",
         "date": "2026-12-27"
+      },
+      {
+        "id": "fa-002",
+        "date": "2026-12-28"
       }
     ],
     "investing_concept": [
@@ -63,6 +78,10 @@
       {
         "id": "ic-001",
         "date": "2026-12-27"
+      },
+      {
+        "id": "ic-002",
+        "date": "2026-12-28"
       }
     ],
     "fun_fact": [
@@ -77,6 +96,10 @@
       {
         "id": "ff-001",
         "date": "2026-12-27"
+      },
+      {
+        "id": "ff-002",
+        "date": "2026-12-28"
       }
     ],
     "companies": [
@@ -91,12 +114,18 @@
       {
         "id": "co-001",
         "date": "2026-12-27"
+      },
+      {
+        "id": "co-002",
+        "date": "2026-12-28"
       }
     ],
     "market_history": []
   },
   "live_history": {
     "wiki-tfa-Downtown_Line": "2026-12-26",
-    "wiki-tfa-Deadalive": "2026-12-27"
+    "wiki-tfa-Deadalive": "2026-12-27",
+    "wiki-otd-12-28-1967-6dfa224b": "2026-12-28",
+    "wiki-tfa-Ice_core": "2026-12-28"
   }
 }
