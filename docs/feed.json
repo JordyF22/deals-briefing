@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T11:36:29Z",
+  "generated_at": "2026-12-29T12:38:44Z",
   "items": [
     {
       "id": "cd820b344fca",
@@ -315,72 +315,66 @@
     }
   ],
   "daily_briefing": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "finance_alpha": [
       {
-        "id": "fa-002",
-        "title": "Treasury bills skip state income tax",
-        "hook": "A T-bill paying a little less than a savings account can still leave you with more money after taxes.",
-        "how_it_works": "Interest from U.S. Treasury bills is taxed federally but is exempt from state and local income tax. Savings account interest is taxed by both. If you live in a state with income tax, compare rates after state tax, not before.",
+        "id": "fa-001",
+        "title": "Bank bonuses: getting paid to open a checking account",
+        "hook": "Banks regularly pay a few hundred dollars just for opening an account and routing your paycheck there.",
+        "how_it_works": "Banks spend money to win new customers, and a cash bonus is one way they do it. You open the account, meet the requirements (usually a set amount of direct deposits within a deadline), and the bonus lands in your account. The bonus counts as interest income, so it's taxable.",
         "real_numbers_example": [
-          "Example rates: savings account 4.20%, 3-month T-bill 4.00%.",
-          "Your state income tax rate: 9%.",
-          "Savings after state tax: 4.20% x (1 - 0.09) = 3.82%.",
-          "T-bill after state tax: still 4.00%, so it wins by about 0.18 percentage points.",
-          "Federal tax applies to both, so it doesn't change the comparison."
+          "Example offer: $300 bonus for $1,000+ in direct deposits within 90 days.",
+          "You send part of your paycheck to the new account. You don't spend anything extra.",
+          "The bonus is taxed like interest. In a 22% federal tax bracket that's about $66.",
+          "You keep roughly $234 for an hour or two of setup."
         ],
         "action_steps": [
-          "Look up your state income tax rate.",
-          "Compare today's T-bill yield with your savings rate after state tax.",
-          "If you buy T-bills, decide between TreasuryDirect and a brokerage account.",
-          "Only use money you won't need before the bill matures."
+          "Read the full terms: what counts as a direct deposit, the deadline, and how long the account must stay open.",
+          "Check for monthly fees and how to waive them.",
+          "Set a calendar reminder for the deadline and for when it's safe to close the account.",
+          "Keep a simple log of every bonus you open: the bank, the date you opened it, the requirement, and the date you can close it."
         ],
         "risks_and_catches": [
-          "No benefit if your state has no income tax.",
-          "Your money is locked up until maturity unless you sell (at a brokerage) at the market price.",
-          "Rates change: a savings rate can rise or fall while your T-bill rate is fixed."
+          "Monthly fees can eat the bonus if you don't meet the waiver rules.",
+          "Closing early can mean an early-closure fee or losing the bonus.",
+          "Some banks check ChexSystems; opening many accounts quickly can get you denied.",
+          "The bonus is taxable, and the bank will send you a 1099-INT."
         ],
-        "check_question": "Savings pays 4.20%, a T-bill pays 4.00%, and your state income tax is 9%. Which pays more after state tax?",
-        "check_answer": "The T-bill. Savings drops to 4.20% x 0.91 = 3.82% after state tax, while T-bill interest is exempt from state tax and stays 4.00%.",
+        "check_question": "A $300 bank bonus, and you're in the 22% federal tax bracket. Roughly how much do you keep, and why?",
+        "check_answer": "About $234. The bonus counts as interest income, so about $66 goes to federal tax.",
         "related": [
-          "fa-001",
-          "ic-002"
-        ],
-        "go_deeper": [
-          {
-            "title": "TreasuryDirect: Treasury bills",
-            "url": "https://www.treasurydirect.gov/marketable-securities/treasury-bills/"
-          },
-          {
-            "title": "Wikipedia: U.S. Treasury securities",
-            "url": "https://en.wikipedia.org/wiki/United_States_Treasury_security"
-          }
-        ],
-        "difficulty": "intermediate"
-      }
-    ],
-    "investing_concept": [
-      {
-        "id": "ic-002",
-        "title": "The Rule of 72",
-        "category_tag": "growth",
-        "plain_english_summary": "Divide 72 by a yearly growth rate to estimate how many years it takes money to double. It works for returns, inflation and debt.",
-        "real_world_example": "At 8% a year, money doubles in about 72 / 8 = 9 years. A credit card charging 24% doubles a balance you leave unpaid in about 3 years.",
-        "key_takeaway": "Use it for quick gut checks: the rate matters a lot more than it looks.",
-        "check_question": "Using the Rule of 72, how long does an unpaid credit card balance at 24% a year take to double?",
-        "check_answer": "About 3 years: 72 / 24 = 3.",
-        "related": [
-          "ic-001",
           "fa-002"
         ],
         "go_deeper": [
           {
-            "title": "Wikipedia: Rule of 72",
-            "url": "https://en.wikipedia.org/wiki/Rule_of_72"
+            "title": "Doctor of Credit: best bank bonuses",
+            "url": "https://www.doctorofcredit.com/best-bank-account-bonuses/"
+          }
+        ],
+        "difficulty": "beginner"
+      }
+    ],
+    "investing_concept": [
+      {
+        "id": "ic-001",
+        "title": "Expense ratios: the fee you never see",
+        "category_tag": "costs",
+        "plain_english_summary": "A fund's expense ratio is the yearly fee it takes as a percentage of your money. It's taken out quietly, so you never get a bill, but it comes out of your returns every single year.",
+        "real_world_example": "Put $10,000 in for 30 years at a 7% yearly return. With a 0.03% fee you'd end with about $75,500. With a 1.00% fee, about $57,400. That one percentage point costs about $18,000.",
+        "key_takeaway": "Small fees compound just like returns do. Check the expense ratio before you buy any fund.",
+        "check_question": "Why does a 1% expense ratio cost much more than 1% of your money over 30 years?",
+        "check_answer": "The fee is taken every year, so it compounds like returns do. On $10,000 at 7% for 30 years it costs about $18,000 more than a 0.03% fund.",
+        "related": [
+          "ic-002"
+        ],
+        "go_deeper": [
+          {
+            "title": "Investor.gov: expense ratio",
+            "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/expense-ratio"
           },
           {
-            "title": "Investor.gov: compound interest calculator",
-            "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"
+            "title": "Wikipedia: Expense ratio",
+            "url": "https://en.wikipedia.org/wiki/Expense_ratio"
           }
         ],
         "difficulty": "beginner"
@@ -388,44 +382,44 @@
     ],
     "fun_fact": [
       {
-        "id": "ff-002",
-        "headline": "The first general-purpose charge card was for restaurants",
-        "the_fact": "Diners Club launched in 1950, letting members pay at participating restaurants with a card and settle up later. Company lore says the idea came after founder Frank McNamara forgot his wallet at dinner.",
-        "why_its_interesting": "It was a charge card (paid in full each month), the ancestor of the credit cards behind today's sign-up bonuses.",
-        "category": "credit cards",
-        "check_question": "How was the 1950 Diners Club card different from most credit cards today?",
-        "check_answer": "It was a charge card: members paid the full balance each month instead of carrying debt.",
+        "id": "ff-001",
+        "headline": "The New York Stock Exchange started under a tree",
+        "the_fact": "On May 17, 1792, 24 stockbrokers signed the Buttonwood Agreement, named after the buttonwood tree on Wall Street where they reportedly traded. It set rules for trading with each other and their commissions.",
+        "why_its_interesting": "One of the world's biggest stock exchanges began as a two-sentence agreement between a couple dozen traders.",
+        "category": "markets",
+        "check_question": "What was the Buttonwood Agreement?",
+        "check_answer": "The May 17, 1792 agreement among 24 stockbrokers that set rules for trading and commissions: the start of the New York Stock Exchange.",
         "related": [
-          "co-002"
+          "mh-001"
         ],
         "go_deeper": [
           {
-            "title": "Wikipedia: Diners Club International",
-            "url": "https://en.wikipedia.org/wiki/Diners_Club_International"
+            "title": "Wikipedia: Buttonwood Agreement",
+            "url": "https://en.wikipedia.org/wiki/Buttonwood_Agreement"
           }
         ],
         "difficulty": "beginner"
       }
     ],
     "market_history": {
-      "id": "wiki-otd-12-28-1967-6dfa224b",
-      "year": 1967,
-      "headline": "American businesswoman Muriel Siebert becomes the first woman to own a seat on the New York Stock Exchange.",
-      "story": "Muriel Faye Siebert was an American businesswoman who was the first woman to own a seat on the New York Stock Exchange (NYSE), and the first woman to head one of the NYSE's member firms. She joined the 1,365 male members of the exchange on December 28, 1967. Siebert is sometimes known as the \"first woman of finance\", despite being preceded in owning a brokerage by Victoria Woodhull.",
+      "id": "wiki-otd-12-29-1989-fdfefa7f",
+      "year": 1989,
+      "headline": "The Nikkei 225 for the Tokyo Stock Exchange hits its all-time intra-day high of 38,957.44 and closing high at 38,915.87, serving as the apex of the Japanese asset price bubble.",
+      "story": "The Nikkei 225, or the Nikkei Stock Average , more commonly called the Nikkei or the Nikkei index, is a stock market index for the Tokyo Stock Exchange (TSE). It is a price-weighted index, operating in the Japanese Yen (JP¥), and its components are reviewed twice a year. The Nikkei 225 measures the performance of 225 highly capitalised and liquid publicly owned companies in Japan from a wide array of industry sectors. Since 2017, the index is calculated every five seconds. It was originally launched by the Tokyo Stock Exchange in 1950, and was taken over by the Nihon Keizai Shimbun newspaper in 1970, when the Tokyo Exchange switched to the Tokyo Stock Price Index (TOPIX), which is weighed by market capitalisation rather than stock prices.",
       "why_it_mattered": null,
       "lesson_for_today": null,
       "category": null,
       "label": "This day in market history",
       "source": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Muriel_Siebert"
+      "url": "https://en.wikipedia.org/wiki/Nikkei_225"
     },
     "more_from_this_day": [],
     "interesting_read": {
-      "id": "wiki-tfa-Ice_core",
-      "title": "Ice core",
-      "summary": "An ice core is a core sample that is typically removed from an ice sheet or a high mountain glacier. Since the ice forms from the incremental buildup of annual layers of snow, lower layers are older than upper ones, and an ice core contains ice formed over a range of years. Cores are drilled with hand augers or powered drills; they can reach depths of over 3.4 km (2.1 mi), and contain ice up to 800,000 years old.",
-      "url": "https://en.wikipedia.org/wiki/Ice_core",
-      "thumbnail_url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Icecore_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "id": "wiki-tfa-The_Hand_That_Signed_the_Paper",
+      "title": "The Hand That Signed the Paper",
+      "summary": "The Hand That Signed the Paper is a 1994 novel and literary hoax. It was written by Helen Darville, now Helen Dale, and was published under the name Helen Demidenko. The novel tells the story of a Ukrainian family that collaborated with Nazi Germany during the Holocaust. While the novel initially received a positive reception and was the 1995 winner of Australia's top literary prize, the Miles Franklin Award, it eventually became the subject of a heated debate—first over accusations of antisemitism, followed by the revelation that Darville had adopted a false identity to imply that the novel was based on her own family history.",
+      "url": "https://en.wikipedia.org/wiki/The_Hand_That_Signed_the_Paper",
+      "thumbnail_url": "https://upload.wikimedia.org/wikipedia/en/4/40/The_Hand_that_Signed_the_Paper_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "source": "Wikipedia"
     },
     "warnings": [
@@ -746,58 +740,54 @@
   },
   "company_of_the_day": [
     {
-      "id": "co-002",
-      "name": "Visa",
-      "ticker": "V",
-      "industry": "Payments",
-      "what_it_does": "Runs the network that moves card payments between the bank that issued your card and the store's bank. Visa doesn't issue cards or lend money: the banks do that and carry the credit risk.",
-      "how_it_makes_money": "Fees on the volume of payments made with Visa cards (service revenue, $17.5 billion) and fees for processing each transaction (data processing revenue, $20.0 billion), plus fees on cross-border payments. Net revenue was $40.0 billion in FY2025 and GAAP net income $20.1 billion: about half of every revenue dollar became profit.",
-      "biggest_costs": "Incentives paid to banks and merchants to choose Visa (subtracted from revenue), employees, marketing and legal costs. FY2025 GAAP results included about $2.5 billion of special items tied to a litigation provision.",
-      "debt_and_capital_structure": "About $25.2 billion of debt at September 30, 2025: $5.6 billion due within a year and $19.6 billion long-term, up from $20.8 billion a year earlier. Modest next to about $20 billion of yearly profit.",
-      "interesting_fact": "Visa processed 257.5 billion transactions in FY2025, about 700 million a day.",
+      "id": "co-001",
+      "name": "Costco Wholesale",
+      "ticker": "COST",
+      "industry": "Retail",
+      "what_it_does": "Runs membership-only warehouse stores that sell a limited range of products in bulk at low prices, plus gas, pharmacy, travel and online sales.",
+      "how_it_makes_money": "Two ways. It sells goods at a small markup: $269.9 billion of net sales in FY2025. And it charges membership fees: about $5.3 billion. The fees are small next to sales, but they equal roughly two-thirds of its $8.1 billion net income, which is why renewal rates matter so much.",
+      "biggest_costs": "The merchandise itself (most of every sales dollar, because markups are deliberately low), then employee wages and benefits and the cost of running the warehouses.",
+      "debt_and_capital_structure": "About $5.7 billion of long-term debt (not counting the portion due within a year) at August 31, 2025. It issued no new long-term debt in FY2025. Small next to its yearly profit.",
+      "interesting_fact": "The $1.50 hot dog and soda combo has cost the same since 1985.",
       "numbers_as_of": "FY2025",
-      "annual_report_url": "https://s29.q4cdn.com/385744025/files/doc_downloads/2025/Visa-Fiscal-2025-Annual-Report.pdf",
-      "check_question": "Does Visa lend money to the people who use its cards?",
-      "check_answer": "No. Visa runs the payment network. The banks that issue the cards lend the money and carry the credit risk.",
+      "annual_report_url": "https://s201.q4cdn.com/287523651/files/doc_financials/2025/ar/COST-Annual-Report-2025.pdf",
+      "check_question": "Costco's membership fees are small next to its sales. Why do they matter so much?",
+      "check_answer": "About $5.3 billion of fees equals roughly two-thirds of its $8.1 billion net income, so membership renewals drive its profit.",
       "related": [
-        "ff-002",
-        "co-001"
+        "co-002",
+        "ic-001"
       ],
       "go_deeper": [
         {
-          "title": "Wikipedia: Visa Inc.",
-          "url": "https://en.wikipedia.org/wiki/Visa_Inc."
-        },
-        {
-          "title": "Wikipedia: Interchange fee",
-          "url": "https://en.wikipedia.org/wiki/Interchange_fee"
+          "title": "Wikipedia: Costco",
+          "url": "https://en.wikipedia.org/wiki/Costco"
         }
       ],
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "sec": null,
       "recent_filings": []
     }
   ],
   "health": {
-    "checked_at": "2026-12-29T11:36:29Z",
+    "checked_at": "2026-12-29T12:38:44Z",
     "sources": {
       "Doctor of Credit": {
         "ok": true,
         "item_count": 15,
         "error": null,
-        "last_success": "2026-12-29T11:36:29Z"
+        "last_success": "2026-12-29T12:38:44Z"
       },
       "Wikipedia: On this day": {
         "ok": true,
         "item_count": 1,
         "error": null,
-        "last_success": "2026-12-29T11:36:29Z"
+        "last_success": "2026-12-29T12:38:44Z"
       },
       "Wikipedia: Featured article": {
         "ok": true,
         "item_count": 1,
         "error": null,
-        "last_success": "2026-12-29T11:36:29Z"
+        "last_success": "2026-12-29T12:38:44Z"
       },
       "SEC EDGAR": {
         "ok": false,
