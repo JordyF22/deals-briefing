@@ -1,18 +1,18 @@
 {
   "today": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "picks": {
       "finance_alpha": [
-        "fa-001"
+        "fa-002"
       ],
       "investing_concept": [
-        "ic-001"
+        "ic-002"
       ],
       "fun_fact": [
-        "ff-001"
+        "ff-002"
       ],
       "companies": [
-        "co-001"
+        "co-002"
       ],
       "market_history": null,
       "market_history_label": null
@@ -24,24 +24,13 @@
       "companies: fewer than 1 unused lessons left, repeating the oldest. Add more lessons."
     ],
     "live": {
-      "on_this_day": [
-        {
-          "hits": 3,
-          "id": "wiki-otd-12-29-1989-fdfefa7f",
-          "year": 1989,
-          "text": "The Nikkei 225 for the Tokyo Stock Exchange hits its all-time intra-day high of 38,957.44 and closing high at 38,915.87, serving as the apex of the Japanese asset price bubble.",
-          "url": "https://en.wikipedia.org/wiki/Nikkei_225",
-          "page_title": "Nikkei 225",
-          "page_extract": "The Nikkei 225, or the Nikkei Stock Average , more commonly called the Nikkei or the Nikkei index, is a stock market index for the Tokyo Stock Exchange (TSE). It is a price-weighted index, operating in the Japanese Yen (JP¥), and its components are reviewed twice a year. The Nikkei 225 measures the performance of 225 highly capitalised and liquid publicly owned companies in Japan from a wide array of industry sectors. Since 2017, the index is calculated every five seconds. It was originally launched by the Tokyo Stock Exchange in 1950, and was taken over by the Nihon Keizai Shimbun newspaper in 1970, when the Tokyo Exchange switched to the Tokyo Stock Price Index (TOPIX), which is weighed by market capitalisation rather than stock prices.",
-          "source": "Wikipedia"
-        }
-      ],
+      "on_this_day": [],
       "featured": {
-        "id": "wiki-tfa-The_Hand_That_Signed_the_Paper",
-        "title": "The Hand That Signed the Paper",
-        "summary": "The Hand That Signed the Paper is a 1994 novel and literary hoax. It was written by Helen Darville, now Helen Dale, and was published under the name Helen Demidenko. The novel tells the story of a Ukrainian family that collaborated with Nazi Germany during the Holocaust. While the novel initially received a positive reception and was the 1995 winner of Australia's top literary prize, the Miles Franklin Award, it eventually became the subject of a heated debate—first over accusations of antisemitism, followed by the revelation that Darville had adopted a false identity to imply that the novel was based on her own family history.",
-        "url": "https://en.wikipedia.org/wiki/The_Hand_That_Signed_the_Paper",
-        "thumbnail_url": "https://upload.wikimedia.org/wikipedia/en/4/40/The_Hand_that_Signed_the_Paper_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "id": "wiki-tfa-Love,_Inc._(TV_series)",
+        "title": "Love, Inc. (TV series)",
+        "summary": "Love, Inc. is an American television sitcom created by Andrew Secunda, which originally aired for one season on UPN from September 22, 2005, to May 11, 2006. With an ensemble cast led by Busy Philipps, Vince Vieluf, Reagan Gomez-Preston, Ion Overman and Holly Robinson Peete, the show revolves around five matchmakers working at a dating agency. The series was produced by Chase TV, the Littlefield Company, Burg/Koules Television, and Paramount Television. It was distributed by UPN in its original run and later by LivingTV and Nelonen in the United Kingdom and Finland respectively. The executive producers were Adam Chase, Warren Littlefield, Mark Burg and Oren Koules.",
+        "url": "https://en.wikipedia.org/wiki/Love%2C_Inc._(TV_series)",
+        "thumbnail_url": "https://upload.wikimedia.org/wikipedia/en/9/95/LoveIncIntertitle.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "source": "Wikipedia"
       },
       "sec": {}
@@ -68,6 +57,10 @@
       {
         "id": "fa-001",
         "date": "2026-12-29"
+      },
+      {
+        "id": "fa-002",
+        "date": "2026-12-30"
       }
     ],
     "investing_concept": [
@@ -90,6 +83,10 @@
       {
         "id": "ic-001",
         "date": "2026-12-29"
+      },
+      {
+        "id": "ic-002",
+        "date": "2026-12-30"
       }
     ],
     "fun_fact": [
@@ -112,6 +109,10 @@
       {
         "id": "ff-001",
         "date": "2026-12-29"
+      },
+      {
+        "id": "ff-002",
+        "date": "2026-12-30"
       }
     ],
     "companies": [
@@ -134,6 +135,10 @@
       {
         "id": "co-001",
         "date": "2026-12-29"
+      },
+      {
+        "id": "co-002",
+        "date": "2026-12-30"
       }
     ],
     "market_history": []
@@ -144,6 +149,7 @@
     "wiki-otd-12-28-1967-6dfa224b": "2026-12-28",
     "wiki-tfa-Ice_core": "2026-12-28",
     "wiki-otd-12-29-1989-fdfefa7f": "2026-12-29",
-    "wiki-tfa-The_Hand_That_Signed_the_Paper": "2026-12-29"
+    "wiki-tfa-The_Hand_That_Signed_the_Paper": "2026-12-29",
+    "wiki-tfa-Love,_Inc._(TV_series)": "2026-12-30"
   }
 }
