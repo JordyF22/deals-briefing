@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T00:37:49Z",
+  "generated_at": "2026-12-30T01:50:42Z",
   "items": [
     {
       "id": "808a604d9aaf",
@@ -47,6 +47,44 @@
       "tags": [
         "Update"
       ],
+      "states": []
+    },
+    {
+      "id": "a5b376702755",
+      "title": "Citi Strata Elite Signup Bonus: 75,000 Points + $375 Rakuten Cashback + Triple Dip Opportunity",
+      "url": "https://www.doctorofcredit.com/citi-strata-elite-signup-bonus-75000-points-300-rakuten-cashback-triple-dip-opportunity/",
+      "source": "Doctor of Credit",
+      "type": "card_offer",
+      "sub_tags": [],
+      "value_text": "75,000 Points",
+      "value_number": 75000,
+      "value_unit": "points",
+      "requirements_text": null,
+      "published_at": "2026-12-30T01:40:20Z",
+      "expires_at": null,
+      "urgency_score": 2,
+      "original_title": "Citi Strata Elite Signup Bonus: 75,000 Points + $375 Rakuten Cashback + Triple Dip Opportunity",
+      "tags": [],
+      "states": []
+    },
+    {
+      "id": "a9275833be07",
+      "title": "Rakuten Adds More Citi Cards To Portal (Up To $375)",
+      "url": "https://www.doctorofcredit.com/rakuten-adds-more-citi-cards-to-portal/",
+      "source": "Doctor of Credit",
+      "type": "card_offer",
+      "sub_tags": [
+        "card"
+      ],
+      "value_text": "$375",
+      "value_number": 375,
+      "value_unit": "usd",
+      "requirements_text": null,
+      "published_at": "2026-12-30T01:37:01Z",
+      "expires_at": null,
+      "urgency_score": 2,
+      "original_title": "Rakuten Adds More Citi Cards To Portal (Up To $375)",
+      "tags": [],
       "states": []
     },
     {
@@ -874,25 +912,25 @@
     }
   ],
   "health": {
-    "checked_at": "2026-12-30T00:37:49Z",
+    "checked_at": "2026-12-30T01:50:42Z",
     "sources": {
       "Doctor of Credit": {
         "ok": true,
         "item_count": 15,
         "error": null,
-        "last_success": "2026-12-30T00:37:49Z"
+        "last_success": "2026-12-30T01:50:42Z"
       },
       "Wikipedia: On this day": {
         "ok": true,
         "item_count": 1,
         "error": null,
-        "last_success": "2026-12-30T00:37:49Z"
+        "last_success": "2026-12-30T01:50:42Z"
       },
       "Wikipedia: Featured article": {
         "ok": true,
         "item_count": 1,
         "error": null,
-        "last_success": "2026-12-30T00:37:49Z"
+        "last_success": "2026-12-30T01:50:42Z"
       },
       "SEC EDGAR": {
         "ok": false,
