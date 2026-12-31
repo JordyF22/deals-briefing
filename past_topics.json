@@ -1,18 +1,18 @@
 {
   "today": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "picks": {
       "finance_alpha": [
-        "fa-002"
+        "fa-001"
       ],
       "investing_concept": [
-        "ic-002"
+        "ic-001"
       ],
       "fun_fact": [
-        "ff-002"
+        "ff-001"
       ],
       "companies": [
-        "co-002"
+        "co-001"
       ],
       "market_history": null,
       "market_history_label": null
@@ -24,13 +24,24 @@
       "companies: fewer than 1 unused lessons left, repeating the oldest. Add more lessons."
     ],
     "live": {
-      "on_this_day": [],
+      "on_this_day": [
+        {
+          "hits": 5,
+          "id": "wiki-otd-12-31-1998-ad47d391",
+          "year": 1998,
+          "text": "The European Exchange Rate Mechanism freezes the values of the legacy currencies in the Eurozone, and establishes the value of the euro currency.",
+          "url": "https://en.wikipedia.org/wiki/European_Exchange_Rate_Mechanism",
+          "page_title": "European Exchange Rate Mechanism",
+          "page_extract": "The European Exchange Rate Mechanism (ERM II) is a system introduced by the European Economic Community on 1 January 1999 alongside the introduction of a single currency, the euro as part of the European Monetary System (EMS), to reduce exchange rate variability and achieve monetary stability in Europe.",
+          "source": "Wikipedia"
+        }
+      ],
       "featured": {
-        "id": "wiki-tfa-Love,_Inc._(TV_series)",
-        "title": "Love, Inc. (TV series)",
-        "summary": "Love, Inc. is an American television sitcom created by Andrew Secunda, which originally aired for one season on UPN from September 22, 2005, to May 11, 2006. With an ensemble cast led by Busy Philipps, Vince Vieluf, Reagan Gomez-Preston, Ion Overman and Holly Robinson Peete, the show revolves around five matchmakers working at a dating agency. The series was produced by Chase TV, the Littlefield Company, Burg/Koules Television, and Paramount Television. It was distributed by UPN in its original run and later by LivingTV and Nelonen in the United Kingdom and Finland respectively. The executive producers were Adam Chase, Warren Littlefield, Mark Burg and Oren Koules.",
-        "url": "https://en.wikipedia.org/wiki/Love%2C_Inc._(TV_series)",
-        "thumbnail_url": "https://upload.wikimedia.org/wikipedia/en/9/95/LoveIncIntertitle.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "id": "wiki-tfa-U.S._Route_31_in_Michigan",
+        "title": "U.S. Route 31 in Michigan",
+        "summary": "US Highway 31 (US 31) is a part of the United States Numbered Highway System that runs from Alabama to the Lower Peninsula of the US state of Michigan. In Michigan, it is a state trunkline highway that runs along the western portion of the Lower Peninsula, from the Indiana–Michigan state line at Bertrand Township north to its terminus at Interstate 75 (I-75) south of Mackinaw City. Along its 355.2-mile-long (571.6 km) route, US 31 follows the Michigan section of the St. Joseph Valley Parkway as well as other freeways and divided highways northward to Ludington. North of there, the trunkline is a rural undivided highway through the Northern Michigan tourist destinations of Traverse City and Petoskey before terminating south of Mackinaw City. Along its route, US 31 has been dedicated in memory of a few different organizations, and sections of it carry the Lake Michigan Circle Tour (LMCT) moniker. Four bridges used by the highway have been recognized for their historic character as well.",
+        "url": "https://en.wikipedia.org/wiki/U.S._Route_31_in_Michigan",
+        "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/US_31.svg/960px-US_31.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "source": "Wikipedia"
       },
       "sec": {}
@@ -61,6 +72,10 @@
       {
         "id": "fa-002",
         "date": "2026-12-30"
+      },
+      {
+        "id": "fa-001",
+        "date": "2026-12-31"
       }
     ],
     "investing_concept": [
@@ -87,6 +102,10 @@
       {
         "id": "ic-002",
         "date": "2026-12-30"
+      },
+      {
+        "id": "ic-001",
+        "date": "2026-12-31"
       }
     ],
     "fun_fact": [
@@ -113,6 +132,10 @@
       {
         "id": "ff-002",
         "date": "2026-12-30"
+      },
+      {
+        "id": "ff-001",
+        "date": "2026-12-31"
       }
     ],
     "companies": [
@@ -139,6 +162,10 @@
       {
         "id": "co-002",
         "date": "2026-12-30"
+      },
+      {
+        "id": "co-001",
+        "date": "2026-12-31"
       }
     ],
     "market_history": []
@@ -150,6 +177,8 @@
     "wiki-tfa-Ice_core": "2026-12-28",
     "wiki-otd-12-29-1989-fdfefa7f": "2026-12-29",
     "wiki-tfa-The_Hand_That_Signed_the_Paper": "2026-12-29",
-    "wiki-tfa-Love,_Inc._(TV_series)": "2026-12-30"
+    "wiki-tfa-Love,_Inc._(TV_series)": "2026-12-30",
+    "wiki-otd-12-31-1998-ad47d391": "2026-12-31",
+    "wiki-tfa-U.S._Route_31_in_Michigan": "2026-12-31"
   }
 }
