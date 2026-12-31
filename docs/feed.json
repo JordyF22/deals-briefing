@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T18:30:23Z",
+  "generated_at": "2026-12-31T19:32:49Z",
   "items": [
     {
       "id": "bb4821b5751e",
@@ -43,29 +43,6 @@
       "states": [
         "PA"
       ]
-    },
-    {
-      "id": "cd820b344fca",
-      "title": "Chase Aeroplan Card Refresh: 115,000 Points Bonus, $195 Annual Fee, Keeps PYB, Adds Air Canada Benefits",
-      "url": "https://www.doctorofcredit.com/chase-aeroplan-card-refresh-115000-points-bonus-195-annual-fee-keeps-pyb-adds-air-canada-benefits/",
-      "source": "Doctor of Credit",
-      "type": "card_offer",
-      "sub_tags": [
-        "travel",
-        "card"
-      ],
-      "value_text": "115,000 Points",
-      "value_number": 115000,
-      "value_unit": "points",
-      "requirements_text": null,
-      "published_at": "2026-12-24T19:20:15Z",
-      "expires_at": null,
-      "urgency_score": 4,
-      "original_title": "(Update) Chase Aeroplan Card Refresh: 115,000 Points Bonus, $195 Annual Fee, Keeps PYB, Adds Air Canada Benefits",
-      "tags": [
-        "Update"
-      ],
-      "states": []
     },
     {
       "id": "18b6a8b7ca83",
@@ -962,25 +939,25 @@
     }
   ],
   "health": {
-    "checked_at": "2026-12-31T18:30:23Z",
+    "checked_at": "2026-12-31T19:32:49Z",
     "sources": {
       "Doctor of Credit": {
         "ok": true,
         "item_count": 15,
         "error": null,
-        "last_success": "2026-12-31T18:30:23Z"
+        "last_success": "2026-12-31T19:32:49Z"
       },
       "Wikipedia: On this day": {
         "ok": true,
         "item_count": 1,
         "error": null,
-        "last_success": "2026-12-31T18:30:23Z"
+        "last_success": "2026-12-31T19:32:49Z"
       },
       "Wikipedia: Featured article": {
         "ok": true,
         "item_count": 1,
         "error": null,
-        "last_success": "2026-12-31T18:30:23Z"
+        "last_success": "2026-12-31T19:32:49Z"
       },
       "SEC EDGAR": {
         "ok": false,
