@@ -1,18 +1,18 @@
 {
   "today": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "picks": {
       "finance_alpha": [
-        "fa-001"
+        "fa-002"
       ],
       "investing_concept": [
-        "ic-001"
+        "ic-002"
       ],
       "fun_fact": [
-        "ff-001"
+        "ff-002"
       ],
       "companies": [
-        "co-001"
+        "co-002"
       ],
       "market_history": null,
       "market_history_label": null
@@ -26,22 +26,42 @@
     "live": {
       "on_this_day": [
         {
-          "hits": 5,
-          "id": "wiki-otd-12-31-1998-ad47d391",
+          "hits": 4,
+          "id": "wiki-otd-01-01-1998-c8b7123b",
           "year": 1998,
-          "text": "The European Exchange Rate Mechanism freezes the values of the legacy currencies in the Eurozone, and establishes the value of the euro currency.",
-          "url": "https://en.wikipedia.org/wiki/European_Exchange_Rate_Mechanism",
-          "page_title": "European Exchange Rate Mechanism",
-          "page_extract": "The European Exchange Rate Mechanism (ERM II) is a system introduced by the European Economic Community on 1 January 1999 alongside the introduction of a single currency, the euro as part of the European Monetary System (EMS), to reduce exchange rate variability and achieve monetary stability in Europe.",
+          "text": "Following a currency reform, Russia begins to circulate new rubles to stem inflation and promote confidence.",
+          "url": "https://en.wikipedia.org/wiki/Russian_ruble",
+          "page_title": "Russian ruble",
+          "page_extract": "The ruble is the official currency of the Russian Federation. Banknotes and coins are issued by the Central Bank of Russia, which is Russia's monetary authority independent of all other government bodies.",
+          "source": "Wikipedia"
+        },
+        {
+          "hits": 3,
+          "id": "wiki-otd-01-01-2011-88c7f157",
+          "year": 2011,
+          "text": "Estonia officially adopts the Euro currency and becomes the 17th Eurozone country.",
+          "url": "https://en.wikipedia.org/wiki/Eurozone",
+          "page_title": "Eurozone",
+          "page_extract": "The euro area (EA), commonly called the eurozone (EZ), is a currency union of 21 member states of the European Union (EU) that have adopted the euro (€) as their primary currency and sole legal tender, and have thus fully implemented Economic and Monetary Union policies.",
+          "source": "Wikipedia"
+        },
+        {
+          "hits": 3,
+          "id": "wiki-otd-01-01-1999-1d614da1",
+          "year": 1999,
+          "text": "The Euro currency is introduced in 11 member nations of the European Union (with the exception of the United Kingdom, Denmark, Greece and Sweden).",
+          "url": "https://en.wikipedia.org/wiki/Euro",
+          "page_title": "Euro",
+          "page_extract": "The euro is the official currency of 21 of the 27 member states of the European Union. This group of states is officially known as the euro area, more commonly named the eurozone. Each euro is subdivided into 100 cents.",
           "source": "Wikipedia"
         }
       ],
       "featured": {
-        "id": "wiki-tfa-U.S._Route_31_in_Michigan",
-        "title": "U.S. Route 31 in Michigan",
-        "summary": "US Highway 31 (US 31) is a part of the United States Numbered Highway System that runs from Alabama to the Lower Peninsula of the US state of Michigan. In Michigan, it is a state trunkline highway that runs along the western portion of the Lower Peninsula, from the Indiana–Michigan state line at Bertrand Township north to its terminus at Interstate 75 (I-75) south of Mackinaw City. Along its 355.2-mile-long (571.6 km) route, US 31 follows the Michigan section of the St. Joseph Valley Parkway as well as other freeways and divided highways northward to Ludington. North of there, the trunkline is a rural undivided highway through the Northern Michigan tourist destinations of Traverse City and Petoskey before terminating south of Mackinaw City. Along its route, US 31 has been dedicated in memory of a few different organizations, and sections of it carry the Lake Michigan Circle Tour (LMCT) moniker. Four bridges used by the highway have been recognized for their historic character as well.",
-        "url": "https://en.wikipedia.org/wiki/U.S._Route_31_in_Michigan",
-        "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/US_31.svg/960px-US_31.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "id": "wiki-tfa-York_Park",
+        "title": "York Park",
+        "summary": "York Park is an oval-shaped stadium located in the Inveresk and York Park Precinct in Launceston, Tasmania, Australia. The stadium is primarily used as an Australian rules football ground and hosts regular matches in the Australian Football League (AFL). The stadium will become the shared home ground of the Tasmania Football Club, upon their accession to the AFL in 2028. It is also the home ground of the North Launceston Football Club in the Northern Tasmanian Football Association (NTFA).",
+        "url": "https://en.wikipedia.org/wiki/York_Park",
+        "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/York_Park_2018.jpg/960px-York_Park_2018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "source": "Wikipedia"
       },
       "sec": {}
@@ -76,6 +96,10 @@
       {
         "id": "fa-001",
         "date": "2026-12-31"
+      },
+      {
+        "id": "fa-002",
+        "date": "2027-01-01"
       }
     ],
     "investing_concept": [
@@ -106,6 +130,10 @@
       {
         "id": "ic-001",
         "date": "2026-12-31"
+      },
+      {
+        "id": "ic-002",
+        "date": "2027-01-01"
       }
     ],
     "fun_fact": [
@@ -136,6 +164,10 @@
       {
         "id": "ff-001",
         "date": "2026-12-31"
+      },
+      {
+        "id": "ff-002",
+        "date": "2027-01-01"
       }
     ],
     "companies": [
@@ -166,6 +198,10 @@
       {
         "id": "co-001",
         "date": "2026-12-31"
+      },
+      {
+        "id": "co-002",
+        "date": "2027-01-01"
       }
     ],
     "market_history": []
@@ -179,6 +215,10 @@
     "wiki-tfa-The_Hand_That_Signed_the_Paper": "2026-12-29",
     "wiki-tfa-Love,_Inc._(TV_series)": "2026-12-30",
     "wiki-otd-12-31-1998-ad47d391": "2026-12-31",
-    "wiki-tfa-U.S._Route_31_in_Michigan": "2026-12-31"
+    "wiki-tfa-U.S._Route_31_in_Michigan": "2026-12-31",
+    "wiki-otd-01-01-2011-88c7f157": "2027-01-01",
+    "wiki-otd-01-01-1999-1d614da1": "2027-01-01",
+    "wiki-otd-01-01-1998-c8b7123b": "2027-01-01",
+    "wiki-tfa-York_Park": "2027-01-01"
   }
 }
