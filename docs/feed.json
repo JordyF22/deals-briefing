@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T15:38:31Z",
+  "generated_at": "2027-01-01T16:35:45Z",
   "items": [
     {
       "id": "bb4821b5751e",
@@ -43,6 +43,24 @@
       "states": [
         "PA"
       ]
+    },
+    {
+      "id": "53cf1830a1ad",
+      "title": "Chase Sapphire Reserve: Whoop $69 off $69",
+      "url": "https://www.doctorofcredit.com/chase-sapphire-reserve-partners-with-whoop-wellness-for-free-one-year-subscription-359-statement-credit/",
+      "source": "Doctor of Credit",
+      "type": "card_offer",
+      "sub_tags": [],
+      "value_text": "$69",
+      "value_number": 69,
+      "value_unit": "usd",
+      "requirements_text": "when you spend $359",
+      "published_at": "2027-01-01T16:00:38Z",
+      "expires_at": null,
+      "urgency_score": 2,
+      "original_title": "Chase Sapphire Reserve: Whoop $69 off $69",
+      "tags": [],
+      "states": []
     },
     {
       "id": "18b6a8b7ca83",
@@ -458,29 +476,6 @@
       "urgency_score": 2,
       "original_title": "Samsung Wallet: Get $10 After Two Tap-To-Pay Purchases",
       "tags": [],
-      "states": []
-    },
-    {
-      "id": "5006bf6c0949",
-      "title": "Rakuten Adds Bank Of America Cards To Portal, up to $325",
-      "url": "https://www.doctorofcredit.com/rakuten-adds-bank-of-america-cards-to-portal-up-to-150/",
-      "source": "Doctor of Credit",
-      "type": "card_offer",
-      "sub_tags": [
-        "bank",
-        "card"
-      ],
-      "value_text": "$325",
-      "value_number": 325,
-      "value_unit": "usd",
-      "requirements_text": null,
-      "published_at": "2026-12-25T16:15:05Z",
-      "expires_at": null,
-      "urgency_score": 2,
-      "original_title": "(Update) Rakuten Adds Bank Of America Cards To Portal, up to $325",
-      "tags": [
-        "Update"
-      ],
       "states": []
     }
   ],
@@ -964,25 +959,25 @@
     }
   ],
   "health": {
-    "checked_at": "2027-01-01T15:38:31Z",
+    "checked_at": "2027-01-01T16:35:45Z",
     "sources": {
       "Doctor of Credit": {
         "ok": true,
         "item_count": 15,
         "error": null,
-        "last_success": "2027-01-01T15:38:31Z"
+        "last_success": "2027-01-01T16:35:45Z"
       },
       "Wikipedia: On this day": {
         "ok": true,
         "item_count": 3,
         "error": null,
-        "last_success": "2027-01-01T15:38:31Z"
+        "last_success": "2027-01-01T16:35:45Z"
       },
       "Wikipedia: Featured article": {
         "ok": true,
         "item_count": 1,
         "error": null,
-        "last_success": "2027-01-01T15:38:31Z"
+        "last_success": "2027-01-01T16:35:45Z"
       },
       "SEC EDGAR": {
         "ok": false,
