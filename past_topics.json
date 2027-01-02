@@ -1,18 +1,18 @@
 {
   "today": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "picks": {
       "finance_alpha": [
-        "fa-002"
+        "fa-001"
       ],
       "investing_concept": [
-        "ic-002"
+        "ic-001"
       ],
       "fun_fact": [
-        "ff-002"
+        "ff-001"
       ],
       "companies": [
-        "co-002"
+        "co-001"
       ],
       "market_history": null,
       "market_history_label": null
@@ -24,44 +24,13 @@
       "companies: fewer than 1 unused lessons left, repeating the oldest. Add more lessons."
     ],
     "live": {
-      "on_this_day": [
-        {
-          "hits": 4,
-          "id": "wiki-otd-01-01-1998-c8b7123b",
-          "year": 1998,
-          "text": "Following a currency reform, Russia begins to circulate new rubles to stem inflation and promote confidence.",
-          "url": "https://en.wikipedia.org/wiki/Russian_ruble",
-          "page_title": "Russian ruble",
-          "page_extract": "The ruble is the official currency of the Russian Federation. Banknotes and coins are issued by the Central Bank of Russia, which is Russia's monetary authority independent of all other government bodies.",
-          "source": "Wikipedia"
-        },
-        {
-          "hits": 3,
-          "id": "wiki-otd-01-01-2011-88c7f157",
-          "year": 2011,
-          "text": "Estonia officially adopts the Euro currency and becomes the 17th Eurozone country.",
-          "url": "https://en.wikipedia.org/wiki/Eurozone",
-          "page_title": "Eurozone",
-          "page_extract": "The euro area (EA), commonly called the eurozone (EZ), is a currency union of 21 member states of the European Union (EU) that have adopted the euro (€) as their primary currency and sole legal tender, and have thus fully implemented Economic and Monetary Union policies.",
-          "source": "Wikipedia"
-        },
-        {
-          "hits": 3,
-          "id": "wiki-otd-01-01-1999-1d614da1",
-          "year": 1999,
-          "text": "The Euro currency is introduced in 11 member nations of the European Union (with the exception of the United Kingdom, Denmark, Greece and Sweden).",
-          "url": "https://en.wikipedia.org/wiki/Euro",
-          "page_title": "Euro",
-          "page_extract": "The euro is the official currency of 21 of the 27 member states of the European Union. This group of states is officially known as the euro area, more commonly named the eurozone. Each euro is subdivided into 100 cents.",
-          "source": "Wikipedia"
-        }
-      ],
+      "on_this_day": [],
       "featured": {
-        "id": "wiki-tfa-York_Park",
-        "title": "York Park",
-        "summary": "York Park is an oval-shaped stadium located in the Inveresk and York Park Precinct in Launceston, Tasmania, Australia. The stadium is primarily used as an Australian rules football ground and hosts regular matches in the Australian Football League (AFL). The stadium will become the shared home ground of the Tasmania Football Club, upon their accession to the AFL in 2028. It is also the home ground of the North Launceston Football Club in the Northern Tasmanian Football Association (NTFA).",
-        "url": "https://en.wikipedia.org/wiki/York_Park",
-        "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/York_Park_2018.jpg/960px-York_Park_2018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "id": "wiki-tfa-History_of_education_in_Wales_(1870–1939)",
+        "title": "History of education in Wales (1870–1939)",
+        "summary": "Education was expanded greatly in Wales, a country in the United Kingdom, between the passage of the Elementary Education Act 1870 and the outbreak of the Second World War. This included the development of compulsory and publicly funded education, the creation of a national administrative framework for schools, and increasing opportunities for secondary and higher education. The period was marked by debates about religion, language, national identity and the relationship between Welsh institutions and the wider British state.",
+        "url": "https://en.wikipedia.org/wiki/History_of_education_in_Wales_(1870%E2%80%931939)",
+        "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Yr_Ysgol_Gymraeg_%28Hwiangerddi%29.jpg/960px-Yr_Ysgol_Gymraeg_%28Hwiangerddi%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "source": "Wikipedia"
       },
       "sec": {}
@@ -100,6 +69,10 @@
       {
         "id": "fa-002",
         "date": "2027-01-01"
+      },
+      {
+        "id": "fa-001",
+        "date": "2027-01-02"
       }
     ],
     "investing_concept": [
@@ -134,6 +107,10 @@
       {
         "id": "ic-002",
         "date": "2027-01-01"
+      },
+      {
+        "id": "ic-001",
+        "date": "2027-01-02"
       }
     ],
     "fun_fact": [
@@ -168,6 +145,10 @@
       {
         "id": "ff-002",
         "date": "2027-01-01"
+      },
+      {
+        "id": "ff-001",
+        "date": "2027-01-02"
       }
     ],
     "companies": [
@@ -202,6 +183,10 @@
       {
         "id": "co-002",
         "date": "2027-01-01"
+      },
+      {
+        "id": "co-001",
+        "date": "2027-01-02"
       }
     ],
     "market_history": []
@@ -219,6 +204,7 @@
     "wiki-otd-01-01-2011-88c7f157": "2027-01-01",
     "wiki-otd-01-01-1999-1d614da1": "2027-01-01",
     "wiki-otd-01-01-1998-c8b7123b": "2027-01-01",
-    "wiki-tfa-York_Park": "2027-01-01"
+    "wiki-tfa-York_Park": "2027-01-01",
+    "wiki-tfa-History_of_education_in_Wales_(1870–1939)": "2027-01-02"
   }
 }
